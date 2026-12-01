@@ -213,7 +213,8 @@ Each request is a `POST` with these headers:
 
 A failed delivery is retried up to 12 more times, after 1 minute, 5 minutes, 30 minutes,
 2 hours and 5 hours, then every 10 hours. That is about three days in all. After the last
-retry the delivery is marked failed and is not sent again.
+retry the delivery is marked failed and is not sent again, unless you
+[resend it](#deliveries-log-and-test-events).
 
 Safari Portal also watches each endpoint as a whole. An endpoint is "failing" from its first
 failed delivery until one succeeds.
@@ -223,13 +224,30 @@ failed delivery until one succeeds.
 - **After 3 days of failing**, the endpoint is disabled and we email the same person. A
   disabled endpoint receives nothing, and no new deliveries are queued for it.
 
-To re-enable an endpoint, open **Settings → OAuth Applications → Webhooks**, fix the URL if
-needed, and choose **Enable**.
+To re-enable an endpoint, open it from the app's **Webhooks** tab, fix the URL if needed, and
+switch on **Enabled**.
 
 Events missed while an endpoint was failing or disabled stay readable for 30 days through
 the [Events API](webhook_events.md), so you can catch up once it is back. Events are not
 recorded while the account has no webhook endpoint at all, for example before you add one or
 after you delete it. For that interval, list the resource endpoints instead.
+
+## Deliveries log and test events
+
+Open an endpoint from the app's **Webhooks** tab to see its deliveries from the last 30 days:
+when each was sent, the response it got (or whether it timed out), how many attempts it took,
+the request body we sent, and the response body we kept (the first 2 KB).
+
+- **Resend** sends a delivery again once it has succeeded or given up, or while it is still
+  queued and not yet picked up, as a fresh
+  delivery with its own retries. The body is rebuilt from the event, so it has the same `id`;
+  deduplicate on it as usual.
+- **Send Test Event** sends a `webhook_endpoint.test` event to that endpoint only, whatever
+  event types it is subscribed to. It goes out on behalf of the member who most recently
+  authorized the app in the account, so a member must have authorized it first. Its
+  `data.object` is `{ "type": "webhook_endpoint", "id": "…" }`: there is nothing to fetch.
+  A test is delivered and retried like any other event, so it counts towards the endpoint's
+  health, but the [Events API](webhook_events.md) never lists it.
 
 ## Catching up
 

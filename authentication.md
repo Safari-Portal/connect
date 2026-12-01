@@ -138,7 +138,7 @@ included. Past that it answers `429` with `{"error": "too_many_requests"}` and a
 | `users:read`      | List and retrieve account [users](users.md)                   |
 | `financials:read` | List and retrieve [invoices](invoices.md) and [expenses](expenses.md) |
 | `forms:read`      | List [forms](forms.md) and their [submissions](form_submissions.md) |
-| `contents:read`   | List [Content Library pages](contents.md)                     |
+| `contents:read`   | List and retrieve [Content Library pages](contents.md)        |
 
 One `financials:read` covers invoices and expenses because no permission state
 distinguishes them — the account permissions they derive from have no

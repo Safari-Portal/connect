@@ -133,7 +133,7 @@ paths:
       operationId: createItinerary
       summary: Create a v3 itinerary
       description: >-
-        Creates the itinerary on the Super Builder, with its default pages (cover, travel
+        Creates the itinerary on the Calendar Builder, with its default pages (cover, travel
         brief, map and days) and, optionally, its day-by-day events in the same request.
 
 
@@ -240,6 +240,30 @@ paths:
           $ref: "#/components/responses/ContentList"
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /acc/{acc_id}/contents/{id}:
+    get:
+      operationId: getContent
+      summary: Retrieve a Content Library page (metadata only)
+      security:
+        - oauth2: [contents:read]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/ContentShow"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -1470,7 +1494,7 @@ components:
             users:read: Read account users
             financials:read: Read invoices and expenses
             forms:read: Read forms and their submissions
-            contents:read: List Content Library pages
+            contents:read: List and retrieve Content Library pages
   parameters:
     IdempotencyKey:
       name: Idempotency-Key
@@ -1680,7 +1704,7 @@ components:
       in: query
       required: false
       description: >-
-        `true` keeps records with money still to move: at least one planned or pending payment, due
+        `true` keeps records with money still to move: at least one planned, pending or failed payment, due
         date or not. `false` is the same as leaving it out.
       schema:
         type: string
@@ -1690,7 +1714,7 @@ components:
       in: query
       required: false
       description: >-
-        `true` keeps records with a planned or pending payment past its due date. `false` is the same
+        `true` keeps records with a planned, pending or failed payment past its due date. `false` is the same
         as leaving it out.
       schema:
         type: string
@@ -1700,7 +1724,7 @@ components:
       in: query
       required: false
       description: >-
-        ISO date (YYYY-MM-DD). Keeps records with a planned or pending payment due on or after it. A
+        ISO date (YYYY-MM-DD). Keeps records with a planned, pending or failed payment due on or after it. A
         payment with no due date matches no window.
       schema:
         type: string
@@ -1709,7 +1733,7 @@ components:
       name: due_to
       in: query
       required: false
-      description: ISO date (YYYY-MM-DD). Keeps records with a planned or pending payment due on or before it.
+      description: ISO date (YYYY-MM-DD). Keeps records with a planned, pending or failed payment due on or before it.
       schema:
         type: string
         format: date
@@ -2096,6 +2120,18 @@ components:
             required:
               - data
               - meta
+    ContentShow:
+      description: The Content Library page
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              data:
+                $ref: "#/components/schemas/ContentDetail"
+            required:
+              - data
     ContentList:
       description: A page of Content Library pages
       content:
@@ -2276,6 +2312,14 @@ components:
         preferred_name:
           type: string
           nullable: true
+        title:
+          type: string
+          nullable: true
+          description: One of mr, mrs, ms, dr, miss, mx, prof, sir, lady, dame, lord, prefer_not_to_say.
+        gender:
+          type: string
+          nullable: true
+          description: Free text as recorded.
         email:
           type: string
           nullable: true
@@ -2343,6 +2387,19 @@ components:
           type: string
           nullable: true
           description: Passport expiration date, ISO 8601 (YYYY-MM-DD). Read-only.
+        nationality:
+          type: string
+          nullable: true
+          description: >
+            The nationality label for `nationality_country_code`, or the free text as recorded
+            when it has no code.
+        nationality_country_code:
+          type: string
+          nullable: true
+          description: ISO 3166-1 alpha-2 country code of the nationality.
+        known_traveler_number:
+          type: string
+          nullable: true
         medical_issues:
           type: string
           nullable: true
@@ -2360,6 +2417,19 @@ components:
           type: string
           nullable: true
           description: Free text, unit included as recorded.
+        emergency_contacts:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+              phone:
+                type: string
+            required:
+              - name
+              - phone
         custom_fields:
           type: array
           description: >
@@ -2377,6 +2447,8 @@ components:
         - last_name
         - middle_name
         - preferred_name
+        - title
+        - gender
         - email
         - alternative_email
         - phone
@@ -2392,11 +2464,15 @@ components:
         - dob
         - anniversary
         - passport_expiration_date
+        - nationality
+        - nationality_country_code
+        - known_traveler_number
         - medical_issues
         - dietary_preferences
         - drinks_preferences
         - weight
         - height
+        - emergency_contacts
         - created_at
         - updated_at
     ContactCustomFieldValue:
@@ -2653,7 +2729,7 @@ components:
                     description: >-
                       Content Library page to attach, an `id` from `GET /acc/{account_id}/contents`.
                       Must be published and visible to the account; an accommodation event accepts
-                      a property page only.
+                      a property or miscellaneous page only.
                   data:
                     type: object
                     additionalProperties: true
@@ -3492,6 +3568,127 @@ components:
         - kind
         - name
         - handle
+    ContentDetail:
+      type: object
+      additionalProperties: false
+      description: >
+        A page the account's Content Library lists: everything the list returns, plus library
+        pages not published yet (the account's own drafts, and pages another agency shared
+        before publishing them).
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum: [property, area, activity, miscellaneous, about_us, about_safari, pre_travel_info]
+        name:
+          type: string
+        handle:
+          type: string
+        source:
+          type: string
+          enum: [own, safari_portal, shared]
+          description: Where the page comes from, in the list's `source` filter vocabulary.
+        tags:
+          type: array
+          items:
+            type: string
+        language:
+          type: string
+          nullable: true
+          description: The language an AI translation wrote the page in; null for a page written directly.
+        active:
+          type: boolean
+        published:
+          type: boolean
+        last_published_at:
+          type: string
+          format: date-time
+          nullable: true
+        public_url:
+          type: string
+          nullable: true
+          description: The public page, branded for the account. Null until the page is published.
+        location:
+          type: object
+          additionalProperties: false
+          nullable: true
+          description: >-
+            The page's map pin as published; for one of the account's own pages never published, as
+            saved. Null when it has none, and on another account's page that was never published.
+          properties:
+            latitude:
+              type: number
+              nullable: true
+            longitude:
+              type: number
+              nullable: true
+            address:
+              type: string
+              nullable: true
+          required:
+            - latitude
+            - longitude
+            - address
+        area:
+          type: object
+          additionalProperties: false
+          nullable: true
+          description: The area a property or activity sits in. Null for an area page and for kinds without one.
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+              nullable: true
+          required:
+            - id
+            - name
+        country:
+          type: object
+          additionalProperties: false
+          nullable: true
+          description: The country the page is in, or null.
+          properties:
+            id:
+              type: string
+            code:
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - code
+            - name
+        portfolios:
+          type: array
+          items:
+            type: string
+          description: The portfolios a property belongs to; empty for every other kind.
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - kind
+        - name
+        - handle
+        - source
+        - tags
+        - language
+        - active
+        - published
+        - last_published_at
+        - public_url
+        - location
+        - area
+        - country
+        - portfolios
+        - created_at
+        - updated_at
     Itinerary:
       type: object
       additionalProperties: false
@@ -3841,7 +4038,8 @@ components:
       additionalProperties: false
       description: >-
         The envelope a webhook delivers, without `user_id`. A thin event: fetch the object from
-        its own endpoint for its current state.
+        its own endpoint for its current state. Test events (`webhook_endpoint.test`) are
+        delivered to one endpoint and never listed here.
       properties:
         id:
           type: string

@@ -224,7 +224,7 @@ Each entry in `events`:
 | `end_date`     | string           | `YYYY-MM-DD`. Omit for a single-day event: an absent `end_date` takes the `start_date` |
 | `title`        | string \| null   | Event title, shown on its first day instead of the automatic one ("Check in at …", "Flight from … to …"), as when typed in the builder. Omit it to keep the automatic title |
 | `display_settings` | object        | `{ "mode": … }` — how the event is drawn across its days. The modes depend on `kind`, see [Events by kind](#events-by-kind); omit for the default |
-| `content_id`   | string \| null   | Content Library page to attach. Must be published and visible to the account; an `accommodation` event accepts a property page only. Find the id with [List content pages](contents.md#list-content-pages) |
+| `content_id`   | string \| null   | Content Library page to attach. Must be published and visible to the account; an `accommodation` event accepts a property or miscellaneous page only. Find the id with [List content pages](contents.md#list-content-pages) |
 | `data`         | object           | Kind-specific fields, see [Events by kind](#events-by-kind)                         |
 
 > **Send dates, not day numbers.** There is no `positions`, no `days_range` and no day
@@ -232,7 +232,7 @@ Each entry in `events`:
 > slots and the ordering within each day.
 
 > **The trip's dates come from its events.** There is no `trip_start_date` to send and no
-> builder to pick: the itinerary is created on the Super Builder, its `start_date` is the
+> builder to pick: the itinerary is created on the Calendar Builder, its `start_date` is the
 > first event's day and its `end_date` the last event's, as in the builder. An itinerary
 > created with no events has no dates until one is added.
 
@@ -243,7 +243,7 @@ Each entry in `events`:
 | `flight`         | `content_on_start_day_with_daily_summary`                             | `flight_number`, `seat_numbers`, `cabin_class`, `departure_terminal`, `arrival_terminal`, `from_fs_service`; manual flight: `manual_airline`, `manual_departure_from`, `manual_arrival_to`, `manual_departure_time`, `manual_arrival_time`, `manual_duration`, `booked_by`, `confirmation_number`; FlightStats flight: `flight_date`, `departure_time`, `arrival_time`, `new_departure_time`, `new_arrival_time`, `cancelled`, `record_locator`, `airline`, `departure_airport`, `arrival_airport` |
 | `transportation` | `content_on_start_day_with_daily_summary`                             | `transportation_type` (`transfer` — the default, `train`, `rental_car`, `other`), `departure_time`, `arrival_time`, `departure_from`, `arrival_to`, `duration`, `confirmation_number`, `provider`, `booked_by`; `transfer`/`other`/`rental_car`: `vehicle_type`; `train`: `train_type`, `train_number`, `coach_number`, `seats`, `service_class`; `rental_car`: `vehicle_number`, `rental_company_name`, `rental_company_address`; contacts: `contacts_mode`, `contacts`, `manual_contact` |
 | `accommodation`  | `multi_day_page`, `check_in_out_only`, `check_in_overnights_check_out` | `room_basis`, `bed_configuration`, `confirmation_number`, `check_in`, `check_out`, `standard_check_in_time`, `standard_check_out_time`, `policies_note`, `amenities_note`, `inclusions`, `exclusions`, `is_alternative`, `rooms`, `different_rooms_per_travelers`, `roomings`; contacts: `contacts_mode`, `contacts`, `manual_contact` |
-| `activity`       | `multi_day_page`, `content_on_start_day_with_daily_summary`           | `start_time`, `end_time`, `activity_type`, `confirmation_number`, `supplier_name`, `booked_via_name`, `inclusions`, `exclusions`; contacts: `contacts_mode`, `contacts`, `manual_contact` |
+| `activity`       | `multi_day_page`, `content_on_start_day_with_daily_summary`           | `start_time`, `end_time`, `activity_type`, `confirmation_number`, `supplier_name`, `booked_via_name`, `address`, `inclusions`, `exclusions`; contacts: `contacts_mode`, `contacts`, `manual_contact` |
 | `area`           | `arrival_day_only`, `multi_day_page`                                  | none |
 | `information`    | `multi_day_page`, `content_on_start_day_with_daily_summary`           | none |
 

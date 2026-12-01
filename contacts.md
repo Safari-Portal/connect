@@ -23,6 +23,8 @@ contact list in the product must not be able to page it out through the API.
   "last_name": "Doe",
   "middle_name": null,
   "preferred_name": "Janie",
+  "title": "ms",
+  "gender": "Female",
   "email": "jane@example.com",
   "alternative_email": null,
   "phone": "+1 555 0100",
@@ -38,11 +40,15 @@ contact list in the product must not be able to page it out through the API.
   "dob": "1985-06-15",
   "anniversary": "2010-08-20",
   "passport_expiration_date": "2035-12-31",
+  "nationality": "American",
+  "nationality_country_code": "US",
+  "known_traveler_number": "123456789",
   "medical_issues": "Penicillin allergy",
   "dietary_preferences": "Vegetarian, no nuts",
   "drinks_preferences": "Sparkling water, no ice",
   "weight": "94 kg",
   "height": "188 cm",
+  "emergency_contacts": [{ "name": "John Doe", "phone": "+1 555 0101" }],
   "custom_fields": [
     { "handle": "wedding_date", "name": "Wedding Date", "type": "date", "category": "general", "value": "2026-12-01" },
     { "handle": "travel_style", "name": "Travel Style", "type": "select", "category": "preferences", "value": ["Luxury"] },
@@ -70,6 +76,13 @@ are stored encrypted, and the same seven appear on each entry of a file's
 
 `passport_expiration_date` (`YYYY-MM-DD` or `null`) is read-only: it is set from the dashboard
 or a form mapped to it, not through this API. The passport number is not exposed.
+
+`title`, `gender`, `nationality`, `nationality_country_code`, `known_traveler_number` and
+`emergency_contacts` read back what the write fields of the same names set (emergency contacts
+are written as `emergency_contacts_attributes`). `title` is one of `mr`, `mrs`, `ms`, `dr`,
+`miss`, `mx`, `prof`, `sir`, `lady`, `dame`, `lord`, `prefer_not_to_say`. `nationality` is the
+label for `nationality_country_code` when the contact has one, and the free text as recorded
+otherwise. `emergency_contacts` is `[]` when none is set.
 
 ### Custom fields
 

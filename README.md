@@ -95,6 +95,7 @@ description links to the full reference for that endpoint.
 | Method | Endpoint | Scope | Description |
 | ------ | -------- | ----- | ----------- |
 | ![GET](https://img.shields.io/badge/GET-0969da) | `/contents` | `contents:read` | [Search Content Library pages for a `content_id`](contents.md#list-content-pages) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/contents/{id}` | `contents:read` | [Retrieve a content page](contents.md#retrieve-a-content-page) |
 
 ### Forms
 
