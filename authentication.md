@@ -128,7 +128,7 @@ included. Past that it answers `429` with `{"error": "too_many_requests"}` and a
 | Scope             | Grants                                                        |
 | ----------------- | ------------------------------------------------------------- |
 | `files:read`      | List, search, and retrieve [files](files.md), and their stages, categories, events and notes |
-| `files:write`     | Create and update files, add [notes](file_notes.md) to them, and create [itineraries](itineraries.md) |
+| `files:write`     | Create and update files, add [notes](file_notes.md) to them, and create [itineraries and lookbooks](proposals.md) |
 | `files:delete`    | Delete files (restorable in Safari Portal during the retention period) |
 | `contacts:read`   | List, search, and retrieve [contacts](contacts.md), and their custom fields |
 | `contacts:write`  | Create and update contacts                                    |

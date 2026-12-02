@@ -74,21 +74,13 @@ description links to the full reference for that endpoint.
 | ![GET](https://img.shields.io/badge/GET-0969da) | `/files/{file_id}/notes/{id}` | `files:read` | [Retrieve a file note](file_notes.md#retrieve-a-note) |
 | ![POST](https://img.shields.io/badge/POST-1a7f37) | `/files/{file_id}/notes` | `files:write` | [Add a note to a file](file_notes.md#add-a-note-to-a-file) |
 
-### Itineraries
+### Proposals
 
 | Method | Endpoint | Scope | Description |
 | ------ | -------- | ----- | ----------- |
-| ![GET](https://img.shields.io/badge/GET-0969da) | `/itineraries` | `files:read` | [List itineraries, by file, published state or country](itineraries.md#list-itineraries) |
-| ![GET](https://img.shields.io/badge/GET-0969da) | `/itineraries/{id}` | `files:read` | [Retrieve an itinerary](itineraries.md#retrieve-a-single-itinerary) |
-| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/itineraries` | `files:write` | [Create a v3 itinerary with its events](itineraries.md#create-an-itinerary) |
-
-### Lookbooks
-
-| Method | Endpoint | Scope | Description |
-| ------ | -------- | ----- | ----------- |
-| ![GET](https://img.shields.io/badge/GET-0969da) | `/lookbooks` | `files:read` | [List published lookbooks, by country](lookbooks.md#list-the-accounts-lookbooks) |
-| ![GET](https://img.shields.io/badge/GET-0969da) | `/files/{file_id}/lookbooks` | `files:read` | [List a file's lookbooks](lookbooks.md#list-a-files-lookbooks) |
-| ![GET](https://img.shields.io/badge/GET-0969da) | `/files/{file_id}/lookbooks/{id}` | `files:read` | [Retrieve a lookbook](lookbooks.md#retrieve-a-single-lookbook) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals` | `files:read` | [List itineraries and lookbooks, by file, kind, published state or country](proposals.md#list-proposals) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals/{id}` | `files:read` | [Retrieve an itinerary or a lookbook](proposals.md#retrieve-a-single-proposal) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals` | `files:write` | [Create a v3 itinerary or lookbook](proposals.md#create-a-proposal) |
 
 ### Contents
 
@@ -223,11 +215,11 @@ Each access token gets its own budget for each resource (contacts, files, tasks 
 | -------- | ------ |
 | Any request | `20` per 10 seconds |
 | List requests (`GET` on a collection) | `10` per 10 seconds |
-| [Itinerary create](itineraries.md#create-an-itinerary) | `10` per minute |
+| [Proposal create](proposals.md#create-a-proposal) | `10` per minute |
 
 A request that goes over a budget gets `429` with the error envelope and a `Retry-After`
 header giving the seconds to wait: the length of that budget's window (`10`, or `60` for
-itinerary create). Refused requests count toward the budget, so back off rather than
+proposal create). Refused requests count toward the budget, so back off rather than
 retrying at once.
 
 The OAuth endpoints are limited per IP address instead, since they run before a token

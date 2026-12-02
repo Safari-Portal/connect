@@ -1,0 +1,28 @@
+meta {
+  name: List the itineraries and lookbooks on the files the token can see
+  type: http
+  seq: 1
+}
+get {
+  url: {{baseUrl}}/acc/:acc_id/proposals
+  body: none
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+}
+params:query {
+  ~file_id: 
+  ~kind: 
+  ~published: 
+  ~country_codes: 
+  ~page: 
+  ~limit: 
+}
+docs {
+  List the itineraries and lookbooks on the files the token can see
+
+  Itineraries and lookbooks on the files the token can see, drafts included, newest first. `kind` on each row tells them apart.
+
+  Scopes: files:read
+}

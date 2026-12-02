@@ -98,58 +98,53 @@ paths:
           $ref: "#/components/responses/UnprocessableEntity"
         "429":
           $ref: "#/components/responses/TooManyRequests"
-  /acc/{acc_id}/itineraries:
+  /acc/{acc_id}/proposals:
     get:
-      operationId: listItineraries
-      summary: List the itineraries on the files the token can see
+      operationId: listProposals
+      summary: List the itineraries and lookbooks on the files the token can see
       description: >-
-        Lists every itinerary, drafts included, on the files the token can see, newest first.
-        `file_id` narrows the list to one file; `published=true` and `country_codes` narrow it
-        to published itineraries and are refused with a 422 on the legacy (v2) builder, whose
-        itineraries are never published (`published=false` lists them as usual).
+        Itineraries and lookbooks on the files the token can see, drafts included, newest first.
+        `kind` on each row tells them apart.
       security:
         - oauth2: [files:read]
       parameters:
         - $ref: "#/components/parameters/AccId"
-        - $ref: "#/components/parameters/ItineraryFileId"
-        - $ref: "#/components/parameters/Published"
+        - $ref: "#/components/parameters/ProposalFileId"
+        - $ref: "#/components/parameters/ProposalKind"
+        - $ref: "#/components/parameters/ProposalPublished"
         - $ref: "#/components/parameters/CountryCodes"
         - $ref: "#/components/parameters/Page"
         - $ref: "#/components/parameters/Limit"
       responses:
         "200":
-          $ref: "#/components/responses/ItineraryList"
+          $ref: "#/components/responses/ProposalList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
-        "422":
-          $ref: "#/components/responses/UnprocessableEntity"
         "429":
           $ref: "#/components/responses/TooManyRequests"
     post:
-      operationId: createItinerary
-      summary: Create a v3 itinerary
+      operationId: createProposal
+      summary: Create a v3 itinerary or lookbook
       description: >-
-        Creates the itinerary on the Calendar Builder, with its default pages (cover, travel
-        brief, map and days) and, optionally, its day-by-day events in the same request.
+        Creates an itinerary (on the Calendar Builder) or a lookbook on a file, with its
+        default pages. `kind` is required. Only the proposal's own fields are written:
+        events are not part of this request, and the API cannot add them to an itinerary
+        yet.
 
 
-        Events carry real dates: the server derives the day slots and their order within
-        a day, so the body never contains a day number, an index or a position, and the
-        trip's own dates follow its first and last event — there is no trip_start_date
-        to send.
-
-
-        Only accounts whose itineraries are on the v3 builder can be written to; an account
-        whose itineraries are still on the legacy builder answers 403 and keeps using the
-        legacy API, whichever builder its lookbooks are on.
-
-
-        `file_id` names the file the itinerary belongs to. A missing `file_id`, or one that is
-        not a file the token can see in this account, is a 422.
+        A lookbook on an account that does not have v3 lookbooks yet, or any proposal on an
+        account whose plan has no Itineraries, answers 403. A missing or unknown `kind`, a
+        missing `file_id`, or one that is not a file the token can see in this account, or a
+        missing `title`, is a 422. `file_id` is read only from the `proposal` envelope. A body
+        sent without the envelope answers 400 when it has none of `kind`, `title`,
+        `prepared_for` or `subheadline` at the top level; otherwise its `file_id` is lost, so
+        with a known `kind` it answers 422 `file_id is required`.
       security:
         - oauth2: [files:write]
       parameters:
@@ -160,26 +155,28 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ItineraryWrite"
+              $ref: "#/components/schemas/ProposalWrite"
       responses:
         "201":
-          $ref: "#/components/responses/ItineraryWriteResult"
+          $ref: "#/components/responses/ProposalWriteResult"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/IdempotencyKeyInUse"
         "422":
           $ref: "#/components/responses/UnprocessableEntity"
         "429":
           $ref: "#/components/responses/TooManyRequests"
-  /acc/{acc_id}/itineraries/{id}:
+  /acc/{acc_id}/proposals/{id}:
     get:
-      operationId: getItinerary
-      summary: Retrieve a single itinerary (metadata only)
+      operationId: getProposal
+      summary: Retrieve a single itinerary or lookbook (metadata only)
       security:
         - oauth2: [files:read]
       parameters:
@@ -191,29 +188,7 @@ paths:
             type: string
       responses:
         "200":
-          $ref: "#/components/responses/ItineraryShow"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/Forbidden"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "429":
-          $ref: "#/components/responses/TooManyRequests"
-  /acc/{acc_id}/lookbooks:
-    get:
-      operationId: listLookbooks
-      summary: List the account's published lookbooks, optionally filtered by country
-      security:
-        - oauth2: [files:read]
-      parameters:
-        - $ref: "#/components/parameters/AccId"
-        - $ref: "#/components/parameters/CountryCodes"
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/Limit"
-      responses:
-        "200":
-          $ref: "#/components/responses/LookbookList"
+          $ref: "#/components/responses/ProposalShow"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -259,8 +234,10 @@ paths:
         - name: id
           in: path
           required: true
+          description: The page's `id` from the list; a numeric id is not found.
           schema:
             type: string
+            example: cp_JyBWvJHP2tfL
       responses:
         "200":
           $ref: "#/components/responses/ContentShow"
@@ -764,122 +741,6 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/FileNoteShow"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/Forbidden"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "429":
-          $ref: "#/components/responses/TooManyRequests"
-  /acc/{acc_id}/files/{file_id}/itineraries:
-    get:
-      operationId: listFileItineraries
-      summary: List a file's itineraries (metadata only)
-      deprecated: true
-      description: Use `GET /acc/{acc_id}/itineraries?file_id=…`, which answers the same.
-      security:
-        - oauth2: [files:read]
-      parameters:
-        - $ref: "#/components/parameters/AccId"
-        - name: file_id
-          in: path
-          required: true
-          schema:
-            type: string
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/Limit"
-      responses:
-        "200":
-          $ref: "#/components/responses/ItineraryList"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/Forbidden"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "429":
-          $ref: "#/components/responses/TooManyRequests"
-  /acc/{acc_id}/files/{file_id}/itineraries/{id}:
-    get:
-      operationId: getFileItinerary
-      summary: Retrieve a single itinerary (metadata only)
-      deprecated: true
-      description: >-
-        Use `GET /acc/{acc_id}/itineraries/{id}`. This route also answers 404 for an itinerary
-        on a file other than `file_id`.
-      security:
-        - oauth2: [files:read]
-      parameters:
-        - $ref: "#/components/parameters/AccId"
-        - name: file_id
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        "200":
-          $ref: "#/components/responses/ItineraryShow"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/Forbidden"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "429":
-          $ref: "#/components/responses/TooManyRequests"
-  /acc/{acc_id}/files/{file_id}/lookbooks:
-    get:
-      operationId: listFileLookbooks
-      summary: List a file's lookbooks (metadata only)
-      security:
-        - oauth2: [files:read]
-      parameters:
-        - $ref: "#/components/parameters/AccId"
-        - name: file_id
-          in: path
-          required: true
-          schema:
-            type: string
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/Limit"
-      responses:
-        "200":
-          $ref: "#/components/responses/LookbookList"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/Forbidden"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "429":
-          $ref: "#/components/responses/TooManyRequests"
-  /acc/{acc_id}/files/{file_id}/lookbooks/{id}:
-    get:
-      operationId: getFileLookbook
-      summary: Retrieve a single lookbook (metadata only)
-      security:
-        - oauth2: [files:read]
-      parameters:
-        - $ref: "#/components/parameters/AccId"
-        - name: file_id
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        "200":
-          $ref: "#/components/responses/LookbookShow"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -1484,7 +1345,7 @@ components:
           tokenUrl: https://connect.safariportal.dev/oauth/token
           scopes:
             files:read: Read files and their events, notes, categories, and stages
-            files:write: Create and update files, add notes to them, and create itineraries
+            files:write: Create and update files, add notes to them, and create itineraries and lookbooks
             files:delete: Delete files
             contacts:read: Read contacts
             contacts:write: Create and update contacts
@@ -1578,18 +1439,26 @@ components:
       schema:
         type: string
         enum: [next_7_days, this_week, next_week]
-    ItineraryFileId:
+    ProposalFileId:
       name: file_id
       in: query
       required: false
-      description: Keep only the itineraries on this file. A file the token cannot see is a 404.
+      description: Keep only the proposals on this file. A file the token cannot see is a 404.
       schema:
         type: string
-    Published:
+    ProposalKind:
+      name: kind
+      in: query
+      required: false
+      description: Keep only itineraries or only lookbooks. Any other value is a 400.
+      schema:
+        type: string
+        enum: [itinerary, lookbook]
+    ProposalPublished:
       name: published
       in: query
       required: false
-      description: "`true` keeps only published itineraries; omitted or `false` lists drafts too."
+      description: "`true` keeps only published proposals; omitted or `false` lists drafts too."
       schema:
         type: boolean
     CountryCodes:
@@ -1803,7 +1672,7 @@ components:
     TooManyRequests:
       description: >-
         The token's budget for this resource is spent — 20 requests per 10 seconds, 10 of them
-        list requests (itinerary create allows 10 per minute). Refused requests count too; wait
+        list requests; proposal create has its own budget of 10 per minute. Refused requests count too; wait
         the seconds `Retry-After` gives and resend.
       headers:
         Retry-After:
@@ -1923,9 +1792,9 @@ components:
                   - $ref: "#/components/schemas/ResourceIdentity"
             required:
               - data
-    ItineraryWriteResult:
+    ProposalWriteResult:
       description: >
-        The itinerary. Full representation for a token holding `files:read`; otherwise just
+        The proposal. Full representation for a token holding `files:read`; otherwise just
         the id, since echoing the record back is a read.
       headers:
         Idempotent-Replayed:
@@ -1938,10 +1807,39 @@ components:
             properties:
               data:
                 oneOf:
-                  - $ref: "#/components/schemas/ItineraryDetail"
+                  - $ref: "#/components/schemas/ProposalDetail"
                   - $ref: "#/components/schemas/ResourceIdentity"
             required:
               - data
+    ProposalShow:
+      description: The itinerary or lookbook
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              data:
+                $ref: "#/components/schemas/ProposalDetail"
+            required:
+              - data
+    ProposalList:
+      description: A page of itineraries and lookbooks
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Proposal"
+              meta:
+                $ref: "#/components/schemas/PaginationMeta"
+            required:
+              - data
+              - meta
     TaskWriteResult:
       description: >
         The task. Full representation for a token holding `tasks:read`; otherwise just the id,
@@ -2062,64 +1960,6 @@ components:
                   - $ref: "#/components/schemas/ResourceIdentity"
             required:
               - data
-    ItineraryShow:
-      description: The itinerary
-      content:
-        application/json:
-          schema:
-            type: object
-            additionalProperties: false
-            properties:
-              data:
-                $ref: "#/components/schemas/ItineraryDetail"
-            required:
-              - data
-    ItineraryList:
-      description: A page of itineraries
-      content:
-        application/json:
-          schema:
-            type: object
-            additionalProperties: false
-            properties:
-              data:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Itinerary"
-              meta:
-                $ref: "#/components/schemas/PaginationMeta"
-            required:
-              - data
-              - meta
-    LookbookShow:
-      description: The lookbook
-      content:
-        application/json:
-          schema:
-            type: object
-            additionalProperties: false
-            properties:
-              data:
-                $ref: "#/components/schemas/LookbookDetail"
-            required:
-              - data
-    LookbookList:
-      description: A page of lookbooks
-      content:
-        application/json:
-          schema:
-            type: object
-            additionalProperties: false
-            properties:
-              data:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Lookbook"
-              meta:
-                $ref: "#/components/schemas/PaginationMeta"
-            required:
-              - data
-              - meta
     ContentShow:
       description: The Content Library page
       content:
@@ -2648,24 +2488,26 @@ components:
                   - value
       required:
         - contact
-    ItineraryWrite:
+    ProposalWrite:
       type: object
-      description: Request body for creating a v3 itinerary.
-      # The example drives the generated Bruno template: a bare itinerary, since an event's
-      # fields depend on its kind (itineraries.md, "Events by kind").
+      description: Request body for creating a v3 itinerary or lookbook.
       example:
-        itinerary:
+        proposal:
+          kind: itinerary
           file_id: ""
           title: ""
           prepared_for: ""
       properties:
-        itinerary:
+        proposal:
           type: object
-          required: [file_id]
+          required: [kind, file_id, title]
           properties:
+            kind:
+              type: string
+              enum: [itinerary, lookbook]
             file_id:
               type: string
-              description: Id of the file (trip) the itinerary belongs to.
+              description: Id of the file (trip) the proposal belongs to.
             title:
               type: string
             prepared_for:
@@ -2674,79 +2516,7 @@ components:
             subheadline:
               type: string
               nullable: true
-            events:
-              type: array
-              maxItems: 50
-              description: >-
-                Day-by-day events, created with the itinerary. A list of anything but
-                objects is a 400; a refusal on a field is a 422 naming the index of the
-                offending entry, and nothing is created. At most 50 per request, and the
-                events laid out day by day together cover at most 180 days (each counts
-                its days, both ends included; a multi_day_page event writes no days and
-                does not count), so the whole batch answers inside one response. There
-                is no endpoint yet to add events to an existing itinerary.
-              items:
-                type: object
-                properties:
-                  kind:
-                    type: string
-                    enum: [flight, transportation, accommodation, activity, area, information]
-                  title:
-                    type: string
-                    nullable: true
-                    description: >-
-                      Shown on the event's first day instead of the automatic title, as when
-                      typed in the builder; omit it to keep the automatic one.
-                  start_date:
-                    type: string
-                    description: YYYY-MM-DD.
-                  end_date:
-                    type: string
-                    description: >-
-                      YYYY-MM-DD. Omit it for a single-day event: an absent end_date
-                      takes the start_date. A FlightStats flight ignores it and ends as
-                      many days after start_date as it lands after it departs.
-                  display_settings:
-                    type: object
-                    description: >-
-                      How the event is drawn across its days. The modes depend on kind; omit
-                      it to take the kind's default.
-                    properties:
-                      mode:
-                        type: string
-                        enum:
-                          - multi_day_page
-                          - content_on_start_day_with_daily_summary
-                          - check_in_out_only
-                          - check_in_overnights_check_out
-                          - arrival_day_only
-                        description: >-
-                          Each kind allows only some of these (itineraries.md, "Events by
-                          kind"); multi_day_page needs more than one day.
-                  content_id:
-                    type: string
-                    nullable: true
-                    description: >-
-                      Content Library page to attach, an `id` from `GET /acc/{account_id}/contents`.
-                      Must be published and visible to the account; an accommodation event accepts
-                      a property or miscellaneous page only.
-                  data:
-                    type: object
-                    additionalProperties: true
-                    description: >-
-                      Kind-specific fields, listed per kind in itineraries.md ("Events by
-                      kind"). A field the kind does not have is dropped; a list sent where an
-                      object belongs, or the other way round, is a 422, and so is a time
-                      not sent as HH:MM on a 24-hour clock. A flight is dated by the event's
-                      start_date (a manual one also by its end_date); the one date here is a FlightStats flight's
-                      flight_date, the date it was searched for.
-                required:
-                  - kind
-                  - start_date
-          required:
-            - title
-      required:
-        - itinerary
+      required: [proposal]
     TaskWrite:
       type: object
       description: Request body for creating a task.
@@ -3556,6 +3326,9 @@ components:
       properties:
         id:
           type: string
+          pattern: "^cp_[0-9A-Za-z]+$"
+          example: cp_JyBWvJHP2tfL
+          description: The page's SQID, its only identifier in the API.
         kind:
           type: string
           enum: [property, area, activity, miscellaneous, about_us, about_safari, pre_travel_info]
@@ -3578,6 +3351,9 @@ components:
       properties:
         id:
           type: string
+          pattern: "^cp_[0-9A-Za-z]+$"
+          example: cp_JyBWvJHP2tfL
+          description: The page's SQID, as in the list.
         kind:
           type: string
           enum: [property, area, activity, miscellaneous, about_us, about_safari, pre_travel_info]
@@ -3689,17 +3465,16 @@ components:
         - portfolios
         - created_at
         - updated_at
-    Itinerary:
+    Proposal:
       type: object
+      description: A v3 itinerary or lookbook; `kind` tells them apart.
       additionalProperties: false
       properties:
         id:
           type: string
-        version:
+        kind:
           type: string
-          enum:
-            - v2
-            - v3
+          enum: [itinerary, lookbook]
         file_id:
           type: string
         title:
@@ -3711,38 +3486,32 @@ components:
         start_date:
           type: string
           nullable: true
+          description: The trip's first day (YYYY-MM-DD). Present on an itinerary only.
         end_date:
           type: string
           nullable: true
-        confirmed:
-          type: boolean
-          nullable: true
+          description: The trip's last day (YYYY-MM-DD). Present on an itinerary only.
         created_at:
           type: string
         updated_at:
           type: string
       required:
         - id
-        - version
+        - kind
         - file_id
         - title
         - prepared_for
-        - start_date
-        - end_date
-        - confirmed
         - created_at
         - updated_at
-    ItineraryDetail:
+    ProposalDetail:
       type: object
       additionalProperties: false
       properties:
         id:
           type: string
-        version:
+        kind:
           type: string
-          enum:
-            - v2
-            - v3
+          enum: [itinerary, lookbook]
         file_id:
           type: string
         title:
@@ -3754,93 +3523,23 @@ components:
         start_date:
           type: string
           nullable: true
+          description: The trip's first day (YYYY-MM-DD). Present on an itinerary only.
         end_date:
           type: string
           nullable: true
-        confirmed:
-          type: boolean
-          nullable: true
+          description: The trip's last day (YYYY-MM-DD). Present on an itinerary only.
         created_at:
           type: string
         updated_at:
           type: string
         countries:
           type: array
+          description: The countries of the published version; empty until it is published.
           items:
             $ref: "#/components/schemas/LocationCountry"
       required:
         - id
-        - version
-        - file_id
-        - title
-        - prepared_for
-        - start_date
-        - end_date
-        - confirmed
-        - created_at
-        - updated_at
-        - countries
-    Lookbook:
-      type: object
-      additionalProperties: false
-      properties:
-        id:
-          type: string
-        version:
-          type: string
-          enum:
-            - v2
-            - v3
-        file_id:
-          type: string
-        title:
-          type: string
-          nullable: true
-        prepared_for:
-          type: string
-          nullable: true
-        created_at:
-          type: string
-        updated_at:
-          type: string
-      required:
-        - id
-        - version
-        - file_id
-        - title
-        - prepared_for
-        - created_at
-        - updated_at
-    LookbookDetail:
-      type: object
-      additionalProperties: false
-      properties:
-        id:
-          type: string
-        version:
-          type: string
-          enum:
-            - v2
-            - v3
-        file_id:
-          type: string
-        title:
-          type: string
-          nullable: true
-        prepared_for:
-          type: string
-          nullable: true
-        created_at:
-          type: string
-        updated_at:
-          type: string
-        countries:
-          type: array
-          items:
-            $ref: "#/components/schemas/LocationCountry"
-      required:
-        - id
-        - version
+        - kind
         - file_id
         - title
         - prepared_for

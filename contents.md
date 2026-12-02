@@ -28,7 +28,7 @@ only).
 
 ```json
 {
-  "id": "40161",
+  "id": "cp_JyBWvJHP2tfL",
   "kind": "property",
   "name": "Angama Mara",
   "handle": "angama_mara"
@@ -39,7 +39,7 @@ only).
 
 | Field    | Type   | Description                                                              |
 | -------- | ------ | ------------------------------------------------------------------------ |
-| `id`     | string | Unique identifier — what an itinerary event takes as `content_id`        |
+| `id`     | string | The page's SQID (`cp_…`) — what an itinerary event takes as `content_id` |
 | `kind`   | string | `property`, `area`, `activity`, `miscellaneous`, `about_us`, `about_safari` or `pre_travel_info` |
 | `name`   | string | Page name as shown in the Content Library                                |
 | `handle` | string | The page's handle                                                        |
@@ -51,7 +51,7 @@ only).
 | `contents:read` | List, Retrieve |
 
 The Content Library is not part of a file, so `files:read` does not open it: an integration
-that writes itineraries asks for `contents:read` too. An app registered before this scope
+that reads it asks for `contents:read` too. An app registered before this scope
 shipped has to add it first — see [Scopes](authentication.md#scopes).
 
 ## Endpoints
@@ -90,7 +90,7 @@ curl "https://connect.safariportal.dev/acc/{account_id}/contents?q=angama&kind=p
 ```json
 {
   "data": [
-    { "id": "40161", "kind": "property", "name": "Angama Mara", "handle": "angama_mara" }
+    { "id": "cp_JyBWvJHP2tfL", "kind": "property", "name": "Angama Mara", "handle": "angama_mara" }
   ],
   "meta": {
     "total_count": 1,
@@ -124,11 +124,11 @@ GET /acc/{account_id}/contents/{id}
 Requires `contents:read`. Returns one page the account's Content Library lists: every page
 the list returns, plus library pages that have not been published yet. Those are the account's
 own drafts and pages another agency shared before publishing them; neither is a valid
-`content_id` until it is published, and another agency's has a `null` `location`. Any other id
-returns `404`.
+`content_id` until it is published, and another agency's has a `null` `location`. Any other id,
+a numeric one included, returns `404`.
 
 ```bash
-curl "https://connect.safariportal.dev/acc/{account_id}/contents/40161" \
+curl "https://connect.safariportal.dev/acc/{account_id}/contents/cp_JyBWvJHP2tfL" \
   -H "Authorization: Bearer <access_token>"
 ```
 
@@ -137,7 +137,7 @@ curl "https://connect.safariportal.dev/acc/{account_id}/contents/40161" \
 ```json
 {
   "data": {
-    "id": "40161",
+    "id": "cp_JyBWvJHP2tfL",
     "kind": "property",
     "name": "Angama Mara",
     "handle": "angama_mara",

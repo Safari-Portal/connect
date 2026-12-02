@@ -1,0 +1,32 @@
+meta {
+  name: Create a v3 itinerary or lookbook
+  type: http
+  seq: 2
+}
+post {
+  url: {{baseUrl}}/acc/:acc_id/proposals
+  body: json
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+}
+body:json {
+  {
+    "proposal": {
+      "kind": "itinerary",
+      "file_id": "",
+      "title": "",
+      "prepared_for": ""
+    }
+  }
+}
+docs {
+  Create a v3 itinerary or lookbook
+
+  Creates an itinerary (on the Calendar Builder) or a lookbook on a file, with its default pages. `kind` is required. Only the proposal's own fields are written: events are not part of this request, and the API cannot add them to an itinerary yet.
+
+  A lookbook on an account that does not have v3 lookbooks yet, or any proposal on an account whose plan has no Itineraries, answers 403. A missing or unknown `kind`, a missing `file_id`, or one that is not a file the token can see in this account, or a missing `title`, is a 422. `file_id` is read only from the `proposal` envelope. A body sent without the envelope answers 400 when it has none of `kind`, `title`, `prepared_for` or `subheadline` at the top level; otherwise its `file_id` is lost, so with a known `kind` it answers 422 `file_id is required`.
+
+  Scopes: files:write
+}
