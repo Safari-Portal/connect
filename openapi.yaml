@@ -6,6 +6,8 @@ info:
     Machine-readable contract for the Safari Portal Connect API. See the narrative
     documentation in README.md for the auth flow, conventions, and per-resource prose.
     All resource ids are opaque strings.
+    The API is still in active development: a breaking change can ship without a
+    deprecation period. CHANGELOG.md lists the changes from 2 December 2026 on.
 servers:
   - url: https://connect.safariportal.dev
     description: Production
@@ -505,6 +507,8 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/FileList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":

@@ -8,6 +8,11 @@ Access is authorized per user and per account using OAuth 2.1, so an integration
 on behalf of a specific member within a specific account, limited to the scopes the
 user granted.
 
+> [!WARNING]
+> **The Connect API is still in active development.** Endpoints, fields and ids can
+> change, and a breaking change can ship without a deprecation period. The
+> [changelog](CHANGELOG.md) lists the changes from 2 December 2026 on, with breaking changes marked.
+
 - **Base URL:** `https://connect.safariportal.dev`
 - **Format:** JSON only (`Content-Type: application/json` for request bodies)
 - **Auth:** OAuth 2.1 bearer tokens — see [Authentication](authentication.md)
