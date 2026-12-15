@@ -60,6 +60,10 @@ The retrieve endpoint returns everything above plus four additional fields:
       "direction": "receivable",
       "amount": 262500,
       "currency": "USD",
+      "amount_gross": 262500,
+      "fees": 7643,
+      "amount_net": 254857,
+      "settlement_currency": "USD",
       "status": "paid",
       "due_date": "2026-04-01",
       "paid_at": "2026-03-28T11:05:00.000Z"
@@ -69,6 +73,10 @@ The retrieve endpoint returns everything above plus four additional fields:
       "direction": "receivable",
       "amount": 262500,
       "currency": "USD",
+      "amount_gross": null,
+      "fees": null,
+      "amount_net": null,
+      "settlement_currency": null,
       "status": "planned",
       "due_date": "2026-07-01",
       "paid_at": null
@@ -111,8 +119,12 @@ The following four fields are **only present on the retrieve (show) endpoint**:
 | ----------- | ------------------------ | ------------------------------------------------------------------------ |
 | `id`        | string                   | Unique identifier for the payment                                        |
 | `direction` | string                   | `receivable` (incoming payment) or `refund` (outgoing refund)            |
-| `amount`    | integer                  | Amount in minor units (cents)                                            |
+| `amount`    | integer                  | Amount billed, in minor units (cents) of `currency`                      |
 | `currency`  | string                   | ISO 4217 currency code                                                   |
+| `amount_gross` | integer \| null | Settled amount before processing fees, in minor units of `settlement_currency`. `null` until the payment settles. |
+| `fees`        | integer \| null          | Processing fees taken from the settled amount, in minor units of `settlement_currency`. `0` when none were charged, `null` until the payment settles. |
+| `amount_net`  | integer \| null          | Settled amount after fees (`amount_gross` less `fees`), in minor units of `settlement_currency`. `null` until the payment settles. |
+| `settlement_currency` | string \| null  | ISO 4217 code the payment settled in. It can differ from `currency` when the processor converted the payment. `null` until the payment settles. |
 | `status`    | string                   | One of `planned`, `pending`, `paid`, `failed`, `voided`                 |
 | `due_date`  | string (ISO date) \| null| Due date in `YYYY-MM-DD` format, or `null` if not set                   |
 | `paid_at`   | string (ISO 8601) \| null| When the payment was marked paid, or `null` if not yet paid              |

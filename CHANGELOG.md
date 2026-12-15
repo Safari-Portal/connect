@@ -7,6 +7,13 @@ The API is still in active development, so a change can ship without a deprecati
 period. Breaking changes are marked **Breaking**: an integration built on the earlier
 behavior needs to change.
 
+## 2026-12-16
+
+- Invoice and expense payments carry `amount_gross`, `fees` and `amount_net`, with the
+  `settlement_currency` they are in, which can differ from the payment's `currency`. They
+  are `null` until the payment settles. `amount` is unchanged: it is still the amount billed
+  (or, on an expense, the amount to pay).
+
 ## 2026-12-03
 
 - **Breaking:** `GET /files` answers `400 Invalid filter` for a filter it cannot read, such

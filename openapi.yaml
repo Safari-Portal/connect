@@ -2821,6 +2821,22 @@ components:
         currency:
           type: string
           nullable: true
+        amount_gross:
+          type: integer
+          nullable: true
+          description: Settled amount before processing fees, in minor units of `settlement_currency`. Null until the payment settles.
+        fees:
+          type: integer
+          nullable: true
+          description: Processing fees taken from the settled amount, in minor units of `settlement_currency`. Null until the payment settles.
+        amount_net:
+          type: integer
+          nullable: true
+          description: Settled amount after processing fees (`amount_gross` less `fees`), in minor units of `settlement_currency`. Null until the payment settles.
+        settlement_currency:
+          type: string
+          nullable: true
+          description: ISO 4217 code the payment settled in, which may differ from `currency`. Null until the payment settles.
         status:
           type: string
           nullable: true
@@ -2835,6 +2851,10 @@ components:
         - direction
         - amount
         - currency
+        - amount_gross
+        - fees
+        - amount_net
+        - settlement_currency
         - status
         - due_date
         - paid_at
