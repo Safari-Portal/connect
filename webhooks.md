@@ -1,9 +1,10 @@
 # Webhooks
 
-Webhooks tell your integration when a record is created, so you don't have to poll. When a
-file, contact, task, invoice, expense, or form submission is created in an account where a
-member has authorized your app, Safari Portal sends a small signed `POST` to your endpoint.
-Your integration then fetches the record from the Connect API with that member's token.
+Webhooks tell your integration when a record is created, and when a file changes, so you
+don't have to poll. When a file, contact, task, invoice, expense, or form submission is
+created, or a file is changed, deleted or restored, in an account where a member has
+authorized your app, Safari Portal sends a small signed `POST` to your endpoint. Your
+integration then fetches the record from the Connect API with that member's token.
 
 ## Overview
 
@@ -17,7 +18,7 @@ select **Webhooks**. For each endpoint you set:
 - **Endpoint URL** — a public `https://` URL. Plain HTTP, and addresses that point to a
   private or internal network, are rejected.
 - **Description** — optional, for your own reference.
-- **Events** — the event types to receive, or **All events**.
+- **Events** — the event types to receive. A new endpoint starts with every type ticked.
 
 Notes:
 
@@ -32,20 +33,26 @@ Notes:
 
 ## Events
 
-Every event announces a record that was **created**.
+`*.created` events announce a new record. File events also announce a file's later changes.
 
-| Event type | Sent when | Scope the grant needs |
-| ---------- | --------- | --------------------- |
+| Event type | Sent when | Scopes the grant needs |
+| ---------- | --------- | ---------------------- |
 | `file.created` | A file (trip) is created | `files:read` |
+| `file.updated` | A file field the API returns changes; `data.changed` names the fields (see [below](#when-file-change-events-fire)) | `files:read` |
+| `file.status_changed` | A file's `status` changes | `files:read` |
+| `file.stage_changed` | A file's `stage_id` changes, including to or from `null` | `files:read` |
+| `file.consultant_changed` | A file's `consultant_id` changes | `files:read` |
+| `file.travelers_changed` | A contact joins or leaves a file's travelers | `files:read` and `contacts:read` |
+| `file.deleted` | A file is deleted (it can be restored in the app for 30 days) | `files:read` |
+| `file.restored` | A deleted file is restored | `files:read` |
 | `contact.created` | A contact is created | `contacts:read` |
 | `task.created` | A task is created | `tasks:read` |
 | `invoice.created` | An invoice becomes shareable (see below) | `financials:read` |
 | `expense.created` | An expense is created | `financials:read` |
 | `form_submission.created` | A form submission is confirmed (see below) | `forms:read` |
 
-An endpoint set to **All events** (`*`) receives every event type, including types added
-later. Ignore any `type` your handler doesn't recognise and still respond with a `2xx`, so a new
-event type never looks like a failing endpoint.
+An endpoint receives only the event types ticked for it. A type added later reaches it once you
+tick that type in the endpoint's settings.
 
 ### When "created" fires
 
@@ -60,15 +67,47 @@ Two are different:
   traveler to verify their email, that is when the email is verified, not when the form is
   submitted.
 
+### When file change events fire
+
+- `file.updated` fires when any of these fields changes: `name`, `status`, `priority`, `stage_id`,
+  `source`, `trip_type`, `travel_region`, `license_type`, `channel`, `consultant_id`, `tags`,
+  `estimated_start_date`, `estimated_end_date`, `estimated_value`, `estimated_profit`,
+  `confirmed_at`, `sales_consultants`, `partner_agents`, `trip_leaders`, `suppliers`.
+  `data.changed` lists the ones that changed. It does not fire for `start_date` and `end_date`,
+  which follow the confirmed itinerary or proposal, for a `channel` derived from white-labeling,
+  or when a category, user or contact the file names is renamed.
+- A change to `status`, `stage_id` or `consultant_id` sends its own event **and** `file.updated`.
+  Subscribe to the one you need.
+- A change to the travelers sends only `file.travelers_changed`, never `file.updated`. It fires
+  when a contact joins or leaves the list, not when a contact already on it is added again
+  another way.
+- One change in the app or one API request sends at most one event of each type per file. Several
+  edits in the app send several events.
+- Removing a stage, category, member, contact or user changes the files that named it, and those
+  files send events too.
+- A file created and changed in the same request sends only `file.created`.
+- Nothing is sent for a deleted file until it is restored. Restoring a confirmed file moves it
+  back to the pipeline, which sends `file.updated` and `file.status_changed` after
+  `file.restored`. Deleting a confirmed file first moves it back to the pipeline, so
+  `file.updated` and `file.status_changed`, with `request: null`, come before `file.deleted`.
+- Some travelers come from another record, such as a guest portal or a form submission. When
+  that record is deleted, or a form submission is confirmed, the traveler can appear on or
+  leave the file without a `file.travelers_changed`. Fetch the file to see its current
+  travelers.
+
 ### Who is told
 
 Webhooks follow the same visibility rules as the API. A record is announced to a member's
 grant only if the member could see it in the matching list endpoint at that moment, and only
-if the grant holds the scope in the table above. For example, a member who can only see
+if the grant holds the scopes in the table above. For example, a member who can only see
 their own contacts is never told about anyone else's.
 
-- A record that **becomes** visible to a member later, for example a contact reassigned to
-  them, is not announced to them.
+- Visibility is checked when the event is sent, against the record as it is then. A member who
+  gains a file, for example when it is reassigned to them, receives its `file.updated` and
+  `file.consultant_changed` without ever having received `file.created`, so upsert on any file
+  event. A member who loses a file receives nothing more about it. A contact reassigned to a
+  member is still not announced to them.
+- `file.deleted` reaches every member who could list the file before it was deleted.
 - One event can produce several deliveries: if two members of an account authorized your app,
   each one's grant receives its own delivery of the same event, with their own `user_id`. If
   the same member authorized the app more than once, only their newest authorization
@@ -105,9 +144,26 @@ so access is always checked against your token when you fetch it.
 | `created_at` | When the event was recorded, in ISO 8601 UTC. |
 | `account_id` | The account the record belongs to. Use it as `{account_id}` in the API path. |
 | `user_id` | The member whose authorization this delivery is for. Fetch the record with **that member's** access token. |
-| `request` | Set when your app created this record through the API, `null` otherwise; records created as a side effect (e.g. tasks from a task template) carry `null` too. `request.client_id` is your app's `client_id`, so you can recognize records you created yourself. Events are still sent to you for them. |
+| `request` | Set when your app made this change through the API (created the record, or for file events, changed or deleted the file), `null` otherwise; records created or changed as a side effect (e.g. tasks from a task template) carry `null` too. `request.client_id` is your app's `client_id`, so you can recognize changes you made yourself. Events are still sent to you for them. |
 | `data.object.type` | `file`, `contact`, `task`, `invoice`, `expense`, or `form_submission`. |
 | `data.object.id` | The record's id. |
+| `data.changed` | `file.updated` only: the fields that changed, as [Files](files.md) names them. No values: fetch the file. |
+
+```json
+{
+  "id": "evt_8sKq2mXbT4wLp9Ha",
+  "object": "event",
+  "type": "file.updated",
+  "created_at": "2026-12-16T10:15:02Z",
+  "account_id": "42",
+  "user_id": "7",
+  "request": null,
+  "data": {
+    "object": { "type": "file", "id": "1234" },
+    "changed": ["status", "confirmed_at"]
+  }
+}
+```
 
 As everywhere in the Connect API, ids are strings — see
 [Identifiers](README.md#identifiers).
@@ -127,7 +183,8 @@ member named by `user_id`:
 | `form_submission` | `GET /acc/{account_id}/form_submissions/{id}` — see [Form Submissions](form_submissions.md) |
 
 The record can be changed or deleted between the event and your fetch. Treat the event as a
-prompt to look, and expect an occasional `404`.
+prompt to look, and expect an occasional `404`. A deleted file always answers `404`, so after
+`file.deleted` there is nothing to fetch.
 
 ## Verifying signatures
 

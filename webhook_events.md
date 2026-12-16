@@ -1,12 +1,14 @@
 # Webhook Events
 
 Webhook events are the events behind [webhooks](webhooks.md): one record for every file,
-contact, task, invoice, expense, or form submission that was created. Use them to catch up
-after your endpoint was down, or to check what a webhook announced.
+contact, task, invoice, expense, or form submission that was created, and for every change,
+deletion or restore of a file. Use them to catch up after your endpoint was down, or to check
+what a webhook announced.
 
 > **Not File Events.** This is unrelated to [File Events](file_events.md), which is the
 > activity timeline of a single file (a proposal being viewed, a status change, and so on).
-> Webhook events only announce that a record was created.
+> Webhook events only announce that a record was created, or that a file changed, and carry
+> no record data.
 
 This is a **read-only** API. Events can be listed and retrieved. There is no create, update,
 or delete, and no search beyond the filters below.
@@ -38,12 +40,13 @@ delivery, and you are already calling with a member's token).
 | ----- | ---- | ----------- |
 | `id` | string | The event id, for example `evt_9Xk2mQp4LrT7vB1z`. It is the same id a webhook delivery of this event carries. It is opaque: store and compare it, but don't parse it or rely on its length. |
 | `object` | string | Always `"event"`. |
-| `type` | string | One of `file.created`, `contact.created`, `task.created`, `invoice.created`, `expense.created`, `form_submission.created`. See [Events](webhooks.md#events). |
+| `type` | string | One of `file.created`, `contact.created`, `task.created`, `invoice.created`, `expense.created`, `form_submission.created`, `file.updated`, `file.status_changed`, `file.stage_changed`, `file.consultant_changed`, `file.travelers_changed`, `file.deleted`, `file.restored`. See [Events](webhooks.md#events). |
 | `created_at` | string (ISO 8601) | When the event was recorded, in UTC, to the second. |
 | `account_id` | string | The account the record belongs to. |
-| `request` | object \| null | `{ "client_id": "…" }` only when **your own app** created the record through the API; `null` otherwise, including for records created in the app or by another integration. |
+| `request` | object \| null | `{ "client_id": "…" }` only when **your own app** made the change through the API (created the record, or for file events, changed or deleted the file); `null` otherwise, including for changes made in the app or by another integration. |
 | `data.object.type` | string | `file`, `contact`, `task`, `invoice`, `expense`, or `form_submission`. |
 | `data.object.id` | string | The record's id. |
+| `data.changed` | array of strings | `file.updated` only: the fields that changed, as [Files](files.md) names them. See [When file change events fire](webhooks.md#when-file-change-events-fire). |
 
 An event is a thin pointer. It carries no record data, so fetch the record itself for its
 current state: see [Fetching the record](webhooks.md#fetching-the-record). Like everywhere in
@@ -54,20 +57,29 @@ the Connect API, ids are strings — see [Identifiers](README.md#identifiers).
 There is no scope of its own. Any token can call these endpoints, and what it sees depends on
 the read scopes it holds:
 
-| Event type | Scope the token needs |
-| ---------- | --------------------- |
+| Event type | Scopes the token needs |
+| ---------- | ---------------------- |
 | `file.created` | `files:read` |
 | `contact.created` | `contacts:read` |
 | `task.created` | `tasks:read` |
 | `invoice.created` | `financials:read` |
 | `expense.created` | `financials:read` |
 | `form_submission.created` | `forms:read` |
+| `file.updated` | `files:read` |
+| `file.status_changed` | `files:read` |
+| `file.stage_changed` | `files:read` |
+| `file.consultant_changed` | `files:read` |
+| `file.travelers_changed` | `files:read` and `contacts:read` |
+| `file.deleted` | `files:read` |
+| `file.restored` | `files:read` |
 
 An event is listed only if both of these hold:
 
-- the token holds the scope for its type, and
+- the token holds the scopes for its type, and
 - the member could list the record in its own endpoint right now. For example, a member who
   can only see their own contacts never sees events for anyone else's.
+
+A deleted file's events stay listed, so `file.deleted` can be caught up.
 
 A token with none of these scopes gets an empty list. An event that is not visible to you
 returns `404` when retrieved, exactly like one that does not exist. A record that later
@@ -164,7 +176,7 @@ event id of this account is a `400` with the usual
     "status": 400,
     "title": "Unknown event type",
     "source": "type",
-    "description": "Unknown: contact.updated. Expected: file.created, contact.created, task.created, invoice.created, expense.created, form_submission.created"
+    "description": "Unknown: contact.updated. Expected: file.created, contact.created, task.created, invoice.created, expense.created, form_submission.created, file.updated, file.status_changed, file.stage_changed, file.consultant_changed, file.travelers_changed, file.deleted, file.restored"
   }
 }
 ```

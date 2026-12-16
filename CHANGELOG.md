@@ -7,6 +7,20 @@ The API is still in active development, so a change can ship without a deprecati
 period. Breaking changes are marked **Breaking**: an integration built on the earlier
 behavior needs to change.
 
+## 2026-12-17
+
+- Webhooks announce a file's changes: `file.updated` (with `data.changed` naming the fields),
+  `file.status_changed`, `file.stage_changed`, `file.consultant_changed`, `file.travelers_changed`,
+  `file.deleted` and `file.restored`. `file.travelers_changed` needs `contacts:read` as well as
+  `files:read`. Endpoints set to All events receive them from now on; ignore types you don't
+  handle. The Events API lists them too, and its `type` filter accepts them. An event's
+  `request` is also set when your app changed or deleted the file. See
+  [Webhooks](webhooks.md#events).
+- **Breaking:** Webhook endpoints no longer have an **All events** option: each endpoint lists
+  the event types it receives. Endpoints that had All events now list every type there is today,
+  the file change events above included. A type added later reaches an endpoint once you tick it
+  in its settings.
+
 ## 2026-12-16
 
 - Invoice and expense payments carry `amount_gross`, `fees` and `amount_net`, with the

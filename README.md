@@ -152,7 +152,7 @@ scopes are declinable at consent, so a grant may come back read-only.
 
 ## Webhooks
 
-Get notified when records are created instead of polling — see [Webhooks](webhooks.md). To
+Get notified when records are created, or files change, instead of polling — see [Webhooks](webhooks.md). To
 catch up after downtime, see [Webhook Events](webhook_events.md).
 
 ## Conventions

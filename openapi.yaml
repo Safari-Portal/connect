@@ -3781,6 +3781,13 @@ components:
             - invoice.created
             - expense.created
             - form_submission.created
+            - file.updated
+            - file.status_changed
+            - file.stage_changed
+            - file.consultant_changed
+            - file.travelers_changed
+            - file.deleted
+            - file.restored
         created_at:
           type: string
           format: date-time
@@ -3790,9 +3797,9 @@ components:
           type: object
           nullable: true
           description: >-
-            The client whose API request created the object. Set only when that client is the
-            one reading; null otherwise, including for objects created in the app and for objects
-            created as a side effect of an API request (e.g. tasks from a task template).
+            The client whose API request created or changed the object. Set only when that client
+            is the one reading; null otherwise, including for changes made in the app and for objects
+            created or changed as a side effect of an API request (e.g. tasks from a task template).
           additionalProperties: false
           properties:
             client_id:
@@ -3821,6 +3828,34 @@ components:
               required:
                 - type
                 - id
+            changed:
+              type: array
+              description: >-
+                `file.updated` only: the file fields that changed, as the file endpoint names them.
+                Values are not included; fetch the file for them.
+              items:
+                type: string
+                enum:
+                  - name
+                  - status
+                  - priority
+                  - stage_id
+                  - source
+                  - trip_type
+                  - travel_region
+                  - license_type
+                  - channel
+                  - consultant_id
+                  - tags
+                  - estimated_start_date
+                  - estimated_end_date
+                  - estimated_value
+                  - estimated_profit
+                  - confirmed_at
+                  - sales_consultants
+                  - partner_agents
+                  - trip_leaders
+                  - suppliers
           required:
             - object
       required:
