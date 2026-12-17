@@ -88,6 +88,11 @@ description links to the full reference for that endpoint.
 | ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals` | `files:write` | [Create a v3 itinerary or lookbook](proposals.md#create-a-proposal) |
 | ![PATCH](https://img.shields.io/badge/PATCH-9a6700) | `/proposals/{id}` | `files:write` | [Change an itinerary's or lookbook's details](proposals.md#update-a-proposal) |
 | ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals/{id}/publication` | `files:write` | [Publish an itinerary or lookbook](proposals.md#publish-a-proposal) |
+
+#### Events
+
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
 | ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals/{proposal_id}/events` | `files:read` | [List an itinerary's events](proposal_events.md#list-an-itinerarys-events) |
 | ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals/{proposal_id}/events/{id}` | `files:read` | [Retrieve an event](proposal_events.md#retrieve-a-single-event) |
 | ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals/{proposal_id}/events` | `files:write` | [Add an event to an itinerary](proposal_events.md#add-an-event) |
