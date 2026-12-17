@@ -9,24 +9,9 @@ scope list all accounts the user is an agent member of.
 
 ## Endpoint
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/accounts</code></td>
-      <td>—</td>
-      <td>List accessible accounts</td>
-    </tr>
-  </tbody>
-</table>
+| Method | Path        | Scope | Description               |
+| ------ | ----------- | ----- | ------------------------- |
+| `GET`  | `/accounts` | —     | List accessible accounts  |
 
 `GET /accounts` requires a valid bearer token but **no specific scope**. It is not
 nested under `/acc/{account_id}/`.
@@ -66,48 +51,16 @@ curl https://connect.safariportal.dev/accounts \
 
 ### Account object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>The account identifier — use this as <code>{account_id}</code> in all resource paths</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string</td>
-      <td>Display name of the account</td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the account was created</td>
-    </tr>
-  </tbody>
-</table>
+| Field        | Type              | Description                                                          |
+| ------------ | ----------------- | -------------------------------------------------------------------- |
+| `id`         | string            | The account identifier — use this as `{account_id}` in all resource paths |
+| `name`       | string            | Display name of the account                                          |
+| `created_at` | string (ISO 8601) | When the account was created                                         |
 
 ## Errors
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">Meaning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>401</code></td>
-      <td>Missing, expired, or invalid access token (<code>WWW-Authenticate: Bearer</code> is returned)</td>
-    </tr>
-  </tbody>
-</table>
+| Status | Meaning                                                                            |
+| ------ | ---------------------------------------------------------------------------------- |
+| `401`  | Missing, expired, or invalid access token (`WWW-Authenticate: Bearer` is returned) |
 
 See [Errors](README.md#errors) in the README for the shared error envelope format.

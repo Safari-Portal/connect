@@ -36,62 +36,17 @@ delivery, and you are already calling with a member's token).
 
 ### Event object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>The event id, for example <code>evt_9Xk2mQp4LrT7vB1z</code>. It is the same id a webhook delivery of this event carries. It is opaque: store and compare it, but don't parse it or rely on its length.</td>
-    </tr>
-    <tr>
-      <td><code>object</code></td>
-      <td>string</td>
-      <td>Always <code>&quot;event&quot;</code>.</td>
-    </tr>
-    <tr>
-      <td><code>type</code></td>
-      <td>string</td>
-      <td>One of <code>file.created</code>, <code>contact.created</code>, <code>task.created</code>, <code>invoice.created</code>, <code>expense.created</code>, <code>form_submission.created</code>, <code>file.updated</code>, <code>file.status_changed</code>, <code>file.stage_changed</code>, <code>file.consultant_changed</code>, <code>file.travelers_changed</code>, <code>file.deleted</code>, <code>file.restored</code>. See <a href="webhooks.md#events">Events</a>.</td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the event was recorded, in UTC, to the second.</td>
-    </tr>
-    <tr>
-      <td><code>account_id</code></td>
-      <td>string</td>
-      <td>The account the record belongs to.</td>
-    </tr>
-    <tr>
-      <td><code>request</code></td>
-      <td>object | null</td>
-      <td><code>{ &quot;client_id&quot;: &quot;…&quot; }</code> only when <strong>your own app</strong> made the change through the API (created the record, or for file events, changed or deleted the file); <code>null</code> otherwise, including for changes made in the app or by another integration.</td>
-    </tr>
-    <tr>
-      <td><code>data.object.type</code></td>
-      <td>string</td>
-      <td><code>file</code>, <code>contact</code>, <code>task</code>, <code>invoice</code>, <code>expense</code>, or <code>form_submission</code>.</td>
-    </tr>
-    <tr>
-      <td><code>data.object.id</code></td>
-      <td>string</td>
-      <td>The record's id.</td>
-    </tr>
-    <tr>
-      <td><code>data.changed</code></td>
-      <td>array of strings</td>
-      <td><code>file.updated</code> only: the fields that changed, as <a href="files.md">Files</a> names them. See <a href="webhooks.md#when-file-change-events-fire">When file change events fire</a>.</td>
-    </tr>
-  </tbody>
-</table>
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | string | The event id, for example `evt_9Xk2mQp4LrT7vB1z`. It is the same id a webhook delivery of this event carries. It is opaque: store and compare it, but don't parse it or rely on its length. |
+| `object` | string | Always `"event"`. |
+| `type` | string | One of `file.created`, `contact.created`, `task.created`, `invoice.created`, `expense.created`, `form_submission.created`, `file.updated`, `file.status_changed`, `file.stage_changed`, `file.consultant_changed`, `file.travelers_changed`, `file.deleted`, `file.restored`. See [Events](webhooks.md#events). |
+| `created_at` | string (ISO 8601) | When the event was recorded, in UTC, to the second. |
+| `account_id` | string | The account the record belongs to. |
+| `request` | object \| null | `{ "client_id": "…" }` only when **your own app** made the change through the API (created the record, or for file events, changed or deleted the file); `null` otherwise, including for changes made in the app or by another integration. |
+| `data.object.type` | string | `file`, `contact`, `task`, `invoice`, `expense`, or `form_submission`. |
+| `data.object.id` | string | The record's id. |
+| `data.changed` | array of strings | `file.updated` only: the fields that changed, as [Files](files.md) names them. See [When file change events fire](webhooks.md#when-file-change-events-fire). |
 
 An event is a thin pointer. It carries no record data, so fetch the record itself for its
 current state: see [Fetching the record](webhooks.md#fetching-the-record). Like everywhere in
@@ -102,68 +57,21 @@ the Connect API, ids are strings — see [Identifiers](README.md#identifiers).
 There is no scope of its own. Any token can call these endpoints, and what it sees depends on
 the read scopes it holds:
 
-<table>
-  <thead>
-    <tr>
-      <th>Event type</th>
-      <th width="100%">Scopes the token needs</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>file.created</code></td>
-      <td><code>files:read</code></td>
-    </tr>
-    <tr>
-      <td><code>contact.created</code></td>
-      <td><code>contacts:read</code></td>
-    </tr>
-    <tr>
-      <td><code>task.created</code></td>
-      <td><code>tasks:read</code></td>
-    </tr>
-    <tr>
-      <td><code>invoice.created</code></td>
-      <td><code>financials:read</code></td>
-    </tr>
-    <tr>
-      <td><code>expense.created</code></td>
-      <td><code>financials:read</code></td>
-    </tr>
-    <tr>
-      <td><code>form_submission.created</code></td>
-      <td><code>forms:read</code></td>
-    </tr>
-    <tr>
-      <td><code>file.updated</code></td>
-      <td><code>files:read</code></td>
-    </tr>
-    <tr>
-      <td><code>file.status_changed</code></td>
-      <td><code>files:read</code></td>
-    </tr>
-    <tr>
-      <td><code>file.stage_changed</code></td>
-      <td><code>files:read</code></td>
-    </tr>
-    <tr>
-      <td><code>file.consultant_changed</code></td>
-      <td><code>files:read</code></td>
-    </tr>
-    <tr>
-      <td><code>file.travelers_changed</code></td>
-      <td><code>files:read</code> and <code>contacts:read</code></td>
-    </tr>
-    <tr>
-      <td><code>file.deleted</code></td>
-      <td><code>files:read</code></td>
-    </tr>
-    <tr>
-      <td><code>file.restored</code></td>
-      <td><code>files:read</code></td>
-    </tr>
-  </tbody>
-</table>
+| Event type | Scopes the token needs |
+| ---------- | ---------------------- |
+| `file.created` | `files:read` |
+| `contact.created` | `contacts:read` |
+| `task.created` | `tasks:read` |
+| `invoice.created` | `financials:read` |
+| `expense.created` | `financials:read` |
+| `form_submission.created` | `forms:read` |
+| `file.updated` | `files:read` |
+| `file.status_changed` | `files:read` |
+| `file.stage_changed` | `files:read` |
+| `file.consultant_changed` | `files:read` |
+| `file.travelers_changed` | `files:read` and `contacts:read` |
+| `file.deleted` | `files:read` |
+| `file.restored` | `files:read` |
 
 An event is listed only if both of these hold:
 
@@ -188,30 +96,10 @@ becomes visible, for example a contact reassigned to you, shows up in the list f
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/webhook_events</code></td>
-      <td>any read scope</td>
-      <td>List events</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/webhook_events/{id}</code></td>
-      <td>any read scope</td>
-      <td>Retrieve an event</td>
-    </tr>
-  </tbody>
-</table>
+| Method | Path | Scope | Description |
+| ------ | ---- | ----- | ----------- |
+| `GET` | `/acc/{account_id}/webhook_events` | any read scope | List events |
+| `GET` | `/acc/{account_id}/webhook_events/{id}` | any read scope | Retrieve an event |
 
 ## List events
 
@@ -222,42 +110,13 @@ GET /acc/{account_id}/webhook_events
 Returns the events visible to your token, **oldest first**, so you can page forward through
 history. Supports [pagination](README.md#pagination) via `page` and `limit`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>integer</td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>integer</td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-    <tr>
-      <td><code>type</code></td>
-      <td>string</td>
-      <td>Comma-separated event types, for example <code>contact.created,task.created</code>. Only those types are returned. An unknown type is a <code>400</code>.</td>
-    </tr>
-    <tr>
-      <td><code>created_after</code></td>
-      <td>string (ISO 8601)</td>
-      <td>Only events created <strong>at or after</strong> this timestamp, for example <code>2026-10-16T12:00:00Z</code>. Anything that is not an ISO 8601 timestamp is a <code>400</code>. If the timestamp contains a <code>+</code>, URL-encode it as <code>%2B</code>.</td>
-    </tr>
-    <tr>
-      <td><code>starting_after</code></td>
-      <td>string (event id)</td>
-      <td>An event <code>id</code>, for example <code>evt_9Xk2mQp4LrT7vB1z</code>. Only events recorded <strong>after</strong> that one are returned. Events are listed in the order they were recorded, so this pages forward within one walk. It is not a lossless resume point on its own; start recovery from an overlap, see <a href="#catching-up-after-downtime">catching up after downtime</a>. It still works for an event you can no longer see; an id that is not an event of this account is a <code>400</code>.</td>
-    </tr>
-  </tbody>
-</table>
+| Query param | Type | Description |
+| ----------- | ---- | ----------- |
+| `page` | integer | Page number (default `1`) |
+| `limit` | integer | Items per page (default `25`, maximum `100`) |
+| `type` | string | Comma-separated event types, for example `contact.created,task.created`. Only those types are returned. An unknown type is a `400`. |
+| `created_after` | string (ISO 8601) | Only events created **at or after** this timestamp, for example `2026-10-16T12:00:00Z`. Anything that is not an ISO 8601 timestamp is a `400`. If the timestamp contains a `+`, URL-encode it as `%2B`. |
+| `starting_after` | string (event id) | An event `id`, for example `evt_9Xk2mQp4LrT7vB1z`. Only events recorded **after** that one are returned. Events are listed in the order they were recorded, so this pages forward within one walk. It is not a lossless resume point on its own; start recovery from an overlap, see [catching up after downtime](#catching-up-after-downtime). It still works for an event you can no longer see; an id that is not an event of this account is a `400`. |
 
 `created_after` includes events created at exactly that time, and event timestamps are
 precise to the second, so the boundary event can appear again. To page forward without
@@ -400,29 +259,9 @@ created in that gap.
 See [Errors](README.md#errors) and [Pagination](README.md#pagination) in the README for
 shared conventions.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">Meaning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>200</code></td>
-      <td>Success</td>
-    </tr>
-    <tr>
-      <td><code>400</code></td>
-      <td>Unknown <code>type</code>, <code>created_after</code> is not an ISO 8601 timestamp, or <code>starting_after</code> is not an event id of this account (list only)</td>
-    </tr>
-    <tr>
-      <td><code>403</code></td>
-      <td>The token is bound to a different account</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>The account does not exist or you are not a member, or the event does not exist or is not visible to your token</td>
-    </tr>
-  </tbody>
-</table>
+| Status | Meaning |
+| ------ | ------- |
+| `200` | Success |
+| `400` | Unknown `type`, `created_after` is not an ISO 8601 timestamp, or `starting_after` is not an event id of this account (list only) |
+| `403` | The token is bound to a different account |
+| `404` | The account does not exist or you are not a member, or the event does not exist or is not visible to your token |

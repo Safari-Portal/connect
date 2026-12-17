@@ -57,441 +57,101 @@ description links to the full reference for that endpoint.
 
 ### Contacts
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/contacts</code></td>
-      <td><code>contacts:read</code></td>
-      <td><a href="contacts.md#list-contacts">List / filter contacts</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/contacts/{id}</code></td>
-      <td><code>contacts:read</code></td>
-      <td><a href="contacts.md#retrieve-a-contact">Retrieve a contact</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/POST-1a7f37" alt="POST" /></td>
-      <td><code>/contacts</code></td>
-      <td><code>contacts:write</code></td>
-      <td><a href="contacts.md#create-a-contact-traveler">Create a traveler</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/PATCH-9a6700" alt="PATCH" /></td>
-      <td><code>/contacts/{id}</code></td>
-      <td><code>contacts:write</code></td>
-      <td><a href="contacts.md#update-a-contact-traveler">Update a traveler</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/DELETE-cf222e" alt="DELETE" /></td>
-      <td><code>/contacts/{id}</code></td>
-      <td><code>contacts:delete</code></td>
-      <td><a href="contacts.md#delete-a-contact">Delete a contact</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/contacts` | `contacts:read` | [List / filter contacts](contacts.md#list-contacts) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/contacts/{id}` | `contacts:read` | [Retrieve a contact](contacts.md#retrieve-a-contact) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/contacts` | `contacts:write` | [Create a traveler](contacts.md#create-a-contact-traveler) |
+| ![PATCH](https://img.shields.io/badge/PATCH-9a6700) | `/contacts/{id}` | `contacts:write` | [Update a traveler](contacts.md#update-a-contact-traveler) |
+| ![DELETE](https://img.shields.io/badge/DELETE-cf222e) | `/contacts/{id}` | `contacts:delete` | [Delete a contact](contacts.md#delete-a-contact) |
 
 ### Files
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/files</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="files.md#list-files">List / filter files</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/files/{id}</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="files.md#retrieve-a-file">Retrieve a file</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/POST-1a7f37" alt="POST" /></td>
-      <td><code>/files</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="files.md#create-a-file">Create a file (as a lead)</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/PATCH-9a6700" alt="PATCH" /></td>
-      <td><code>/files/{id}</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="files.md#update-a-file">Update a file</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/DELETE-cf222e" alt="DELETE" /></td>
-      <td><code>/files/{id}</code></td>
-      <td><code>files:delete</code></td>
-      <td><a href="files.md#delete-a-file">Delete a file</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/files/{file_id}/events</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="file_events.md#list-a-files-events">List a file's events</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/files/{file_id}/notes</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="file_notes.md#list-a-files-notes">List a file's notes</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/files/{file_id}/notes/{id}</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="file_notes.md#retrieve-a-note">Retrieve a file note</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/POST-1a7f37" alt="POST" /></td>
-      <td><code>/files/{file_id}/notes</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="file_notes.md#add-a-note-to-a-file">Add a note to a file</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/files` | `files:read` | [List / filter files](files.md#list-files) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/files/{id}` | `files:read` | [Retrieve a file](files.md#retrieve-a-file) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/files` | `files:write` | [Create a file (as a lead)](files.md#create-a-file) |
+| ![PATCH](https://img.shields.io/badge/PATCH-9a6700) | `/files/{id}` | `files:write` | [Update a file](files.md#update-a-file) |
+| ![DELETE](https://img.shields.io/badge/DELETE-cf222e) | `/files/{id}` | `files:delete` | [Delete a file](files.md#delete-a-file) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/files/{file_id}/events` | `files:read` | [List a file's events](file_events.md#list-a-files-events) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/files/{file_id}/notes` | `files:read` | [List a file's notes](file_notes.md#list-a-files-notes) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/files/{file_id}/notes/{id}` | `files:read` | [Retrieve a file note](file_notes.md#retrieve-a-note) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/files/{file_id}/notes` | `files:write` | [Add a note to a file](file_notes.md#add-a-note-to-a-file) |
 
 ### Proposals
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/proposals</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="proposals.md#list-proposals">List itineraries and lookbooks, by file, kind, published state or country</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/proposals/{id}</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="proposals.md#retrieve-a-single-proposal">Retrieve an itinerary or a lookbook</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/POST-1a7f37" alt="POST" /></td>
-      <td><code>/proposals</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="proposals.md#create-a-proposal">Create a v3 itinerary or lookbook</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/PATCH-9a6700" alt="PATCH" /></td>
-      <td><code>/proposals/{id}</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="proposals.md#update-a-proposal">Change an itinerary's or lookbook's details</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/POST-1a7f37" alt="POST" /></td>
-      <td><code>/proposals/{id}/publication</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="proposals.md#publish-a-proposal">Publish an itinerary or lookbook</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/proposals/{proposal_id}/events</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="proposal_events.md#list-an-itinerarys-events">List an itinerary's events</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/proposals/{proposal_id}/events/{id}</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="proposal_events.md#retrieve-a-single-event">Retrieve an event</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/POST-1a7f37" alt="POST" /></td>
-      <td><code>/proposals/{proposal_id}/events</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="proposal_events.md#add-an-event">Add an event to an itinerary</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/PATCH-9a6700" alt="PATCH" /></td>
-      <td><code>/proposals/{proposal_id}/events/{id}</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="proposal_events.md#change-an-event">Change an event</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/DELETE-cf222e" alt="DELETE" /></td>
-      <td><code>/proposals/{proposal_id}/events/{id}</code></td>
-      <td><code>files:write</code></td>
-      <td><a href="proposal_events.md#delete-an-event">Delete an event</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals` | `files:read` | [List itineraries and lookbooks, by file, kind, published state or country](proposals.md#list-proposals) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals/{id}` | `files:read` | [Retrieve an itinerary or a lookbook](proposals.md#retrieve-a-single-proposal) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals` | `files:write` | [Create a v3 itinerary or lookbook](proposals.md#create-a-proposal) |
+| ![PATCH](https://img.shields.io/badge/PATCH-9a6700) | `/proposals/{id}` | `files:write` | [Change an itinerary's or lookbook's details](proposals.md#update-a-proposal) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals/{id}/publication` | `files:write` | [Publish an itinerary or lookbook](proposals.md#publish-a-proposal) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals/{proposal_id}/events` | `files:read` | [List an itinerary's events](proposal_events.md#list-an-itinerarys-events) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals/{proposal_id}/events/{id}` | `files:read` | [Retrieve an event](proposal_events.md#retrieve-a-single-event) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals/{proposal_id}/events` | `files:write` | [Add an event to an itinerary](proposal_events.md#add-an-event) |
+| ![PATCH](https://img.shields.io/badge/PATCH-9a6700) | `/proposals/{proposal_id}/events/{id}` | `files:write` | [Change an event](proposal_events.md#change-an-event) |
+| ![DELETE](https://img.shields.io/badge/DELETE-cf222e) | `/proposals/{proposal_id}/events/{id}` | `files:write` | [Delete an event](proposal_events.md#delete-an-event) |
 
 ### Contents
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/contents</code></td>
-      <td><code>contents:read</code></td>
-      <td><a href="contents.md#list-content-pages">Search Content Library pages for a <code>content_id</code></a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/contents/{id}</code></td>
-      <td><code>contents:read</code></td>
-      <td><a href="contents.md#retrieve-a-content-page">Retrieve a content page</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/contents` | `contents:read` | [Search Content Library pages for a `content_id`](contents.md#list-content-pages) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/contents/{id}` | `contents:read` | [Retrieve a content page](contents.md#retrieve-a-content-page) |
 
 ### Forms
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/forms</code></td>
-      <td><code>forms:read</code></td>
-      <td><a href="forms.md#list-forms">List forms</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/forms/{id}</code></td>
-      <td><code>forms:read</code></td>
-      <td><a href="forms.md#retrieve-a-form">Retrieve a form</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/forms/{form_id}/submissions</code></td>
-      <td><code>forms:read</code></td>
-      <td><a href="form_submissions.md#list-a-forms-submissions">List a form's submissions</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/form_submissions/{id}</code></td>
-      <td><code>forms:read</code></td>
-      <td><a href="form_submissions.md#retrieve-a-submission">Retrieve a submission</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/contacts/{contact_id}/form_submissions</code></td>
-      <td><code>forms:read</code></td>
-      <td><a href="form_submissions.md#list-a-contacts-submissions">List a contact's submissions</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/forms` | `forms:read` | [List forms](forms.md#list-forms) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/forms/{id}` | `forms:read` | [Retrieve a form](forms.md#retrieve-a-form) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/forms/{form_id}/submissions` | `forms:read` | [List a form's submissions](form_submissions.md#list-a-forms-submissions) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/form_submissions/{id}` | `forms:read` | [Retrieve a submission](form_submissions.md#retrieve-a-submission) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/contacts/{contact_id}/form_submissions` | `forms:read` | [List a contact's submissions](form_submissions.md#list-a-contacts-submissions) |
 
 ### Financials
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/invoices</code></td>
-      <td><code>financials:read</code></td>
-      <td><a href="invoices.md#list-invoices">List invoices</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/invoices/{id}</code></td>
-      <td><code>financials:read</code></td>
-      <td><a href="invoices.md#retrieve-an-invoice">Retrieve an invoice with payments</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/expenses</code></td>
-      <td><code>financials:read</code></td>
-      <td><a href="expenses.md#list-expenses">List expenses</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/expenses/{id}</code></td>
-      <td><code>financials:read</code></td>
-      <td><a href="expenses.md#retrieve-an-expense">Retrieve an expense with payments</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/invoices` | `financials:read` | [List invoices](invoices.md#list-invoices) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/invoices/{id}` | `financials:read` | [Retrieve an invoice with payments](invoices.md#retrieve-an-invoice) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/expenses` | `financials:read` | [List expenses](expenses.md#list-expenses) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/expenses/{id}` | `financials:read` | [Retrieve an expense with payments](expenses.md#retrieve-an-expense) |
 
 ### Tasks
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/tasks</code></td>
-      <td><code>tasks:read</code></td>
-      <td><a href="tasks.md#list-tasks">List / filter tasks</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/tasks/{id}</code></td>
-      <td><code>tasks:read</code></td>
-      <td><a href="tasks.md#retrieve-a-task">Retrieve a task</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/POST-1a7f37" alt="POST" /></td>
-      <td><code>/tasks</code></td>
-      <td><code>tasks:write</code></td>
-      <td><a href="tasks.md#create-a-task">Create a task on a file</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/tasks` | `tasks:read` | [List / filter tasks](tasks.md#list-tasks) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/tasks/{id}` | `tasks:read` | [Retrieve a task](tasks.md#retrieve-a-task) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/tasks` | `tasks:write` | [Create a task on a file](tasks.md#create-a-task) |
 
 ### Webhook Events
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/webhook_events</code></td>
-      <td>any read scope</td>
-      <td><a href="webhook_events.md#list-events">List events, for catching up after downtime</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/webhook_events/{id}</code></td>
-      <td>any read scope</td>
-      <td><a href="webhook_events.md#retrieve-an-event">Retrieve an event</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/webhook_events` | any read scope | [List events, for catching up after downtime](webhook_events.md#list-events) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/webhook_events/{id}` | any read scope | [Retrieve an event](webhook_events.md#retrieve-an-event) |
 
 ### Users
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/users</code></td>
-      <td><code>users:read</code></td>
-      <td><a href="users.md#list-users">List team members</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/users/{id}</code></td>
-      <td><code>users:read</code></td>
-      <td><a href="users.md#retrieve-a-user">Retrieve a team member</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/users` | `users:read` | [List team members](users.md#list-users) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/users/{id}` | `users:read` | [Retrieve a team member](users.md#retrieve-a-user) |
 
 ### Lookups
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Endpoint</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/contact_custom_fields</code></td>
-      <td><code>contacts:read</code></td>
-      <td><a href="contact_custom_fields.md#list-custom-fields">Traveler custom fields</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/file_sources</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="file_sources.md#list-sources">Lead sources</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/file_trip_types</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="file_trip_types.md#list-trip-types">Trip types</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/file_travel_regions</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="file_travel_regions.md#list-travel-regions">Travel regions</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/file_channels</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="file_channels.md#list-channels">Built-in channels</a></td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/GET-0969da" alt="GET" /></td>
-      <td><code>/file_stages</code></td>
-      <td><code>files:read</code></td>
-      <td><a href="file_stages.md#list-stages">Pipeline stages</a></td>
-    </tr>
-  </tbody>
-</table>
+| Method | Endpoint | Scope | Description |
+| ------ | -------- | ----- | ----------- |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/contact_custom_fields` | `contacts:read` | [Traveler custom fields](contact_custom_fields.md#list-custom-fields) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/file_sources` | `files:read` | [Lead sources](file_sources.md#list-sources) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/file_trip_types` | `files:read` | [Trip types](file_trip_types.md#list-trip-types) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/file_travel_regions` | `files:read` | [Travel regions](file_travel_regions.md#list-travel-regions) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/file_channels` | `files:read` | [Built-in channels](file_channels.md#list-channels) |
+| ![GET](https://img.shields.io/badge/GET-0969da) | `/file_stages` | `files:read` | [Pipeline stages](file_stages.md#list-stages) |
 
 A token must carry the scope an endpoint requires, and the authorizing member must hold the
 matching permission in the account — see [Authentication](authentication.md#scopes). Write
@@ -554,58 +214,21 @@ Successful responses wrap the payload in a `data` key. List endpoints also inclu
 
 List endpoints accept:
 
-<table>
-  <thead>
-    <tr>
-      <th>Param</th>
-      <th>Default</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td><code>1</code></td>
-      <td>Page number (1-based)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td><code>25</code></td>
-      <td>Items per page — clamped to a maximum of <code>100</code></td>
-    </tr>
-  </tbody>
-</table>
+| Param   | Default | Description                                  |
+| ------- | ------- | -------------------------------------------- |
+| `page`  | `1`     | Page number (1-based)                        |
+| `limit` | `25`    | Items per page — clamped to a maximum of `100` |
 
 ### Rate limits
 
 Each access token gets its own budget for each resource (contacts, files, tasks and so on):
 
-<table>
-  <thead>
-    <tr>
-      <th>Requests</th>
-      <th width="100%">Budget</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Any request</td>
-      <td><code>20</code> per 10 seconds</td>
-    </tr>
-    <tr>
-      <td>List requests (<code>GET</code> on a collection)</td>
-      <td><code>10</code> per 10 seconds</td>
-    </tr>
-    <tr>
-      <td><a href="proposals.md#create-a-proposal">Proposal create</a></td>
-      <td><code>10</code> per minute</td>
-    </tr>
-    <tr>
-      <td><a href="proposals.md#publish-a-proposal">Proposal publish</a></td>
-      <td><code>10</code> per minute</td>
-    </tr>
-  </tbody>
-</table>
+| Requests | Budget |
+| -------- | ------ |
+| Any request | `20` per 10 seconds |
+| List requests (`GET` on a collection) | `10` per 10 seconds |
+| [Proposal create](proposals.md#create-a-proposal) | `10` per minute |
+| [Proposal publish](proposals.md#publish-a-proposal) | `10` per minute |
 
 A request that goes over a budget gets `429` with the error envelope and a `Retry-After`
 header giving the seconds to wait: the length of that budget's window (`10`, or `60` for
@@ -662,41 +285,12 @@ Errors use a consistent envelope and the matching HTTP status code:
 }
 ```
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">Meaning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>400</code></td>
-      <td>The request body is not valid JSON, or not the shape the endpoint expects</td>
-    </tr>
-    <tr>
-      <td><code>401</code></td>
-      <td>Missing, expired, or invalid access token (<code>WWW-Authenticate: Bearer</code> is returned)</td>
-    </tr>
-    <tr>
-      <td><code>403</code></td>
-      <td>The token lacks the required scope, or is bound to a different account</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>The resource or account does not exist, or is not accessible to your token</td>
-    </tr>
-    <tr>
-      <td><code>409</code></td>
-      <td>The request is valid but the record's current state forbids it (<code>description</code> says why), or a request with the same <code>Idempotency-Key</code> is still running</td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td>The request body failed validation (<code>description</code> lists the reasons), or an <code>Idempotency-Key</code> was reused with a different request</td>
-    </tr>
-    <tr>
-      <td><code>429</code></td>
-      <td>The token's rate limit is spent (<code>Retry-After</code> gives the seconds to wait) — see <a href="#rate-limits">Rate limits</a></td>
-    </tr>
-  </tbody>
-</table>
+| Status | Meaning                                                                             |
+| ------ | ----------------------------------------------------------------------------------- |
+| `400`  | The request body is not valid JSON, or not the shape the endpoint expects           |
+| `401`  | Missing, expired, or invalid access token (`WWW-Authenticate: Bearer` is returned)  |
+| `403`  | The token lacks the required scope, or is bound to a different account               |
+| `404`  | The resource or account does not exist, or is not accessible to your token           |
+| `409`  | The request is valid but the record's current state forbids it (`description` says why), or a request with the same `Idempotency-Key` is still running |
+| `422`  | The request body failed validation (`description` lists the reasons), or an `Idempotency-Key` was reused with a different request |
+| `429`  | The token's rate limit is spent (`Retry-After` gives the seconds to wait) — see [Rate limits](#rate-limits) |

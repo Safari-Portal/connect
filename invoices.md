@@ -87,91 +87,25 @@ The retrieve endpoint returns everything above plus four additional fields:
 
 ### Invoice object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the invoice</td>
-    </tr>
-    <tr>
-      <td><code>number</code></td>
-      <td>string</td>
-      <td>Human-readable invoice number (e.g. <code>&quot;INV-1007&quot;</code>)</td>
-    </tr>
-    <tr>
-      <td><code>status</code></td>
-      <td>string</td>
-      <td>One of <code>draft</code>, <code>not_paid</code>, <code>partially_paid</code>, <code>paid_in_full</code>, <code>voided</code></td>
-    </tr>
-    <tr>
-      <td><code>file_id</code></td>
-      <td>string</td>
-      <td>ID of the file (trip / tour request) this invoice belongs to — resolve via the <a href="files.md">Files</a> endpoint</td>
-    </tr>
-    <tr>
-      <td><code>currency</code></td>
-      <td>string</td>
-      <td>ISO 4217 currency code (e.g. <code>&quot;USD&quot;</code>)</td>
-    </tr>
-    <tr>
-      <td><code>total_amount</code></td>
-      <td>integer | null</td>
-      <td>Invoice total as billed, before refunds, in minor units (cents). May be <code>null</code> on a draft with no payments yet.</td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the invoice was created</td>
-    </tr>
-    <tr>
-      <td><code>updated_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the invoice was last updated</td>
-    </tr>
-  </tbody>
-</table>
+| Field               | Type              | Description                                                                                  |
+| ------------------- | ----------------- | -------------------------------------------------------------------------------------------- |
+| `id`                | string            | Unique identifier for the invoice                                                            |
+| `number`            | string            | Human-readable invoice number (e.g. `"INV-1007"`)                                           |
+| `status`            | string            | One of `draft`, `not_paid`, `partially_paid`, `paid_in_full`, `voided`                      |
+| `file_id`           | string            | ID of the file (trip / tour request) this invoice belongs to — resolve via the [Files](files.md) endpoint |
+| `currency`          | string            | ISO 4217 currency code (e.g. `"USD"`)                                                       |
+| `total_amount`      | integer \| null   | Invoice total as billed, before refunds, in minor units (cents). May be `null` on a draft with no payments yet. |
+| `created_at`        | string (ISO 8601) | When the invoice was created                                                                 |
+| `updated_at`        | string (ISO 8601) | When the invoice was last updated                                                            |
 
 The following four fields are **only present on the retrieve (show) endpoint**:
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>primary_contact_id</code></td>
-      <td>string | null</td>
-      <td>ID of the primary customer contact — resolve via the <a href="contacts.md">Contacts</a> endpoint</td>
-    </tr>
-    <tr>
-      <td><code>amount_paid</code></td>
-      <td>integer</td>
-      <td>Paid receivables less refunds already paid out, in minor units (cents). Negative if refunds exceed receipts.</td>
-    </tr>
-    <tr>
-      <td><code>balance_due</code></td>
-      <td>integer</td>
-      <td>Outstanding balance in minor units (cents). Negative when an unpaid refund is owed to the client. Zero can also mean an unpaid receivable and an unpaid refund of the same size cancelling out, not only that nothing is outstanding.</td>
-    </tr>
-    <tr>
-      <td><code>payments</code></td>
-      <td>array</td>
-      <td>The invoice's payments — see <a href="#payment-object">Payment object</a> below</td>
-    </tr>
-  </tbody>
-</table>
+| Field                | Type              | Description                                                                                                    |
+| -------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| `primary_contact_id` | string \| null    | ID of the primary customer contact — resolve via the [Contacts](contacts.md) endpoint                         |
+| `amount_paid`        | integer           | Paid receivables less refunds already paid out, in minor units (cents). Negative if refunds exceed receipts.   |
+| `balance_due`        | integer           | Outstanding balance in minor units (cents). Negative when an unpaid refund is owed to the client. Zero can also mean an unpaid receivable and an unpaid refund of the same size cancelling out, not only that nothing is outstanding.              |
+| `payments`           | array             | The invoice's payments — see [Payment object](#payment-object) below                                          |
 
 > **Arithmetic note.** Do not treat `amount_paid + balance_due = total_amount` as a
 > closed identity. On discounted invoices, `amount_paid` is the raw paid total while
@@ -181,89 +115,25 @@ The following four fields are **only present on the retrieve (show) endpoint**:
 
 ### Payment object
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the payment</td>
-    </tr>
-    <tr>
-      <td><code>direction</code></td>
-      <td>string</td>
-      <td><code>receivable</code> (incoming payment) or <code>refund</code> (outgoing refund)</td>
-    </tr>
-    <tr>
-      <td><code>amount</code></td>
-      <td>integer</td>
-      <td>Amount billed, in minor units (cents) of <code>currency</code></td>
-    </tr>
-    <tr>
-      <td><code>currency</code></td>
-      <td>string</td>
-      <td>ISO 4217 currency code</td>
-    </tr>
-    <tr>
-      <td><code>amount_gross</code></td>
-      <td>integer | null</td>
-      <td>Settled amount before processing fees, in minor units of <code>settlement_currency</code>. <code>null</code> until the payment settles.</td>
-    </tr>
-    <tr>
-      <td><code>fees</code></td>
-      <td>integer | null</td>
-      <td>Processing fees taken from the settled amount, in minor units of <code>settlement_currency</code>. <code>0</code> when none were charged, <code>null</code> until the payment settles.</td>
-    </tr>
-    <tr>
-      <td><code>amount_net</code></td>
-      <td>integer | null</td>
-      <td>Settled amount after fees (<code>amount_gross</code> less <code>fees</code>), in minor units of <code>settlement_currency</code>. <code>null</code> until the payment settles.</td>
-    </tr>
-    <tr>
-      <td><code>settlement_currency</code></td>
-      <td>string | null</td>
-      <td>ISO 4217 code the payment settled in. It can differ from <code>currency</code> when the processor converted the payment. <code>null</code> until the payment settles.</td>
-    </tr>
-    <tr>
-      <td><code>status</code></td>
-      <td>string</td>
-      <td>One of <code>planned</code>, <code>pending</code>, <code>paid</code>, <code>failed</code>, <code>voided</code></td>
-    </tr>
-    <tr>
-      <td><code>due_date</code></td>
-      <td>string (ISO date) | null</td>
-      <td>Due date in <code>YYYY-MM-DD</code> format, or <code>null</code> if not set</td>
-    </tr>
-    <tr>
-      <td><code>paid_at</code></td>
-      <td>string (ISO 8601) | null</td>
-      <td>When the payment was marked paid, or <code>null</code> if not yet paid</td>
-    </tr>
-  </tbody>
-</table>
+| Field       | Type                     | Description                                                              |
+| ----------- | ------------------------ | ------------------------------------------------------------------------ |
+| `id`        | string                   | Unique identifier for the payment                                        |
+| `direction` | string                   | `receivable` (incoming payment) or `refund` (outgoing refund)            |
+| `amount`    | integer                  | Amount billed, in minor units (cents) of `currency`                      |
+| `currency`  | string                   | ISO 4217 currency code                                                   |
+| `amount_gross` | integer \| null | Settled amount before processing fees, in minor units of `settlement_currency`. `null` until the payment settles. |
+| `fees`        | integer \| null          | Processing fees taken from the settled amount, in minor units of `settlement_currency`. `0` when none were charged, `null` until the payment settles. |
+| `amount_net`  | integer \| null          | Settled amount after fees (`amount_gross` less `fees`), in minor units of `settlement_currency`. `null` until the payment settles. |
+| `settlement_currency` | string \| null  | ISO 4217 code the payment settled in. It can differ from `currency` when the processor converted the payment. `null` until the payment settles. |
+| `status`    | string                   | One of `planned`, `pending`, `paid`, `failed`, `voided`                 |
+| `due_date`  | string (ISO date) \| null| Due date in `YYYY-MM-DD` format, or `null` if not set                   |
+| `paid_at`   | string (ISO 8601) \| null| When the payment was marked paid, or `null` if not yet paid              |
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>financials:read</code></td>
-      <td>List, Get</td>
-    </tr>
-  </tbody>
-</table>
+| Scope              | Endpoints  |
+| ------------------ | ---------- |
+| `financials:read`  | List, Get  |
 
 There are no write scopes. This API is read-only. `financials:read` covers invoices **and**
 expenses: the two were once separate scopes, but no permission state can tell them apart —
@@ -285,30 +155,10 @@ without access.
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/invoices</code></td>
-      <td><code>financials:read</code></td>
-      <td>List invoices</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/invoices/{id}</code></td>
-      <td><code>financials:read</code></td>
-      <td>Retrieve an invoice</td>
-    </tr>
-  </tbody>
-</table>
+| Method | Path                               | Scope              | Description          |
+| ------ | ---------------------------------- | ------------------ | -------------------- |
+| `GET`  | `/acc/{account_id}/invoices`       | `financials:read`  | List invoices        |
+| `GET`  | `/acc/{account_id}/invoices/{id}`   | `financials:read`  | Retrieve an invoice  |
 
 ## List invoices
 
@@ -321,60 +171,19 @@ first (by `created_at` descending, then `id` descending). Returns invoice fields
 payments are not included in the list response. Supports
 [pagination](README.md#pagination) via `page` and `limit`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-    <tr>
-      <td><code>file_id</code></td>
-      <td>Only invoices on this file</td>
-    </tr>
-    <tr>
-      <td><code>status</code></td>
-      <td>Comma-separated statuses, matching any of them: <code>draft</code>, <code>not_paid</code>, <code>partially_paid</code>, <code>paid_in_full</code>, <code>voided</code></td>
-    </tr>
-    <tr>
-      <td><code>contact_id</code></td>
-      <td>Only invoices whose primary customer (<code>primary_contact_id</code>) is this contact</td>
-    </tr>
-    <tr>
-      <td><code>outstanding</code></td>
-      <td><code>true</code>: only invoices with money still to move — at least one <code>planned</code> or <code>pending</code> payment, due date or not</td>
-    </tr>
-    <tr>
-      <td><code>overdue</code></td>
-      <td><code>true</code>: only invoices with a <code>planned</code> or <code>pending</code> payment past its due date</td>
-    </tr>
-    <tr>
-      <td><code>due_from</code></td>
-      <td>ISO date (<code>YYYY-MM-DD</code>): only invoices with a <code>planned</code> or <code>pending</code> payment due on or after it</td>
-    </tr>
-    <tr>
-      <td><code>due_to</code></td>
-      <td>ISO date: only invoices with a <code>planned</code> or <code>pending</code> payment due on or before it</td>
-    </tr>
-    <tr>
-      <td><code>paid_from</code></td>
-      <td>ISO date: only invoices with a <code>paid</code> payment paid on or after it</td>
-    </tr>
-    <tr>
-      <td><code>paid_to</code></td>
-      <td>ISO date: only invoices with a <code>paid</code> payment paid on or before it</td>
-    </tr>
-  </tbody>
-</table>
+| Query param   | Description |
+| ------------- | ----------- |
+| `page`        | Page number (default `1`) |
+| `limit`       | Items per page (default `25`, maximum `100`) |
+| `file_id`     | Only invoices on this file |
+| `status`      | Comma-separated statuses, matching any of them: `draft`, `not_paid`, `partially_paid`, `paid_in_full`, `voided` |
+| `contact_id`  | Only invoices whose primary customer (`primary_contact_id`) is this contact |
+| `outstanding` | `true`: only invoices with money still to move — at least one `planned` or `pending` payment, due date or not |
+| `overdue`     | `true`: only invoices with a `planned` or `pending` payment past its due date |
+| `due_from`    | ISO date (`YYYY-MM-DD`): only invoices with a `planned` or `pending` payment due on or after it |
+| `due_to`      | ISO date: only invoices with a `planned` or `pending` payment due on or before it |
+| `paid_from`   | ISO date: only invoices with a `paid` payment paid on or after it |
+| `paid_to`     | ISO date: only invoices with a `paid` payment paid on or before it |
 
 Filters combine (all must match) and only ever narrow the invoices the member can see. Apart from
 `status`, the names match the `list_invoices` MCP tool's arguments. A payment with no due date or payment date

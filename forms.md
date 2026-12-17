@@ -38,62 +38,17 @@ The list and retrieve endpoints return the same form object:
 }
 ```
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the form — used in all Connect API URLs</td>
-    </tr>
-    <tr>
-      <td><code>sqid</code></td>
-      <td>string</td>
-      <td>The form's public / embed key (<code>wfm_…</code>); build share and embed URLs from it</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string</td>
-      <td>Form name</td>
-    </tr>
-    <tr>
-      <td><code>category</code></td>
-      <td>string</td>
-      <td>One of <code>guest_form</code>, <code>lead_form</code>, <code>trip_planning</code>, <code>feedback_form</code>, <code>waivers</code>, <code>card_authorization</code>, <code>other</code></td>
-    </tr>
-    <tr>
-      <td><code>tags</code></td>
-      <td>array of strings</td>
-      <td>Free-form tags applied to the form</td>
-    </tr>
-    <tr>
-      <td><code>published</code></td>
-      <td>boolean</td>
-      <td><code>true</code> once the form has been published; <code>false</code> for a draft</td>
-    </tr>
-    <tr>
-      <td><code>published_at</code></td>
-      <td>string (ISO 8601) | null</td>
-      <td>When the form was published, or <code>null</code> if it is still a draft</td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the form was created</td>
-    </tr>
-    <tr>
-      <td><code>updated_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the form was last updated</td>
-    </tr>
-  </tbody>
-</table>
+| Field          | Type              | Description                                                                                          |
+| -------------- | ----------------- | --------------------------------------------------------------------------------------------------- |
+| `id`           | string            | Unique identifier for the form — used in all Connect API URLs                                        |
+| `sqid`         | string            | The form's public / embed key (`wfm_…`); build share and embed URLs from it                          |
+| `name`         | string            | Form name                                                                                           |
+| `category`     | string            | One of `guest_form`, `lead_form`, `trip_planning`, `feedback_form`, `waivers`, `card_authorization`, `other`              |
+| `tags`         | array of strings  | Free-form tags applied to the form                                                                  |
+| `published`    | boolean           | `true` once the form has been published; `false` for a draft                                        |
+| `published_at` | string (ISO 8601) \| null | When the form was published, or `null` if it is still a draft                              |
+| `created_at`   | string (ISO 8601) | When the form was created                                                                           |
+| `updated_at`   | string (ISO 8601) | When the form was last updated                                                                      |
 
 ## Behavior notes
 
@@ -107,50 +62,19 @@ The list and retrieve endpoints return the same form object:
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>forms:read</code></td>
-      <td>List, Get</td>
-    </tr>
-  </tbody>
-</table>
+| Scope        | Endpoints |
+| ------------ | --------- |
+| `forms:read` | List, Get |
 
 There are no write scopes. This API is read-only. The same `forms:read` scope also governs
 [Form Submissions](form_submissions.md).
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/forms</code></td>
-      <td><code>forms:read</code></td>
-      <td>List forms</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/forms/{id}</code></td>
-      <td><code>forms:read</code></td>
-      <td>Retrieve a single form</td>
-    </tr>
-  </tbody>
-</table>
+| Method | Path                            | Scope        | Description             |
+| ------ | ------------------------------- | ------------ | ----------------------- |
+| `GET`  | `/acc/{account_id}/forms`       | `forms:read` | List forms              |
+| `GET`  | `/acc/{account_id}/forms/{id}`   | `forms:read` | Retrieve a single form  |
 
 ## List forms
 
@@ -162,24 +86,10 @@ Requires `forms:read`. Returns the account's forms ordered newest first (by `cre
 descending, then `id` descending). Supports [pagination](README.md#pagination) via `page` and
 `limit`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-  </tbody>
-</table>
+| Query param | Description                                  |
+| ----------- | -------------------------------------------- |
+| `page`      | Page number (default `1`)                    |
+| `limit`     | Items per page (default `25`, maximum `100`) |
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/forms?page=1&limit=10" \

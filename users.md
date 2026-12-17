@@ -24,78 +24,26 @@ a user who is not a member of the account returns `404`.
 
 ### User object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the user</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string</td>
-      <td>Full name of the user</td>
-    </tr>
-    <tr>
-      <td><code>email</code></td>
-      <td>string</td>
-      <td>Email address of the user</td>
-    </tr>
-  </tbody>
-</table>
+| Field   | Type    | Description                         |
+| ------- | ------- | ----------------------------------- |
+| `id`    | string  | Unique identifier for the user      |
+| `name`  | string  | Full name of the user               |
+| `email` | string  | Email address of the user           |
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>users:read</code></td>
-      <td>List, Get</td>
-    </tr>
-  </tbody>
-</table>
+| Scope        | Endpoints  |
+| ------------ | ---------- |
+| `users:read` | List, Get  |
 
 There are no write scopes. This API is read-only.
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/users</code></td>
-      <td><code>users:read</code></td>
-      <td>List users</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/users/{id}</code></td>
-      <td><code>users:read</code></td>
-      <td>Retrieve a user</td>
-    </tr>
-  </tbody>
-</table>
+| Method | Path                              | Scope        | Description       |
+| ------ | --------------------------------- | ------------ | ----------------- |
+| `GET`  | `/acc/{account_id}/users`         | `users:read` | List users        |
+| `GET`  | `/acc/{account_id}/users/{id}`    | `users:read` | Retrieve a user   |
 
 ## List users
 
@@ -106,24 +54,10 @@ GET /acc/{account_id}/users
 Requires `users:read`. Returns all team members for the account ordered by name.
 Supports [pagination](README.md#pagination) via `page` and `limit`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-  </tbody>
-</table>
+| Query param | Description                                  |
+| ----------- | -------------------------------------------- |
+| `page`      | Page number (default `1`)                    |
+| `limit`     | Items per page (default `25`, maximum `100`) |
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/users?page=1&limit=10" \
@@ -189,25 +123,8 @@ curl https://connect.safariportal.dev/acc/{account_id}/users/11 \
 See [Errors](README.md#errors) and [Pagination](README.md#pagination) in the README for
 shared conventions.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">Meaning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>200</code></td>
-      <td>Success</td>
-    </tr>
-    <tr>
-      <td><code>403</code></td>
-      <td>The token lacks the <code>users:read</code> scope</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>The user does not exist or is not a member of the account</td>
-    </tr>
-  </tbody>
-</table>
+| Status | Meaning                                                              |
+| ------ | -------------------------------------------------------------------- |
+| `200`  | Success                                                              |
+| `403`  | The token lacks the `users:read` scope                               |
+| `404`  | The user does not exist or is not a member of the account            |

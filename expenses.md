@@ -88,159 +88,45 @@ The retrieve endpoint returns everything above plus `pay_to_id` and the `payment
 
 ### Expense object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the expense</td>
-    </tr>
-    <tr>
-      <td><code>number</code></td>
-      <td>string</td>
-      <td>Account-scoped expense number (e.g. <code>&quot;000010&quot;</code>)</td>
-    </tr>
-    <tr>
-      <td><code>status</code></td>
-      <td>string</td>
-      <td>One of <code>draft</code>, <code>not_paid</code>, <code>partially_paid</code>, <code>paid_in_full</code></td>
-    </tr>
-    <tr>
-      <td><code>file_id</code></td>
-      <td>string</td>
-      <td>ID of the file (trip / tour request) this expense belongs to — resolve via the <a href="files.md">Files</a> endpoint</td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the expense was created</td>
-    </tr>
-    <tr>
-      <td><code>updated_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the expense was last updated</td>
-    </tr>
-  </tbody>
-</table>
+| Field        | Type              | Description                                                                                     |
+| ------------ | ----------------- | ----------------------------------------------------------------------------------------------- |
+| `id`         | string            | Unique identifier for the expense                                                               |
+| `number`     | string            | Account-scoped expense number (e.g. `"000010"`)                                                |
+| `status`     | string            | One of `draft`, `not_paid`, `partially_paid`, `paid_in_full`                                    |
+| `file_id`    | string            | ID of the file (trip / tour request) this expense belongs to — resolve via the [Files](files.md) endpoint |
+| `created_at` | string (ISO 8601) | When the expense was created                                                                    |
+| `updated_at` | string (ISO 8601) | When the expense was last updated                                                               |
 
 The following fields are **only present on the retrieve (show) endpoint**:
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>pay_to_id</code></td>
-      <td>string | null</td>
-      <td>ID of the supplier/beneficiary contact being paid — resolve via the <a href="contacts.md">Contacts</a> endpoint</td>
-    </tr>
-    <tr>
-      <td><code>payments</code></td>
-      <td>array</td>
-      <td>The expense's outgoing payments — see <a href="#payment-object">Payment object</a> below</td>
-    </tr>
-  </tbody>
-</table>
+| Field        | Type           | Description                                                                                          |
+| ------------ | -------------- | ---------------------------------------------------------------------------------------------------- |
+| `pay_to_id`  | string \| null | ID of the supplier/beneficiary contact being paid — resolve via the [Contacts](contacts.md) endpoint |
+| `payments`   | array          | The expense's outgoing payments — see [Payment object](#payment-object) below                        |
 
 ### Payment object
 
 Expense payments are always **outgoing** (`direction: "payable"`).
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the payment</td>
-    </tr>
-    <tr>
-      <td><code>direction</code></td>
-      <td>string</td>
-      <td>Always <code>payable</code> (an outgoing payment to the supplier)</td>
-    </tr>
-    <tr>
-      <td><code>amount</code></td>
-      <td>integer</td>
-      <td>Amount to pay, in minor units (cents) of <code>currency</code></td>
-    </tr>
-    <tr>
-      <td><code>currency</code></td>
-      <td>string</td>
-      <td>ISO 4217 currency code — <strong>may differ between payments</strong></td>
-    </tr>
-    <tr>
-      <td><code>amount_gross</code></td>
-      <td>integer | null</td>
-      <td>Settled amount before processing fees, in minor units of <code>settlement_currency</code>. <code>null</code> until the payment settles.</td>
-    </tr>
-    <tr>
-      <td><code>fees</code></td>
-      <td>integer | null</td>
-      <td>Processing fees taken from the settled amount, in minor units of <code>settlement_currency</code>. <code>null</code> until the payment settles. <code>0</code> when none were taken from it: a fee the processor charged separately in another currency is not included.</td>
-    </tr>
-    <tr>
-      <td><code>amount_net</code></td>
-      <td>integer | null</td>
-      <td>Settled amount after fees (<code>amount_gross</code> less <code>fees</code>), in minor units of <code>settlement_currency</code>. <code>null</code> until the payment settles.</td>
-    </tr>
-    <tr>
-      <td><code>settlement_currency</code></td>
-      <td>string | null</td>
-      <td>ISO 4217 code the payment settled in. It can differ from <code>currency</code> when the processor converted the payment. <code>null</code> until the payment settles.</td>
-    </tr>
-    <tr>
-      <td><code>status</code></td>
-      <td>string</td>
-      <td>One of <code>planned</code>, <code>pending</code>, <code>paid</code>, <code>failed</code>, <code>voided</code></td>
-    </tr>
-    <tr>
-      <td><code>due_date</code></td>
-      <td>string (ISO date) | null</td>
-      <td>Due date in <code>YYYY-MM-DD</code> format, or <code>null</code> if not set</td>
-    </tr>
-    <tr>
-      <td><code>paid_at</code></td>
-      <td>string (ISO 8601) | null</td>
-      <td>When the payment was marked paid, or <code>null</code></td>
-    </tr>
-  </tbody>
-</table>
+| Field       | Type                      | Description                                             |
+| ----------- | ------------------------- | ------------------------------------------------------- |
+| `id`        | string                    | Unique identifier for the payment                       |
+| `direction` | string                    | Always `payable` (an outgoing payment to the supplier)  |
+| `amount`    | integer                   | Amount to pay, in minor units (cents) of `currency`     |
+| `currency`  | string                    | ISO 4217 currency code — **may differ between payments** |
+| `amount_gross` | integer \| null | Settled amount before processing fees, in minor units of `settlement_currency`. `null` until the payment settles. |
+| `fees`        | integer \| null          | Processing fees taken from the settled amount, in minor units of `settlement_currency`. `null` until the payment settles. `0` when none were taken from it: a fee the processor charged separately in another currency is not included. |
+| `amount_net`  | integer \| null          | Settled amount after fees (`amount_gross` less `fees`), in minor units of `settlement_currency`. `null` until the payment settles. |
+| `settlement_currency` | string \| null  | ISO 4217 code the payment settled in. It can differ from `currency` when the processor converted the payment. `null` until the payment settles. |
+| `status`    | string                    | One of `planned`, `pending`, `paid`, `failed`, `voided` |
+| `due_date`  | string (ISO date) \| null | Due date in `YYYY-MM-DD` format, or `null` if not set   |
+| `paid_at`   | string (ISO 8601) \| null | When the payment was marked paid, or `null`             |
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>financials:read</code></td>
-      <td>List, Get</td>
-    </tr>
-  </tbody>
-</table>
+| Scope              | Endpoints  |
+| ------------------ | ---------- |
+| `financials:read`  | List, Get  |
 
 There are no write scopes. This API is read-only. `financials:read` is the SAME scope the
 Invoices API requires: expenses and invoices were once separate scopes, but no permission
@@ -263,30 +149,10 @@ without access.
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/expenses</code></td>
-      <td><code>financials:read</code></td>
-      <td>List expenses</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/expenses/{id}</code></td>
-      <td><code>financials:read</code></td>
-      <td>Retrieve an expense</td>
-    </tr>
-  </tbody>
-</table>
+| Method | Path                               | Scope             | Description          |
+| ------ | ---------------------------------- | ----------------- | -------------------- |
+| `GET`  | `/acc/{account_id}/expenses`       | `financials:read` | List expenses        |
+| `GET`  | `/acc/{account_id}/expenses/{id}`   | `financials:read` | Retrieve an expense  |
 
 ## List expenses
 
@@ -299,60 +165,19 @@ Requires `financials:read`. Returns the expenses visible to the member, ordered 
 are not included in the list response. Supports [pagination](README.md#pagination) via `page`
 and `limit`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-    <tr>
-      <td><code>file_id</code></td>
-      <td>Only expenses on this file</td>
-    </tr>
-    <tr>
-      <td><code>status</code></td>
-      <td>Comma-separated statuses, matching any of them: <code>draft</code>, <code>not_paid</code>, <code>partially_paid</code>, <code>paid_in_full</code></td>
-    </tr>
-    <tr>
-      <td><code>pay_to_id</code></td>
-      <td>Only expenses paid to this contact (<code>pay_to_id</code>)</td>
-    </tr>
-    <tr>
-      <td><code>outstanding</code></td>
-      <td><code>true</code>: only expenses with money still to move — at least one <code>planned</code> or <code>pending</code> payment, due date or not</td>
-    </tr>
-    <tr>
-      <td><code>overdue</code></td>
-      <td><code>true</code>: only expenses with a <code>planned</code> or <code>pending</code> payment past its due date</td>
-    </tr>
-    <tr>
-      <td><code>due_from</code></td>
-      <td>ISO date (<code>YYYY-MM-DD</code>): only expenses with a <code>planned</code> or <code>pending</code> payment due on or after it</td>
-    </tr>
-    <tr>
-      <td><code>due_to</code></td>
-      <td>ISO date: only expenses with a <code>planned</code> or <code>pending</code> payment due on or before it</td>
-    </tr>
-    <tr>
-      <td><code>paid_from</code></td>
-      <td>ISO date: only expenses with a <code>paid</code> payment paid on or after it</td>
-    </tr>
-    <tr>
-      <td><code>paid_to</code></td>
-      <td>ISO date: only expenses with a <code>paid</code> payment paid on or before it</td>
-    </tr>
-  </tbody>
-</table>
+| Query param   | Description |
+| ------------- | ----------- |
+| `page`        | Page number (default `1`) |
+| `limit`       | Items per page (default `25`, maximum `100`) |
+| `file_id`     | Only expenses on this file |
+| `status`      | Comma-separated statuses, matching any of them: `draft`, `not_paid`, `partially_paid`, `paid_in_full` |
+| `pay_to_id`   | Only expenses paid to this contact (`pay_to_id`) |
+| `outstanding` | `true`: only expenses with money still to move — at least one `planned` or `pending` payment, due date or not |
+| `overdue`     | `true`: only expenses with a `planned` or `pending` payment past its due date |
+| `due_from`    | ISO date (`YYYY-MM-DD`): only expenses with a `planned` or `pending` payment due on or after it |
+| `due_to`      | ISO date: only expenses with a `planned` or `pending` payment due on or before it |
+| `paid_from`   | ISO date: only expenses with a `paid` payment paid on or after it |
+| `paid_to`     | ISO date: only expenses with a `paid` payment paid on or before it |
 
 Filters combine (all must match) and only ever narrow the expenses the member can see. Apart from
 `status`, the names match the `list_expenses` MCP tool's arguments. A payment with no due date or payment date

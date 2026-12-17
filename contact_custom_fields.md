@@ -27,88 +27,29 @@ and a token bound to a different account returns `403`.
 
 ### Custom field object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>handle</code></td>
-      <td>string</td>
-      <td>Stable identifier made from the name on create (<code>wedding_date</code>), unique in the account, unchanged by a rename. A deleted field keeps its handle, and adding a field with the same name brings it back with that handle. The <code>handle</code> in a traveler's <code>custom_fields</code> and in the write param</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string</td>
-      <td>The field name shown on the profile</td>
-    </tr>
-    <tr>
-      <td><code>type</code></td>
-      <td>string</td>
-      <td><code>text</code>, <code>date</code> or <code>select</code></td>
-    </tr>
-    <tr>
-      <td><code>category</code></td>
-      <td>string</td>
-      <td><code>personal_information</code>, <code>general</code>, <code>health_dietary</code> or <code>preferences</code></td>
-    </tr>
-    <tr>
-      <td><code>multi_select</code></td>
-      <td>boolean</td>
-      <td><code>true</code> when a select field takes several options</td>
-    </tr>
-    <tr>
-      <td><code>options</code></td>
-      <td>array of strings</td>
-      <td>The allowed values of a select field. Empty for text and date fields</td>
-    </tr>
-  </tbody>
-</table>
+| Field          | Type             | Description                                                                         |
+| -------------- | ---------------- | ----------------------------------------------------------------------------------- |
+| `handle`       | string           | Stable identifier made from the name on create (`wedding_date`), unique in the account, unchanged by a rename. A deleted field keeps its handle, and adding a field with the same name brings it back with that handle. The `handle` in a traveler's `custom_fields` and in the write param |
+| `name`         | string           | The field name shown on the profile                                                 |
+| `type`         | string           | `text`, `date` or `select`                                                          |
+| `category`     | string           | `personal_information`, `general`, `health_dietary` or `preferences`                |
+| `multi_select` | boolean          | `true` when a select field takes several options                                    |
+| `options`      | array of strings | The allowed values of a select field. Empty for text and date fields               |
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>contacts:read</code></td>
-      <td>List</td>
-    </tr>
-  </tbody>
-</table>
+| Scope           | Endpoints |
+| --------------- | --------- |
+| `contacts:read` | List      |
 
 This endpoint describes the fields behind a contact's `custom_fields`, so it shares the
 `contacts:read` scope.
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/contact_custom_fields</code></td>
-      <td><code>contacts:read</code></td>
-      <td>List custom fields</td>
-    </tr>
-  </tbody>
-</table>
+| Method | Path                                      | Scope           | Description        |
+| ------ | ----------------------------------------- | --------------- | ------------------ |
+| `GET`  | `/acc/{account_id}/contact_custom_fields` | `contacts:read` | List custom fields |
 
 ## List custom fields
 

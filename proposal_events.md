@@ -52,77 +52,20 @@ after you [publish the proposal](proposals.md#publish-a-proposal).
 
 ### Event object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the event</td>
-    </tr>
-    <tr>
-      <td><code>proposal_id</code></td>
-      <td>string</td>
-      <td>ID of the itinerary the event belongs to</td>
-    </tr>
-    <tr>
-      <td><code>kind</code></td>
-      <td>string</td>
-      <td><code>flight</code>, <code>transportation</code>, <code>accommodation</code>, <code>activity</code>, <code>area</code> or <code>information</code></td>
-    </tr>
-    <tr>
-      <td><code>title</code></td>
-      <td>string | null</td>
-      <td>The event's title</td>
-    </tr>
-    <tr>
-      <td><code>start_date</code></td>
-      <td>string</td>
-      <td>First day (<code>YYYY-MM-DD</code>)</td>
-    </tr>
-    <tr>
-      <td><code>end_date</code></td>
-      <td>string</td>
-      <td>Last day (<code>YYYY-MM-DD</code>); the same as <code>start_date</code> for a one-day event</td>
-    </tr>
-    <tr>
-      <td><code>display_settings</code></td>
-      <td>object</td>
-      <td>How the event is shown across its days: <code>{ &quot;mode&quot;: … }</code>; see <a href="#display-mode">Display mode</a></td>
-    </tr>
-    <tr>
-      <td><code>data</code></td>
-      <td>object</td>
-      <td>The fields of the event's <code>kind</code>; see <a href="#event-data">Event data</a>. Empty for an <code>area</code> or <code>information</code> event</td>
-    </tr>
-    <tr>
-      <td><code>content_id</code></td>
-      <td>string | null</td>
-      <td>The Content Library page on the event, as <a href="contents.md#list-content-pages"><code>GET /contents</code></a> names it (<code>cp_…</code>); <code>null</code> when it has none</td>
-    </tr>
-    <tr>
-      <td><code>content_customized</code></td>
-      <td>boolean</td>
-      <td>Whether the page was edited inside this proposal. Swapping or clearing the page would drop those edits</td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the event was created</td>
-    </tr>
-    <tr>
-      <td><code>updated_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the event was last updated</td>
-    </tr>
-  </tbody>
-</table>
+| Field                | Type              | Description                                                                                          |
+| -------------------- | ----------------- | ---------------------------------------------------------------------------------------------------- |
+| `id`                 | string            | Unique identifier for the event                                                                      |
+| `proposal_id`        | string            | ID of the itinerary the event belongs to                                                             |
+| `kind`               | string            | `flight`, `transportation`, `accommodation`, `activity`, `area` or `information`                     |
+| `title`              | string \| null    | The event's title                                                                                    |
+| `start_date`         | string            | First day (`YYYY-MM-DD`)                                                                             |
+| `end_date`           | string            | Last day (`YYYY-MM-DD`); the same as `start_date` for a one-day event                                |
+| `display_settings`   | object            | How the event is shown across its days: `{ "mode": … }`; see [Display mode](#display-mode)            |
+| `data`               | object            | The fields of the event's `kind`; see [Event data](#event-data). Empty for an `area` or `information` event |
+| `content_id`         | string \| null    | The Content Library page on the event, as [`GET /contents`](contents.md#list-content-pages) names it (`cp_…`); `null` when it has none |
+| `content_customized` | boolean           | Whether the page was edited inside this proposal. Swapping or clearing the page would drop those edits |
+| `created_at`         | string (ISO 8601) | When the event was created                                                                           |
+| `updated_at`         | string (ISO 8601) | When the event was last updated                                                                      |
 
 What a `GET` returns can be sent back as a `PATCH`.
 
@@ -132,32 +75,12 @@ What a `GET` returns can be sent back as a `PATCH`.
 some of these, and falls back to its default when you send none. `multi_day_page` fits only an
 event of several days; a single day takes the next mode listed:
 
-<table>
-  <thead>
-    <tr>
-      <th>Kind</th>
-      <th width="100%">Modes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>activity</code>, <code>information</code></td>
-      <td><code>multi_day_page</code> (default on a multi-day event), <code>content_on_start_day_with_daily_summary</code></td>
-    </tr>
-    <tr>
-      <td><code>accommodation</code></td>
-      <td><code>multi_day_page</code> (default on a multi-day event), <code>check_in_out_only</code>, <code>check_in_overnights_check_out</code></td>
-    </tr>
-    <tr>
-      <td><code>flight</code>, <code>transportation</code></td>
-      <td><code>content_on_start_day_with_daily_summary</code></td>
-    </tr>
-    <tr>
-      <td><code>area</code></td>
-      <td><code>arrival_day_only</code> (default), <code>multi_day_page</code></td>
-    </tr>
-  </tbody>
-</table>
+| Kind                       | Modes                                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------- |
+| `activity`, `information`  | `multi_day_page` (default on a multi-day event), `content_on_start_day_with_daily_summary`                      |
+| `accommodation`            | `multi_day_page` (default on a multi-day event), `check_in_out_only`, `check_in_overnights_check_out`           |
+| `flight`, `transportation` | `content_on_start_day_with_daily_summary`                                                  |
+| `area`                     | `arrival_day_only` (default), `multi_day_page`                                             |
 
 An event shown day by day (any mode but `multi_day_page`) covers at most **180 days**.
 
@@ -170,529 +93,123 @@ are `YYYY-MM-DDTHH:MM`. A value of the wrong type is a `422` naming the field.
 
 ### Activity
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>start_time</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>end_time</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>activity_type</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>confirmation_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>supplier_name</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>booked_via_name</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>address</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>inclusions</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>exclusions</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>contacts_mode</code></td>
-      <td>string | null</td>
-      <td><code>list</code> or <code>manual</code>: which of <code>contacts</code> and <code>manual_contact</code> is open</td>
-    </tr>
-    <tr>
-      <td><code>contacts</code></td>
-      <td>array</td>
-      <td>Contacts, see <a href="#contacts">Contacts</a></td>
-    </tr>
-    <tr>
-      <td><code>manual_contact</code></td>
-      <td>object | null</td>
-      <td>A contact typed in, see <a href="#contacts">Contacts</a></td>
-    </tr>
-  </tbody>
-</table>
+| Field                 | Type           | Description                                      |
+| --------------------- | -------------- | ------------------------------------------------ |
+| `start_time`          | string \| null | `HH:MM`                                          |
+| `end_time`            | string \| null | `HH:MM`                                          |
+| `activity_type`       | string \| null |                                                  |
+| `confirmation_number` | string \| null |                                                  |
+| `supplier_name`       | string \| null |                                                  |
+| `booked_via_name`     | string \| null |                                                  |
+| `address`             | string \| null |                                                  |
+| `inclusions`          | string \| null |                                                  |
+| `exclusions`          | string \| null |                                                  |
+| `contacts_mode`       | string \| null | `list` or `manual`: which of `contacts` and `manual_contact` is open |
+| `contacts`            | array          | Contacts, see [Contacts](#contacts)              |
+| `manual_contact`      | object \| null | A contact typed in, see [Contacts](#contacts)    |
 
 ### Accommodation
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>is_alternative</code></td>
-      <td>boolean | null</td>
-      <td>Whether this is an alternative to another stay</td>
-    </tr>
-    <tr>
-      <td><code>bed_configuration</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>room_basis</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>confirmation_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>check_in</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>check_out</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>different_rooms_per_travelers</code></td>
-      <td>boolean | null</td>
-      <td>Whether <code>roomings</code> assign rooms per traveller</td>
-    </tr>
-    <tr>
-      <td><code>policies_note</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>amenities_note</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>standard_check_in_time</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>standard_check_out_time</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>inclusions</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>exclusions</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>rooms</code></td>
-      <td>array</td>
-      <td>See <a href="#rooms">Rooms</a></td>
-    </tr>
-    <tr>
-      <td><code>roomings</code></td>
-      <td>array</td>
-      <td>See <a href="#roomings">Roomings</a></td>
-    </tr>
-    <tr>
-      <td><code>contacts_mode</code></td>
-      <td>string | null</td>
-      <td><code>list</code> or <code>manual</code></td>
-    </tr>
-    <tr>
-      <td><code>contacts</code></td>
-      <td>array</td>
-      <td>See <a href="#contacts">Contacts</a></td>
-    </tr>
-    <tr>
-      <td><code>manual_contact</code></td>
-      <td>object | null</td>
-      <td>See <a href="#contacts">Contacts</a></td>
-    </tr>
-  </tbody>
-</table>
+| Field                           | Type            | Description                                              |
+| ------------------------------- | --------------- | -------------------------------------------------------- |
+| `is_alternative`                | boolean \| null | Whether this is an alternative to another stay           |
+| `bed_configuration`             | string \| null  |                                                          |
+| `room_basis`                    | string \| null  |                                                          |
+| `confirmation_number`           | string \| null  |                                                          |
+| `check_in`                      | string \| null  | `HH:MM`                                                  |
+| `check_out`                     | string \| null  | `HH:MM`                                                  |
+| `different_rooms_per_travelers` | boolean \| null | Whether `roomings` assign rooms per traveller            |
+| `policies_note`                 | string \| null  |                                                          |
+| `amenities_note`                | string \| null  |                                                          |
+| `standard_check_in_time`        | string \| null  | `HH:MM`                                                  |
+| `standard_check_out_time`       | string \| null  | `HH:MM`                                                  |
+| `inclusions`                    | string \| null  |                                                          |
+| `exclusions`                    | string \| null  |                                                          |
+| `rooms`                         | array           | See [Rooms](#rooms)                                      |
+| `roomings`                      | array           | See [Roomings](#roomings)                                |
+| `contacts_mode`                 | string \| null  | `list` or `manual`                                       |
+| `contacts`                      | array           | See [Contacts](#contacts)                                |
+| `manual_contact`                | object \| null  | See [Contacts](#contacts)                                |
 
 #### Rooms
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>uuid</code></td>
-      <td>string | null</td>
-      <td>Identifies the room</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>count</code></td>
-      <td>integer | null</td>
-      <td>Number of rooms</td>
-    </tr>
-  </tbody>
-</table>
+| Field   | Type            | Description         |
+| ------- | --------------- | ------------------- |
+| `uuid`  | string \| null  | Identifies the room |
+| `name`  | string \| null  |                     |
+| `count` | integer \| null | Number of rooms     |
 
 #### Roomings
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>bed_configuration</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>room_basis</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>confirmation_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>check_in</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>check_out</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>special_notes</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>rooms</code></td>
-      <td>array</td>
-      <td>As <a href="#rooms">Rooms</a></td>
-    </tr>
-    <tr>
-      <td><code>travelers</code></td>
-      <td>array</td>
-      <td><code>{ id, name }</code> of each traveller</td>
-    </tr>
-  </tbody>
-</table>
+| Field                 | Type           | Description                                   |
+| --------------------- | -------------- | --------------------------------------------- |
+| `bed_configuration`   | string \| null |                                               |
+| `room_basis`          | string \| null |                                               |
+| `confirmation_number` | string \| null |                                               |
+| `check_in`            | string \| null | `HH:MM`                                       |
+| `check_out`           | string \| null | `HH:MM`                                       |
+| `special_notes`       | string \| null |                                               |
+| `rooms`               | array          | As [Rooms](#rooms)                            |
+| `travelers`           | array          | `{ id, name }` of each traveller              |
 
 ### Transportation
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>transportation_type</code></td>
-      <td>string | null</td>
-      <td><code>transfer</code>, <code>train</code>, <code>rental_car</code> or <code>other</code>; anything else is a <code>422</code></td>
-    </tr>
-    <tr>
-      <td><code>departure_time</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>arrival_time</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>departure_from</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>arrival_to</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>duration</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>vehicle_type</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>confirmation_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>train_type</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>train_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>coach_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>seats</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>service_class</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>vehicle_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>rental_company_name</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>rental_company_address</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>provider</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>booked_by</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>contacts_mode</code></td>
-      <td>string | null</td>
-      <td><code>list</code> or <code>manual</code></td>
-    </tr>
-    <tr>
-      <td><code>contacts</code></td>
-      <td>array</td>
-      <td>See <a href="#contacts">Contacts</a></td>
-    </tr>
-    <tr>
-      <td><code>manual_contact</code></td>
-      <td>object | null</td>
-      <td>See <a href="#contacts">Contacts</a></td>
-    </tr>
-  </tbody>
-</table>
+| Field                    | Type           | Description                                                   |
+| ------------------------ | -------------- | ------------------------------------------------------------- |
+| `transportation_type`    | string \| null | `transfer`, `train`, `rental_car` or `other`; anything else is a `422` |
+| `departure_time`         | string \| null | `HH:MM`                                                       |
+| `arrival_time`           | string \| null | `HH:MM`                                                       |
+| `departure_from`         | string \| null |                                                               |
+| `arrival_to`             | string \| null |                                                               |
+| `duration`               | string \| null |                                                               |
+| `vehicle_type`           | string \| null |                                                               |
+| `confirmation_number`    | string \| null |                                                               |
+| `train_type`             | string \| null |                                                               |
+| `train_number`           | string \| null |                                                               |
+| `coach_number`           | string \| null |                                                               |
+| `seats`                  | string \| null |                                                               |
+| `service_class`          | string \| null |                                                               |
+| `vehicle_number`         | string \| null |                                                               |
+| `rental_company_name`    | string \| null |                                                               |
+| `rental_company_address` | string \| null |                                                               |
+| `provider`               | string \| null |                                                               |
+| `booked_by`              | string \| null |                                                               |
+| `contacts_mode`          | string \| null | `list` or `manual`                                            |
+| `contacts`               | array          | See [Contacts](#contacts)                                     |
+| `manual_contact`         | object \| null | See [Contacts](#contacts)                                     |
 
 Fields that do not belong to the chosen `transportation_type` are cleared on save.
 
 ### Flight
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>from_fs_service</code></td>
-      <td>boolean | null</td>
-      <td>A flight picked from the flight search. It then needs <code>flight_number</code>, <code>departure_time</code> and <code>arrival_time</code>, else <code>422</code></td>
-    </tr>
-    <tr>
-      <td><code>flight_date</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>flight_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>departure_time</code></td>
-      <td>string | null</td>
-      <td><code>YYYY-MM-DDTHH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>arrival_time</code></td>
-      <td>string | null</td>
-      <td><code>YYYY-MM-DDTHH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>cancelled</code></td>
-      <td>boolean | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>new_departure_time</code></td>
-      <td>string | null</td>
-      <td><code>YYYY-MM-DDTHH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>new_arrival_time</code></td>
-      <td>string | null</td>
-      <td><code>YYYY-MM-DDTHH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>departure_terminal</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>arrival_terminal</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>seat_numbers</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>cabin_class</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>record_locator</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>manual_departure_date</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>manual_arrival_date</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>manual_departure_time</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>manual_arrival_time</code></td>
-      <td>string | null</td>
-      <td><code>HH:MM</code></td>
-    </tr>
-    <tr>
-      <td><code>manual_departure_from</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>manual_arrival_to</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>manual_airline</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>manual_duration</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>booked_by</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>confirmation_number</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>airline</code></td>
-      <td>object | null</td>
-      <td><code>{ id, active, fs_code, name }</code></td>
-    </tr>
-    <tr>
-      <td><code>departure_airport</code></td>
-      <td>object | null</td>
-      <td><code>{ id, active, city, city_code, country_name, fs_code, name, utc_offset_hours }</code></td>
-    </tr>
-    <tr>
-      <td><code>arrival_airport</code></td>
-      <td>object | null</td>
-      <td>The same fields as <code>departure_airport</code></td>
-    </tr>
-  </tbody>
-</table>
+| Field                   | Type            | Description                                                          |
+| ----------------------- | --------------- | -------------------------------------------------------------------- |
+| `from_fs_service`       | boolean \| null | A flight picked from the flight search. It then needs `flight_number`, `departure_time` and `arrival_time`, else `422` |
+| `flight_date`           | string \| null  |                                                                      |
+| `flight_number`         | string \| null  |                                                                      |
+| `departure_time`        | string \| null  | `YYYY-MM-DDTHH:MM`                                                   |
+| `arrival_time`          | string \| null  | `YYYY-MM-DDTHH:MM`                                                   |
+| `cancelled`             | boolean \| null |                                                                      |
+| `new_departure_time`    | string \| null  | `YYYY-MM-DDTHH:MM`                                                   |
+| `new_arrival_time`      | string \| null  | `YYYY-MM-DDTHH:MM`                                                   |
+| `departure_terminal`    | string \| null  |                                                                      |
+| `arrival_terminal`      | string \| null  |                                                                      |
+| `seat_numbers`          | string \| null  |                                                                      |
+| `cabin_class`           | string \| null  |                                                                      |
+| `record_locator`        | string \| null  |                                                                      |
+| `manual_departure_date` | string \| null  |                                                                      |
+| `manual_arrival_date`   | string \| null  |                                                                      |
+| `manual_departure_time` | string \| null  | `HH:MM`                                                              |
+| `manual_arrival_time`   | string \| null  | `HH:MM`                                                              |
+| `manual_departure_from` | string \| null  |                                                                      |
+| `manual_arrival_to`     | string \| null  |                                                                      |
+| `manual_airline`        | string \| null  |                                                                      |
+| `manual_duration`       | string \| null  |                                                                      |
+| `booked_by`             | string \| null  |                                                                      |
+| `confirmation_number`   | string \| null  |                                                                      |
+| `airline`               | object \| null  | `{ id, active, fs_code, name }`                                      |
+| `departure_airport`     | object \| null  | `{ id, active, city, city_code, country_name, fs_code, name, utc_offset_hours }` |
+| `arrival_airport`       | object \| null  | The same fields as `departure_airport`                               |
 
 ### Contacts
 
@@ -700,116 +217,34 @@ Activity, accommodation and transportation events carry contacts on two tabs, as
 does: `contacts_mode` `list` uses `contacts`, `manual` uses `manual_contact`. Send only the
 open tab: the other one filled is a `422`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>name</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>email</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>address</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>website</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>phone</code></td>
-      <td>string | null</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td><code>role</code></td>
-      <td>string | null</td>
-      <td>Items of <code>contacts</code> only; <code>manual_contact</code> has no <code>role</code></td>
-    </tr>
-  </tbody>
-</table>
+| Field     | Type           | Description                                                   |
+| --------- | -------------- | ------------------------------------------------------------- |
+| `name`    | string \| null |                                                               |
+| `email`   | string \| null |                                                               |
+| `address` | string \| null |                                                               |
+| `website` | string \| null |                                                               |
+| `phone`   | string \| null |                                                               |
+| `role`    | string \| null | Items of `contacts` only; `manual_contact` has no `role`      |
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>files:read</code></td>
-      <td>List, Retrieve</td>
-    </tr>
-    <tr>
-      <td><code>files:write</code></td>
-      <td>Add, Change, Delete</td>
-    </tr>
-  </tbody>
-</table>
+| Scope         | Endpoints                            |
+| ------------- | ------------------------------------ |
+| `files:read`  | List, Retrieve                       |
+| `files:write` | Add, Change, Delete                  |
 
 Events reuse the [Files](files.md) scopes. A token holding `files:write` but not `files:read`
 may add and change an event; the response then carries only its `id`.
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/proposals/{proposal_id}/events</code></td>
-      <td><code>files:read</code></td>
-      <td>List an itinerary's events</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/proposals/{proposal_id}/events/{id}</code></td>
-      <td><code>files:read</code></td>
-      <td>Retrieve a single event</td>
-    </tr>
-    <tr>
-      <td><code>POST</code></td>
-      <td><code>/acc/{account_id}/proposals/{proposal_id}/events</code></td>
-      <td><code>files:write</code></td>
-      <td>Add an event</td>
-    </tr>
-    <tr>
-      <td><code>PATCH</code></td>
-      <td><code>/acc/{account_id}/proposals/{proposal_id}/events/{id}</code></td>
-      <td><code>files:write</code></td>
-      <td>Change an event</td>
-    </tr>
-    <tr>
-      <td><code>DELETE</code></td>
-      <td><code>/acc/{account_id}/proposals/{proposal_id}/events/{id}</code></td>
-      <td><code>files:write</code></td>
-      <td>Delete an event</td>
-    </tr>
-  </tbody>
-</table>
+| Method   | Path                                                  | Scope         | Description                   |
+| -------- | ----------------------------------------------------- | ------------- | ----------------------------- |
+| `GET`    | `/acc/{account_id}/proposals/{proposal_id}/events`     | `files:read`  | List an itinerary's events    |
+| `GET`    | `/acc/{account_id}/proposals/{proposal_id}/events/{id}` | `files:read`  | Retrieve a single event       |
+| `POST`   | `/acc/{account_id}/proposals/{proposal_id}/events`     | `files:write` | Add an event                  |
+| `PATCH`  | `/acc/{account_id}/proposals/{proposal_id}/events/{id}` | `files:write` | Change an event               |
+| `DELETE` | `/acc/{account_id}/proposals/{proposal_id}/events/{id}` | `files:write` | Delete an event               |
 
 ## List an itinerary's events
 
@@ -820,24 +255,10 @@ GET /acc/{account_id}/proposals/{proposal_id}/events
 Requires `files:read`. Lists the itinerary's events in date order. A lookbook has none, so its
 list is empty. The list is paged: [pagination](README.md#pagination).
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-  </tbody>
-</table>
+| Query param | Description                                   |
+| ----------- | --------------------------------------------- |
+| `page`      | Page number (default `1`)                     |
+| `limit`     | Items per page (default `25`, maximum `100`)  |
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/proposals/{proposal_id}/events" \
@@ -847,28 +268,11 @@ curl "https://connect.safariportal.dev/acc/{account_id}/proposals/{proposal_id}/
 **Response `200`**: `data` is an array of [event objects](#the-event-object), with `meta`
 as in [pagination](README.md#pagination).
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">When</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>403</code></td>
-      <td>The token lacks <code>files:read</code> or is bound to another account</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of <code>{account_id}</code></td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td>A Classic Builder itinerary: <code>a Classic Builder itinerary's events are not available through the API</code></td>
-    </tr>
-  </tbody>
-</table>
+| Status | When                                                                                                   |
+| ------ | ------------------------------------------------------------------------------------------------------ |
+| `403`  | The token lacks `files:read` or is bound to another account                                            |
+| `404`  | An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of `{account_id}` |
+| `422`  | A Classic Builder itinerary: `a Classic Builder itinerary's events are not available through the API`  |
 
 ## Retrieve a single event
 
@@ -885,28 +289,11 @@ curl "https://connect.safariportal.dev/acc/{account_id}/proposals/{proposal_id}/
 
 **Response `200`**: `{ "data": <event object> }`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">When</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>403</code></td>
-      <td>As for <a href="#list-an-itinerarys-events">List</a></td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>As for List, or an event that is not on this proposal</td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td>A Classic Builder itinerary</td>
-    </tr>
-  </tbody>
-</table>
+| Status | When                                                                                            |
+| ------ | ----------------------------------------------------------------------------------------------- |
+| `403`  | As for [List](#list-an-itinerarys-events)                                                       |
+| `404`  | As for List, or an event that is not on this proposal                                           |
+| `422`  | A Classic Builder itinerary                                                                     |
 
 ## Add an event
 
@@ -918,52 +305,15 @@ Requires `files:write` and permission to edit the proposal. Adds one event, as t
 new-event form does. Send an `Idempotency-Key` header to make a retry safe, see
 [Idempotent requests](README.md#idempotent-requests). The body is wrapped in an `event` object.
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>kind</code></td>
-      <td>string</td>
-      <td><strong>Required.</strong> <code>flight</code>, <code>transportation</code>, <code>accommodation</code>, <code>activity</code>, <code>area</code> or <code>information</code></td>
-    </tr>
-    <tr>
-      <td><code>start_date</code></td>
-      <td>string</td>
-      <td><strong>Required.</strong> <code>YYYY-MM-DD</code></td>
-    </tr>
-    <tr>
-      <td><code>end_date</code></td>
-      <td>string</td>
-      <td><code>YYYY-MM-DD</code>, on or after <code>start_date</code>. Defaults to <code>start_date</code></td>
-    </tr>
-    <tr>
-      <td><code>title</code></td>
-      <td>string | null</td>
-      <td>The event's title</td>
-    </tr>
-    <tr>
-      <td><code>display_settings</code></td>
-      <td>object</td>
-      <td><code>{ &quot;mode&quot;: … }</code>, see <a href="#display-mode">Display mode</a>. Defaults to the kind's default mode</td>
-    </tr>
-    <tr>
-      <td><code>data</code></td>
-      <td>object</td>
-      <td>The fields of the <code>kind</code>, see <a href="#event-data">Event data</a></td>
-    </tr>
-    <tr>
-      <td><code>content_id</code></td>
-      <td>string | null</td>
-      <td>A Content Library page to put on the event, an id from <a href="contents.md#list-content-pages"><code>GET /contents</code></a>. Blank means no page</td>
-    </tr>
-  </tbody>
-</table>
+| Field              | Type           | Description                                                                              |
+| ------------------ | -------------- | ---------------------------------------------------------------------------------------- |
+| `kind`             | string         | **Required.** `flight`, `transportation`, `accommodation`, `activity`, `area` or `information` |
+| `start_date`       | string         | **Required.** `YYYY-MM-DD`                                                               |
+| `end_date`         | string         | `YYYY-MM-DD`, on or after `start_date`. Defaults to `start_date`                         |
+| `title`            | string \| null | The event's title                                                                        |
+| `display_settings` | object         | `{ "mode": … }`, see [Display mode](#display-mode). Defaults to the kind's default mode  |
+| `data`             | object         | The fields of the `kind`, see [Event data](#event-data)                                  |
+| `content_id`       | string \| null | A Content Library page to put on the event, an id from [`GET /contents`](contents.md#list-content-pages). Blank means no page |
 
 A field the endpoint does not know is ignored. One event shown day by day covers at most 180
 days. A page must fit the event's kind: an accommodation takes property or miscellaneous
@@ -980,36 +330,13 @@ curl -X POST "https://connect.safariportal.dev/acc/{account_id}/proposals/{propo
 **Response `201`**: `{ "data": <event object> }`. A token without `files:read` gets just
 `{ "data": { "id": "…" } }`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">When</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>400</code></td>
-      <td><code>event</code> is missing, empty or not an object; the body is not valid JSON</td>
-    </tr>
-    <tr>
-      <td><code>403</code></td>
-      <td>The token lacks <code>files:write</code> or is bound to another account, or you may not edit this proposal</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of <code>{account_id}</code></td>
-    </tr>
-    <tr>
-      <td><code>409</code></td>
-      <td>A request with the same <code>Idempotency-Key</code> is still running</td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td>A lookbook (<code>a lookbook takes no events</code>) or a Classic Builder itinerary; an unknown <code>kind</code>; a missing or malformed date, or <code>end_date</code> before <code>start_date</code>; a day-by-day event over 180 days; a <code>data</code> field of the wrong type or a bad time; a <code>content_id</code> that is not text, not a page in this account's Content Library, or does not fit the kind</td>
-    </tr>
-  </tbody>
-</table>
+| Status | When                                                                                                   |
+| ------ | ------------------------------------------------------------------------------------------------------ |
+| `400`  | `event` is missing, empty or not an object; the body is not valid JSON                                 |
+| `403`  | The token lacks `files:write` or is bound to another account, or you may not edit this proposal       |
+| `404`  | An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of `{account_id}` |
+| `409`  | A request with the same `Idempotency-Key` is still running                                             |
+| `422`  | A lookbook (`a lookbook takes no events`) or a Classic Builder itinerary; an unknown `kind`; a missing or malformed date, or `end_date` before `start_date`; a day-by-day event over 180 days; a `data` field of the wrong type or a bad time; a `content_id` that is not text, not a page in this account's Content Library, or does not fit the kind |
 
 A `422` carries the message in `description`, with no `events[i]:` prefix.
 
@@ -1046,32 +373,12 @@ curl -X PATCH "https://connect.safariportal.dev/acc/{account_id}/proposals/{prop
 **Response `200`**: `{ "data": <event object> }`, or just `{ "data": { "id": "…" } }` for a
 token without `files:read`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">When</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>400</code></td>
-      <td><code>event</code> is missing, empty or not an object; the body is not valid JSON</td>
-    </tr>
-    <tr>
-      <td><code>403</code></td>
-      <td>As for <a href="#add-an-event">Add</a>; checked before the <code>422</code>s</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>As for <a href="#add-an-event">Add</a>, or an event that is not on this proposal</td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td>A lookbook or a Classic Builder itinerary; a <code>content_id</code> other than the event's own (<code>source</code> names it); the validation errors of <a href="#add-an-event">Add</a>, applied to the event as changed</td>
-    </tr>
-  </tbody>
-</table>
+| Status | When                                                                                                   |
+| ------ | ------------------------------------------------------------------------------------------------------ |
+| `400`  | `event` is missing, empty or not an object; the body is not valid JSON                                 |
+| `403`  | As for [Add](#add-an-event); checked before the `422`s                                                 |
+| `404`  | As for [Add](#add-an-event), or an event that is not on this proposal                                  |
+| `422`  | A lookbook or a Classic Builder itinerary; a `content_id` other than the event's own (`source` names it); the validation errors of [Add](#add-an-event), applied to the event as changed |
 
 ## Delete an event
 
@@ -1089,28 +396,11 @@ curl -X DELETE "https://connect.safariportal.dev/acc/{account_id}/proposals/{pro
 
 **Response `204`** with no body.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">When</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>403</code></td>
-      <td>As for <a href="#add-an-event">Add</a></td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>As for <a href="#change-an-event">Change</a></td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td>A lookbook or a Classic Builder itinerary</td>
-    </tr>
-  </tbody>
-</table>
+| Status | When                                                                      |
+| ------ | ------------------------------------------------------------------------- |
+| `403`  | As for [Add](#add-an-event)                                               |
+| `404`  | As for [Change](#change-an-event)                                         |
+| `422`  | A lookbook or a Classic Builder itinerary                                 |
 
 See [Errors](README.md#errors) and [Pagination](README.md#pagination) in the README for
 shared conventions.

@@ -35,108 +35,29 @@ task that does not exist in the account returns `404`.
 
 ### Task object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the task</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string</td>
-      <td>Display name of the task</td>
-    </tr>
-    <tr>
-      <td><code>note</code></td>
-      <td>string | null</td>
-      <td>Optional free-text note</td>
-    </tr>
-    <tr>
-      <td><code>types</code></td>
-      <td>array of strings</td>
-      <td>Task type labels. Valid values: <code>email</code>, <code>payments</code>, <code>check-in</code>, <code>follow-up</code>, <code>phone-call</code>, <code>admin</code>, <code>feedback</code></td>
-    </tr>
-    <tr>
-      <td><code>tags</code></td>
-      <td>array of strings</td>
-      <td>Tags applied to the task</td>
-    </tr>
-    <tr>
-      <td><code>due_date</code></td>
-      <td>string | null</td>
-      <td>Due date in <code>YYYY-MM-DD</code> format, or <code>null</code> if not set (TBD)</td>
-    </tr>
-    <tr>
-      <td><code>completed</code></td>
-      <td>boolean</td>
-      <td><code>true</code> if the task has been completed</td>
-    </tr>
-    <tr>
-      <td><code>completed_at</code></td>
-      <td>string | null</td>
-      <td>ISO 8601 datetime when the task was completed, or <code>null</code></td>
-    </tr>
-    <tr>
-      <td><code>file_id</code></td>
-      <td>string</td>
-      <td>ID of the file (trip / tour request) this task belongs to</td>
-    </tr>
-    <tr>
-      <td><code>assigned_to_id</code></td>
-      <td>string</td>
-      <td>ID of the user the task is assigned to — resolve via the <a href="users.md">Users</a> endpoint</td>
-    </tr>
-    <tr>
-      <td><code>creator_id</code></td>
-      <td>string</td>
-      <td>ID of the user who created the task — resolve via the <a href="users.md">Users</a> endpoint</td>
-    </tr>
-    <tr>
-      <td><code>template_id</code></td>
-      <td>string | null</td>
-      <td>ID of the task template this task was created from, or <code>null</code></td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the task was created</td>
-    </tr>
-    <tr>
-      <td><code>updated_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the task was last updated</td>
-    </tr>
-  </tbody>
-</table>
+| Field            | Type              | Description                                                                 |
+| ---------------- | ----------------- | --------------------------------------------------------------------------- |
+| `id`             | string            | Unique identifier for the task                                              |
+| `name`           | string            | Display name of the task                                                    |
+| `note`           | string \| null    | Optional free-text note                                                     |
+| `types`          | array of strings  | Task type labels. Valid values: `email`, `payments`, `check-in`, `follow-up`, `phone-call`, `admin`, `feedback` |
+| `tags`           | array of strings  | Tags applied to the task                                                    |
+| `due_date`       | string \| null    | Due date in `YYYY-MM-DD` format, or `null` if not set (TBD)                |
+| `completed`      | boolean           | `true` if the task has been completed                                       |
+| `completed_at`   | string \| null    | ISO 8601 datetime when the task was completed, or `null`                   |
+| `file_id`        | string            | ID of the file (trip / tour request) this task belongs to                  |
+| `assigned_to_id` | string            | ID of the user the task is assigned to — resolve via the [Users](users.md) endpoint |
+| `creator_id`     | string            | ID of the user who created the task — resolve via the [Users](users.md) endpoint    |
+| `template_id`    | string \| null    | ID of the task template this task was created from, or `null`              |
+| `created_at`     | string (ISO 8601) | When the task was created                                                   |
+| `updated_at`     | string (ISO 8601) | When the task was last updated                                              |
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>tasks:read</code></td>
-      <td>List, Get</td>
-    </tr>
-    <tr>
-      <td><code>tasks:write</code></td>
-      <td>Create</td>
-    </tr>
-  </tbody>
-</table>
+| Scope         | Endpoints  |
+| ------------- | ---------- |
+| `tasks:read`  | List, Get  |
+| `tasks:write` | Create     |
 
 `tasks:write` is offered as its own tick on the consent screen and is granted only if
 the user takes it — see [Authentication](authentication.md#authorization-code--pkce).
@@ -145,36 +66,11 @@ alone.
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/tasks</code></td>
-      <td><code>tasks:read</code></td>
-      <td>List / filter tasks</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/tasks/{id}</code></td>
-      <td><code>tasks:read</code></td>
-      <td>Retrieve a task</td>
-    </tr>
-    <tr>
-      <td><code>POST</code></td>
-      <td><code>/acc/{account_id}/tasks</code></td>
-      <td><code>tasks:write</code></td>
-      <td>Create a task on a file</td>
-    </tr>
-  </tbody>
-</table>
+| Method | Path                             | Scope         | Description         |
+| ------ | -------------------------------- | ------------- | ------------------- |
+| `GET`  | `/acc/{account_id}/tasks`        | `tasks:read`  | List / filter tasks |
+| `GET`  | `/acc/{account_id}/tasks/{id}`    | `tasks:read`  | Retrieve a task     |
+| `POST` | `/acc/{account_id}/tasks`        | `tasks:write` | Create a task on a file |
 
 ## List tasks
 
@@ -187,67 +83,18 @@ ordered by due date ascending. Supplying any of the filters below narrows the re
 `scope` alone is enough to filter by due-date window. Supports
 [pagination](README.md#pagination) via `page` and `limit`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>integer</td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>integer</td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-    <tr>
-      <td><code>scope</code></td>
-      <td>string</td>
-      <td>Due-date / completion window. One of <code>overdue</code>, <code>due-today</code>, <code>due-this-week</code>, <code>upcoming</code>, <code>completed</code>, <code>tbd</code>, <code>active-tasks</code>. When any filter other than <code>scope</code> is supplied without a <code>scope</code>, it defaults to <code>overdue</code>.</td>
-    </tr>
-    <tr>
-      <td><code>completion</code></td>
-      <td>string</td>
-      <td>Completion filter. One of <code>done</code>, <code>not_done</code>.</td>
-    </tr>
-    <tr>
-      <td><code>order</code></td>
-      <td>string</td>
-      <td>Sort order. One of <code>due-date-asc</code> (default), <code>due-date-desc</code>, <code>assigned-to-asc</code>, <code>assigned-to-desc</code>, <code>file-asc</code>, <code>file-desc</code>.</td>
-    </tr>
-    <tr>
-      <td><code>assigned_to_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by assigned user ID. Matches tasks where the user is any of the assignees; <code>assigned_to_id</code> in the response is the main assignee.</td>
-    </tr>
-    <tr>
-      <td><code>file_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by file (tour request) ID.</td>
-    </tr>
-    <tr>
-      <td><code>types[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by task type. Valid values: <code>email</code>, <code>payments</code>, <code>check-in</code>, <code>follow-up</code>, <code>phone-call</code>, <code>admin</code>, <code>feedback</code>. Tasks matching any supplied type are returned.</td>
-    </tr>
-    <tr>
-      <td><code>tags[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by tag.</td>
-    </tr>
-    <tr>
-      <td><code>include_tags</code></td>
-      <td>boolean</td>
-      <td>When <code>tags[]</code> is supplied: <code>true</code> (default) returns tasks that have <strong>all</strong> of the given tags; <code>false</code> returns tasks that have <strong>none</strong> of them.</td>
-    </tr>
-  </tbody>
-</table>
+| Query param          | Type             | Description                                                                                                                                           |
+| -------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`               | integer          | Page number (default `1`)                                                                                                                             |
+| `limit`              | integer          | Items per page (default `25`, maximum `100`)                                                                                                          |
+| `scope`              | string           | Due-date / completion window. One of `overdue`, `due-today`, `due-this-week`, `upcoming`, `completed`, `tbd`, `active-tasks`. When any filter other than `scope` is supplied without a `scope`, it defaults to `overdue`. |
+| `completion`         | string           | Completion filter. One of `done`, `not_done`.                                                                                                         |
+| `order`              | string           | Sort order. One of `due-date-asc` (default), `due-date-desc`, `assigned-to-asc`, `assigned-to-desc`, `file-asc`, `file-desc`.                       |
+| `assigned_to_ids[]`  | array of strings | Filter by assigned user ID. Matches tasks where the user is any of the assignees; `assigned_to_id` in the response is the main assignee.             |
+| `file_ids[]`         | array of strings | Filter by file (tour request) ID.                                                                                                                     |
+| `types[]`            | array of strings | Filter by task type. Valid values: `email`, `payments`, `check-in`, `follow-up`, `phone-call`, `admin`, `feedback`. Tasks matching any supplied type are returned. |
+| `tags[]`             | array of strings | Filter by tag.                                                                                                                                        |
+| `include_tags`       | boolean          | When `tags[]` is supplied: `true` (default) returns tasks that have **all** of the given tags; `false` returns tasks that have **none** of them.      |
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/tasks?scope=due-this-week&types[]=email&assigned_to_ids[]=11" \
@@ -340,52 +187,15 @@ are required — a task with no due date (`tbd`) can exist in the app but cannot
 created through this endpoint, because the alternative is a dynamic due date computed
 from trip events, which is not writable here.
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>file_id</code> <em>(required)</em></td>
-      <td>string</td>
-      <td>The file (trip) the task belongs to. Must be a file <strong>you</strong> can see — see below.</td>
-    </tr>
-    <tr>
-      <td><code>name</code> <em>(required)</em></td>
-      <td>string</td>
-      <td>Up to 255 characters</td>
-    </tr>
-    <tr>
-      <td><code>due_date</code> <em>(required)</em></td>
-      <td>string</td>
-      <td><code>YYYY-MM-DD</code>. Other parseable date formats are accepted but not guaranteed.</td>
-    </tr>
-    <tr>
-      <td><code>assigned_to_id</code></td>
-      <td>string (user id)</td>
-      <td>Defaults to the member the token belongs to. Must be an <strong>active</strong> member.</td>
-    </tr>
-    <tr>
-      <td><code>note</code></td>
-      <td>string</td>
-      <td>Free text</td>
-    </tr>
-    <tr>
-      <td><code>types</code></td>
-      <td>array of strings</td>
-      <td><code>email</code>, <code>payments</code>, <code>check-in</code>, <code>follow-up</code>, <code>phone-call</code>, <code>admin</code>, <code>feedback</code></td>
-    </tr>
-    <tr>
-      <td><code>tags</code></td>
-      <td>array of strings</td>
-      <td>Matched exactly, and case-sensitive</td>
-    </tr>
-  </tbody>
-</table>
+| Field                     | Type             | Notes                                                                       |
+| ------------------------- | ---------------- | --------------------------------------------------------------------------- |
+| `file_id` *(required)*    | string           | The file (trip) the task belongs to. Must be a file **you** can see — see below. |
+| `name` *(required)*       | string           | Up to 255 characters                                                        |
+| `due_date` *(required)*   | string           | `YYYY-MM-DD`. Other parseable date formats are accepted but not guaranteed. |
+| `assigned_to_id`          | string (user id) | Defaults to the member the token belongs to. Must be an **active** member.  |
+| `note`                    | string           | Free text                                                                   |
+| `types`                   | array of strings | `email`, `payments`, `check-in`, `follow-up`, `phone-call`, `admin`, `feedback` |
+| `tags`                    | array of strings | Matched exactly, and case-sensitive                                         |
 
 The body is wrapped in a `task` envelope. A `task` whose values are wrong is a `422`.
 A body that carries neither a `task` key nor any recognised task field is a `400` — send
@@ -434,40 +244,14 @@ to [contacts](contacts.md) and [files](files.md).
 Every refusal below is a `422` carrying the reason in `errors.description`, phrased in
 the field names you sent rather than the columns they land in.
 
-<table>
-  <thead>
-    <tr>
-      <th><code>errors.description</code></th>
-      <th width="100%">Cause</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>File This field is required</code></td>
-      <td>No <code>file_id</code></td>
-    </tr>
-    <tr>
-      <td><code>Name This field is required</code></td>
-      <td>No <code>name</code>, or an empty one</td>
-    </tr>
-    <tr>
-      <td><code>Due date This field is required and Due date conditions This field is required</code></td>
-      <td>No <code>due_date</code>, or one that does not parse as a date</td>
-    </tr>
-    <tr>
-      <td><code>File must be accessible to you in this account</code></td>
-      <td>The file is in another account, is deleted, or is one your membership does not reach — a consultant sees only the files they consult on, and can write to exactly the files they can read</td>
-    </tr>
-    <tr>
-      <td><code>Assigned to must be an active member of this account</code></td>
-      <td>Unknown user id, or a member deactivated in this account or globally. The caller is <strong>never</strong> substituted in: an id naming nobody is refused, not quietly replaced</td>
-    </tr>
-    <tr>
-      <td><code>Task Type is invalid</code></td>
-      <td>A value in <code>types</code> outside the list above</td>
-    </tr>
-  </tbody>
-</table>
+| `errors.description`                                    | Cause                                                                 |
+| ------------------------------------------------------- | --------------------------------------------------------------------- |
+| `File This field is required`                           | No `file_id`                                                          |
+| `Name This field is required`                           | No `name`, or an empty one                                            |
+| `Due date This field is required and Due date conditions This field is required` | No `due_date`, or one that does not parse as a date |
+| `File must be accessible to you in this account`        | The file is in another account, is deleted, or is one your membership does not reach — a consultant sees only the files they consult on, and can write to exactly the files they can read |
+| `Assigned to must be an active member of this account`  | Unknown user id, or a member deactivated in this account or globally. The caller is **never** substituted in: an id naming nobody is refused, not quietly replaced |
+| `Task Type is invalid`                                  | A value in `types` outside the list above                             |
 
 Values must have the shapes the table above documents. A value of the wrong shape (an object
 where a scalar belongs, a bare string where an array belongs) is **dropped** before processing,
@@ -480,37 +264,11 @@ account gets `404` — the same gates the read endpoints apply.
 See [Errors](README.md#errors) and [Pagination](README.md#pagination) in the README for
 shared conventions.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">Meaning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>200</code></td>
-      <td>Success</td>
-    </tr>
-    <tr>
-      <td><code>201</code></td>
-      <td>The task was created</td>
-    </tr>
-    <tr>
-      <td><code>400</code></td>
-      <td>The body carries neither a <code>task</code> key nor any recognised task field</td>
-    </tr>
-    <tr>
-      <td><code>403</code></td>
-      <td>The token lacks the <code>tasks:read</code> / <code>tasks:write</code> scope</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>The task does not exist or belongs to a different account</td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td>The task could not be created — see the refusals above</td>
-    </tr>
-  </tbody>
-</table>
+| Status | Meaning                                                            |
+| ------ | ------------------------------------------------------------------ |
+| `200`  | Success                                                            |
+| `201`  | The task was created                                               |
+| `400`  | The body carries neither a `task` key nor any recognised task field |
+| `403`  | The token lacks the `tasks:read` / `tasks:write` scope             |
+| `404`  | The task does not exist or belongs to a different account          |
+| `422`  | The task could not be created — see the refusals above             |

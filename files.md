@@ -74,207 +74,50 @@ see only their own files; owners and managers see all files in the account.
 
 ### File object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the file</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string</td>
-      <td>Display name of the file (<code>file_name</code> in the app)</td>
-    </tr>
-    <tr>
-      <td><code>status</code></td>
-      <td>string</td>
-      <td>Lifecycle status: one of <code>leads</code>, <code>pipeline</code>, <code>confirmed</code>, <code>completed</code>, <code>archived</code></td>
-    </tr>
-    <tr>
-      <td><code>priority</code></td>
-      <td>string</td>
-      <td>Priority level: one of <code>na</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>top</code></td>
-    </tr>
-    <tr>
-      <td><code>stage_id</code></td>
-      <td>string | null</td>
-      <td>ID of the pipeline stage the file is in — resolve via the <a href="file_stages.md">File Stages</a> endpoint</td>
-    </tr>
-    <tr>
-      <td><code>source</code></td>
-      <td>object | null</td>
-      <td><code>{id, name}</code> reference to the lead source, or <code>null</code> — see <a href="file_sources.md">File Sources</a></td>
-    </tr>
-    <tr>
-      <td><code>trip_type</code></td>
-      <td>object | null</td>
-      <td><code>{id, name}</code> reference to the trip type, or <code>null</code> — see <a href="file_trip_types.md">File Trip Types</a></td>
-    </tr>
-    <tr>
-      <td><code>travel_region</code></td>
-      <td>object | null</td>
-      <td><code>{id, name}</code> reference to the travel region, or <code>null</code> — see <a href="file_travel_regions.md">File Travel Regions</a></td>
-    </tr>
-    <tr>
-      <td><code>license_type</code></td>
-      <td>string | null</td>
-      <td>License type associated with the file</td>
-    </tr>
-    <tr>
-      <td><code>channel</code></td>
-      <td>string | null</td>
-      <td>Acquisition channel for the file — one of the values listed by <a href="file_channels.md">File Channels</a></td>
-    </tr>
-    <tr>
-      <td><code>consultant_id</code></td>
-      <td>string | null</td>
-      <td>ID of the primary consultant — the file owner (a <strong>user</strong> id) — resolve via the <a href="users.md">Users</a> endpoint</td>
-    </tr>
-    <tr>
-      <td><code>sales_consultants</code></td>
-      <td>array of objects</td>
-      <td><code>{id, name}</code> references to the team members (<strong>user</strong> ids) assigned as sales consultants — resolve via the <a href="users.md">Users</a> endpoint. <code>[]</code> when none are assigned. Returned by show, create and update; the list endpoint never includes it.</td>
-    </tr>
-    <tr>
-      <td><code>partner_agents</code></td>
-      <td>array of objects</td>
-      <td><code>{id, name}</code> references to the partner agent <strong>contacts</strong> on the file — resolve via the <a href="contacts.md">Contacts</a> endpoint. Names carry the company in parentheses when the contact has one. Returned by show, create and update; the list endpoint never includes it.</td>
-    </tr>
-    <tr>
-      <td><code>trip_leaders</code></td>
-      <td>array of objects</td>
-      <td><code>{id, name}</code> references to the trip leader <strong>contacts</strong> on the file — resolve via the <a href="contacts.md">Contacts</a> endpoint. Names carry the company in parentheses when the contact has one. Returned by show, create and update; the list endpoint never includes it.</td>
-    </tr>
-    <tr>
-      <td><code>suppliers</code></td>
-      <td>array of objects</td>
-      <td><code>{id, name}</code> references to the supplier <strong>contacts</strong> on the file — resolve via the <a href="contacts.md">Contacts</a> endpoint. Names carry the company in parentheses when the contact has one. Returned by show, create and update; the list endpoint never includes it.</td>
-    </tr>
-    <tr>
-      <td><code>tags</code></td>
-      <td>array of strings</td>
-      <td>Tags applied to the file</td>
-    </tr>
-    <tr>
-      <td><code>travelers</code></td>
-      <td>array of <a href="contacts.md">Contact</a> objects</td>
-      <td>The traveler contacts linked to the file, expanded in full. <strong>Only present when your token holds <code>contacts:read</code></strong> — it carries contact data, not file data, so a <code>files:read</code>-only token receives no <code>travelers</code> key at all (distinct from <code>[]</code>, which means the file genuinely has no travelers). Returned by show, create and update; the list endpoint never includes it.</td>
-    </tr>
-    <tr>
-      <td><code>start_date</code></td>
-      <td>string (date) | null</td>
-      <td>Trip start date (<code>YYYY-MM-DD</code>), taken from the confirmed itinerary; <code>null</code> until the file is confirmed with dates. This is the value the <code>start_date-asc</code> / <code>start_date-desc</code> search order sorts on.</td>
-    </tr>
-    <tr>
-      <td><code>end_date</code></td>
-      <td>string (date) | null</td>
-      <td>Trip end date (<code>YYYY-MM-DD</code>), taken from the confirmed itinerary; <code>null</code> until the file is confirmed with dates</td>
-    </tr>
-    <tr>
-      <td><code>estimated_start_date</code></td>
-      <td>string (date) | null</td>
-      <td>Planned trip start (<code>YYYY-MM-DD</code>) the team entered while the file was a lead or in planning; <code>null</code> when not set. Kept, and still editable, after confirmation, so read <code>start_date</code> for the confirmed trip. This is the value the <code>estimated_start_date-asc</code> / <code>estimated_start_date-desc</code> search order sorts on.</td>
-    </tr>
-    <tr>
-      <td><code>estimated_end_date</code></td>
-      <td>string (date) | null</td>
-      <td>Planned trip end (<code>YYYY-MM-DD</code>); <code>null</code> when not set. Always set together with <code>estimated_start_date</code>, on or after it.</td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the file was created</td>
-    </tr>
-    <tr>
-      <td><code>confirmed_at</code></td>
-      <td>string (ISO 8601) | null</td>
-      <td>When the file was confirmed; <code>null</code> while it is still a lead or in the pipeline. Together with <code>created_at</code> this brackets the file's time to confirm.</td>
-    </tr>
-    <tr>
-      <td><code>updated_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the file was last updated</td>
-    </tr>
-  </tbody>
-</table>
+| Field                       | Type             | Description                                                    |
+| --------------------------- | ---------------- | -------------------------------------------------------------- |
+| `id`                        | string           | Unique identifier for the file                                 |
+| `name`                      | string           | Display name of the file (`file_name` in the app)             |
+| `status`                    | string           | Lifecycle status: one of `leads`, `pipeline`, `confirmed`, `completed`, `archived` |
+| `priority`                  | string           | Priority level: one of `na`, `low`, `medium`, `high`, `top`   |
+| `stage_id`                  | string \| null   | ID of the pipeline stage the file is in — resolve via the [File Stages](file_stages.md) endpoint |
+| `source`                    | object \| null   | `{id, name}` reference to the lead source, or `null` — see [File Sources](file_sources.md) |
+| `trip_type`                 | object \| null   | `{id, name}` reference to the trip type, or `null` — see [File Trip Types](file_trip_types.md) |
+| `travel_region`             | object \| null   | `{id, name}` reference to the travel region, or `null` — see [File Travel Regions](file_travel_regions.md) |
+| `license_type`              | string \| null   | License type associated with the file                          |
+| `channel`                   | string \| null   | Acquisition channel for the file — one of the values listed by [File Channels](file_channels.md) |
+| `consultant_id`             | string \| null   | ID of the primary consultant — the file owner (a **user** id) — resolve via the [Users](users.md) endpoint |
+| `sales_consultants`         | array of objects | `{id, name}` references to the team members (**user** ids) assigned as sales consultants — resolve via the [Users](users.md) endpoint. `[]` when none are assigned. Returned by show, create and update; the list endpoint never includes it. |
+| `partner_agents`            | array of objects | `{id, name}` references to the partner agent **contacts** on the file — resolve via the [Contacts](contacts.md) endpoint. Names carry the company in parentheses when the contact has one. Returned by show, create and update; the list endpoint never includes it. |
+| `trip_leaders`              | array of objects | `{id, name}` references to the trip leader **contacts** on the file — resolve via the [Contacts](contacts.md) endpoint. Names carry the company in parentheses when the contact has one. Returned by show, create and update; the list endpoint never includes it. |
+| `suppliers`                 | array of objects | `{id, name}` references to the supplier **contacts** on the file — resolve via the [Contacts](contacts.md) endpoint. Names carry the company in parentheses when the contact has one. Returned by show, create and update; the list endpoint never includes it. |
+| `tags`                  | array of strings | Tags applied to the file                                       |
+| `travelers`                 | array of [Contact](contacts.md) objects | The traveler contacts linked to the file, expanded in full. **Only present when your token holds `contacts:read`** — it carries contact data, not file data, so a `files:read`-only token receives no `travelers` key at all (distinct from `[]`, which means the file genuinely has no travelers). Returned by show, create and update; the list endpoint never includes it. |
+| `start_date`                | string (date) \| null | Trip start date (`YYYY-MM-DD`), taken from the confirmed itinerary; `null` until the file is confirmed with dates. This is the value the `start_date-asc` / `start_date-desc` search order sorts on. |
+| `end_date`                  | string (date) \| null | Trip end date (`YYYY-MM-DD`), taken from the confirmed itinerary; `null` until the file is confirmed with dates |
+| `estimated_start_date`      | string (date) \| null | Planned trip start (`YYYY-MM-DD`) the team entered while the file was a lead or in planning; `null` when not set. Kept, and still editable, after confirmation, so read `start_date` for the confirmed trip. This is the value the `estimated_start_date-asc` / `estimated_start_date-desc` search order sorts on. |
+| `estimated_end_date`        | string (date) \| null | Planned trip end (`YYYY-MM-DD`); `null` when not set. Always set together with `estimated_start_date`, on or after it. |
+| `created_at`                | string (ISO 8601)| When the file was created                                      |
+| `confirmed_at`              | string (ISO 8601) \| null | When the file was confirmed; `null` while it is still a lead or in the pipeline. Together with `created_at` this brackets the file's time to confirm. |
+| `updated_at`                | string (ISO 8601)| When the file was last updated                                 |
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>files:read</code></td>
-      <td>List, Get</td>
-    </tr>
-    <tr>
-      <td><code>files:write</code></td>
-      <td>Create, Update</td>
-    </tr>
-    <tr>
-      <td><code>files:delete</code></td>
-      <td>Delete</td>
-    </tr>
-  </tbody>
-</table>
+| Scope          | Endpoints                     |
+| -------------- | ----------------------------- |
+| `files:read`   | List, Get                     |
+| `files:write`  | Create, Update                |
+| `files:delete` | Delete                        |
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/files</code></td>
-      <td><code>files:read</code></td>
-      <td>List / filter files</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/files/{id}</code></td>
-      <td><code>files:read</code></td>
-      <td>Retrieve a file</td>
-    </tr>
-    <tr>
-      <td><code>POST</code></td>
-      <td><code>/acc/{account_id}/files</code></td>
-      <td><code>files:write</code></td>
-      <td>Create a file</td>
-    </tr>
-    <tr>
-      <td><code>PATCH</code></td>
-      <td><code>/acc/{account_id}/files/{id}</code></td>
-      <td><code>files:write</code></td>
-      <td>Update a file</td>
-    </tr>
-    <tr>
-      <td><code>DELETE</code></td>
-      <td><code>/acc/{account_id}/files/{id}</code></td>
-      <td><code>files:delete</code></td>
-      <td>Delete a file</td>
-    </tr>
-  </tbody>
-</table>
+| Method   | Path                              | Scope          | Description         |
+| -------- | --------------------------------- | -------------- | ------------------- |
+| `GET`    | `/acc/{account_id}/files`         | `files:read`   | List / filter files |
+| `GET`    | `/acc/{account_id}/files/{id}`     | `files:read`   | Retrieve a file     |
+| `POST`   | `/acc/{account_id}/files`         | `files:write`  | Create a file       |
+| `PATCH`  | `/acc/{account_id}/files/{id}`     | `files:write`  | Update a file       |
+| `DELETE` | `/acc/{account_id}/files/{id}`    | `files:delete` | Delete a file       |
 
 ## List files
 
@@ -288,97 +131,24 @@ member, ordered by name. The list response carries no traveler information at al
 `scope` alone is enough to filter by lifecycle stage. Supports
 [pagination](README.md#pagination) via `page` and `limit`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>integer</td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>integer</td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-    <tr>
-      <td><code>scope</code></td>
-      <td>string</td>
-      <td>Lifecycle stage to filter within. One of <code>leads</code>, <code>planning</code>, <code>confirmed</code>, <code>traveling</code>, <code>completed</code>, <code>archived</code>, <code>deleted</code>. When any filter other than <code>scope</code> is supplied without a <code>scope</code>, it defaults to <code>planning</code>.</td>
-    </tr>
-    <tr>
-      <td><code>q</code></td>
-      <td>string</td>
-      <td>Full-text search across file name, linked itineraries, lookbooks, portals, and dashboards</td>
-    </tr>
-    <tr>
-      <td><code>order</code></td>
-      <td>string</td>
-      <td>Sort order. One of <code>created-desc</code> (default), <code>created-asc</code>, <code>file_name-asc</code>, <code>file_name-desc</code>, <code>priority-asc</code>, <code>priority-desc</code>, <code>start_date-asc</code>, <code>start_date-desc</code>, <code>estimated_start_date-asc</code>, <code>estimated_start_date-desc</code></td>
-    </tr>
-    <tr>
-      <td><code>stage_id</code></td>
-      <td>string</td>
-      <td>Filter by pipeline stage ID</td>
-    </tr>
-    <tr>
-      <td><code>consultant_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by primary consultant</td>
-    </tr>
-    <tr>
-      <td><code>sales_consultant_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by sales consultant (member)</td>
-    </tr>
-    <tr>
-      <td><code>partner_agent_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by partner agent (contact)</td>
-    </tr>
-    <tr>
-      <td><code>supplier_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by supplier (contact)</td>
-    </tr>
-    <tr>
-      <td><code>trip_leader_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by trip leader (contact)</td>
-    </tr>
-    <tr>
-      <td><code>priorities[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by priority token (<code>na</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>top</code>)</td>
-    </tr>
-    <tr>
-      <td><code>tags[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by tag (files must have all supplied tags)</td>
-    </tr>
-    <tr>
-      <td><code>source_category_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by lead source ID — see <a href="file_sources.md">File Sources</a></td>
-    </tr>
-    <tr>
-      <td><code>trip_type_category_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by trip type ID — see <a href="file_trip_types.md">File Trip Types</a></td>
-    </tr>
-    <tr>
-      <td><code>travel_region_category_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Filter by travel region ID — see <a href="file_travel_regions.md">File Travel Regions</a></td>
-    </tr>
-  </tbody>
-</table>
+| Query param                    | Type             | Description                                                                                       |
+| ------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------- |
+| `page`                         | integer          | Page number (default `1`)                                                                         |
+| `limit`                        | integer          | Items per page (default `25`, maximum `100`)                                                       |
+| `scope`                        | string           | Lifecycle stage to filter within. One of `leads`, `planning`, `confirmed`, `traveling`, `completed`, `archived`, `deleted`. When any filter other than `scope` is supplied without a `scope`, it defaults to `planning`. |
+| `q`                            | string           | Full-text search across file name, linked itineraries, lookbooks, portals, and dashboards         |
+| `order`                        | string           | Sort order. One of `created-desc` (default), `created-asc`, `file_name-asc`, `file_name-desc`, `priority-asc`, `priority-desc`, `start_date-asc`, `start_date-desc`, `estimated_start_date-asc`, `estimated_start_date-desc` |
+| `stage_id`                     | string           | Filter by pipeline stage ID                                                                       |
+| `consultant_ids[]`             | array of strings | Filter by primary consultant                                                                      |
+| `sales_consultant_ids[]`       | array of strings | Filter by sales consultant (member)                                                               |
+| `partner_agent_ids[]`          | array of strings | Filter by partner agent (contact)                                                                 |
+| `supplier_ids[]`               | array of strings | Filter by supplier (contact)                                                                      |
+| `trip_leader_ids[]`            | array of strings | Filter by trip leader (contact)                                                                   |
+| `priorities[]`                 | array of strings | Filter by priority token (`na`, `low`, `medium`, `high`, `top`)                                   |
+| `tags[]`                       | array of strings | Filter by tag (files must have all supplied tags)                                                 |
+| `source_category_ids[]`        | array of strings | Filter by lead source ID — see [File Sources](file_sources.md)                                    |
+| `trip_type_category_ids[]`     | array of strings | Filter by trip type ID — see [File Trip Types](file_trip_types.md)                                |
+| `travel_region_category_ids[]` | array of strings | Filter by travel region ID — see [File Travel Regions](file_travel_regions.md)                    |
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/files?scope=leads&q=safari&tags[]=honeymoon" \
@@ -512,102 +282,25 @@ Returns `400` if the request body does not contain a `file` key.
 
 The request body must wrap fields in a `file` object:
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>file_name</code></td>
-      <td>string</td>
-      <td>Name / title of the file</td>
-    </tr>
-    <tr>
-      <td><code>priority</code></td>
-      <td>string</td>
-      <td>Priority token: one of <code>na</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>top</code></td>
-    </tr>
-    <tr>
-      <td><code>stage_id</code></td>
-      <td>string</td>
-      <td>Pipeline stage ID</td>
-    </tr>
-    <tr>
-      <td><code>source_category_id</code></td>
-      <td>string</td>
-      <td>Lead source ID — look up via <a href="file_sources.md">File Sources</a></td>
-    </tr>
-    <tr>
-      <td><code>trip_type_category_id</code></td>
-      <td>string</td>
-      <td>Trip type ID — look up via <a href="file_trip_types.md">File Trip Types</a></td>
-    </tr>
-    <tr>
-      <td><code>travel_region_category_id</code></td>
-      <td>string</td>
-      <td>Travel region ID — look up via <a href="file_travel_regions.md">File Travel Regions</a></td>
-    </tr>
-    <tr>
-      <td><code>license_type</code></td>
-      <td>string</td>
-      <td>License type</td>
-    </tr>
-    <tr>
-      <td><code>channel</code></td>
-      <td>string</td>
-      <td>Acquisition channel — one of the values listed by <a href="file_channels.md">File Channels</a> (otherwise <code>422</code>); <code>null</code> clears it</td>
-    </tr>
-    <tr>
-      <td><code>tags</code></td>
-      <td>array of strings</td>
-      <td>Tags to apply to the file</td>
-    </tr>
-    <tr>
-      <td><code>consultant_id</code></td>
-      <td>string</td>
-      <td>The file owner (a <strong>user</strong> id — look up via <a href="users.md">Users</a>). Must be an active team member of the account, otherwise <code>422</code>; <code>null</code> is rejected. Defaults to the caller on create. Changing it on update hands the file over exactly like <strong>Change File Owner</strong> in the app: the guest portal and chat channels move to the new owner and the activity log records it.</td>
-    </tr>
-    <tr>
-      <td><code>sales_consultant_ids[]</code></td>
-      <td>array of strings</td>
-      <td>User IDs of active team members of the account, otherwise <code>422</code>. On update, those already on the file are also accepted. Echoed back in the <code>sales_consultants</code> response field.</td>
-    </tr>
-    <tr>
-      <td><code>partner_agent_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Partner contacts of the account, otherwise <code>422</code>. On update, those already on the file are also accepted. Echoed back in the <code>partner_agents</code> response field.</td>
-    </tr>
-    <tr>
-      <td><code>trip_leader_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Contacts of the account, otherwise <code>422</code>. On update, those already on the file are also accepted. Echoed back in the <code>trip_leaders</code> response field.</td>
-    </tr>
-    <tr>
-      <td><code>supplier_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Contacts of the account, otherwise <code>422</code>. On update, those already on the file are also accepted. Echoed back in the <code>suppliers</code> response field.</td>
-    </tr>
-    <tr>
-      <td><code>traveler_ids[]</code></td>
-      <td>array of strings</td>
-      <td>Traveler contacts to link. Must belong to your account (otherwise <code>422</code>).</td>
-    </tr>
-    <tr>
-      <td><code>estimated_start_date</code></td>
-      <td>string (date) | null</td>
-      <td>Planned trip start (<code>YYYY-MM-DD</code>, otherwise <code>422</code>). The file must end up with both estimated dates or neither (otherwise <code>422</code>). On update an omitted date keeps its stored value, so clear them by sending both as <code>null</code>.</td>
-    </tr>
-    <tr>
-      <td><code>estimated_end_date</code></td>
-      <td>string (date) | null</td>
-      <td>Planned trip end (<code>YYYY-MM-DD</code>, otherwise <code>422</code>), on or after <code>estimated_start_date</code> (otherwise <code>422</code>). Same both-or-neither rule.</td>
-    </tr>
-  </tbody>
-</table>
+| Field                        | Type                     | Description                                              |
+| ---------------------------- | ------------------------ | -------------------------------------------------------- |
+| `file_name`                  | string                   | Name / title of the file                                 |
+| `priority`                   | string                   | Priority token: one of `na`, `low`, `medium`, `high`, `top` |
+| `stage_id`                   | string                   | Pipeline stage ID                                        |
+| `source_category_id`         | string                   | Lead source ID — look up via [File Sources](file_sources.md) |
+| `trip_type_category_id`      | string                   | Trip type ID — look up via [File Trip Types](file_trip_types.md) |
+| `travel_region_category_id`  | string                   | Travel region ID — look up via [File Travel Regions](file_travel_regions.md) |
+| `license_type`               | string                   | License type                                             |
+| `channel`                    | string                   | Acquisition channel — one of the values listed by [File Channels](file_channels.md) (otherwise `422`); `null` clears it |
+| `tags`                       | array of strings         | Tags to apply to the file                                |
+| `consultant_id`              | string                   | The file owner (a **user** id — look up via [Users](users.md)). Must be an active team member of the account, otherwise `422`; `null` is rejected. Defaults to the caller on create. Changing it on update hands the file over exactly like **Change File Owner** in the app: the guest portal and chat channels move to the new owner and the activity log records it. |
+| `sales_consultant_ids[]`     | array of strings         | User IDs of active team members of the account, otherwise `422`. On update, those already on the file are also accepted. Echoed back in the `sales_consultants` response field. |
+| `partner_agent_ids[]`        | array of strings         | Partner contacts of the account, otherwise `422`. On update, those already on the file are also accepted. Echoed back in the `partner_agents` response field. |
+| `trip_leader_ids[]`          | array of strings         | Contacts of the account, otherwise `422`. On update, those already on the file are also accepted. Echoed back in the `trip_leaders` response field. |
+| `supplier_ids[]`             | array of strings         | Contacts of the account, otherwise `422`. On update, those already on the file are also accepted. Echoed back in the `suppliers` response field. |
+| `traveler_ids[]`             | array of strings         | Traveler contacts to link. Must belong to your account (otherwise `422`). |
+| `estimated_start_date`       | string (date) \| null   | Planned trip start (`YYYY-MM-DD`, otherwise `422`). The file must end up with both estimated dates or neither (otherwise `422`). On update an omitted date keeps its stored value, so clear them by sending both as `null`. |
+| `estimated_end_date`         | string (date) \| null   | Planned trip end (`YYYY-MM-DD`, otherwise `422`), on or after `estimated_start_date` (otherwise `422`). Same both-or-neither rule. |
 
 > **`traveler_ids` uses replace semantics.** The supplied array becomes the file's
 > complete traveler set: contacts not listed are unlinked, new ones are added. Send `[]`

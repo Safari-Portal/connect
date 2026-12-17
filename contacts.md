@@ -91,42 +91,13 @@ order the contact profile shows them, with this contact's value. A field with no
 listed: `value` is `null`, or `[]` for a multi-select field. Partners and suppliers have no
 `custom_fields` key at all, because custom fields apply to travelers only.
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>handle</code></td>
-      <td>string</td>
-      <td>The custom field handle, e.g. <code>wedding_date</code>. Stable when the field is renamed</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string</td>
-      <td>The field name shown on the profile</td>
-    </tr>
-    <tr>
-      <td><code>type</code></td>
-      <td>string</td>
-      <td><code>text</code>, <code>date</code> or <code>select</code></td>
-    </tr>
-    <tr>
-      <td><code>category</code></td>
-      <td>string</td>
-      <td><code>personal_information</code>, <code>general</code>, <code>health_dietary</code> or <code>preferences</code></td>
-    </tr>
-    <tr>
-      <td><code>value</code></td>
-      <td>string, array or null</td>
-      <td>Text or option as a string, a date as <code>YYYY-MM-DD</code>, a multi-select as a list</td>
-    </tr>
-  </tbody>
-</table>
+| Field      | Type                  | Description                                                                       |
+| ---------- | --------------------- | --------------------------------------------------------------------------------- |
+| `handle`   | string                | The custom field handle, e.g. `wedding_date`. Stable when the field is renamed    |
+| `name`     | string                | The field name shown on the profile                                               |
+| `type`     | string                | `text`, `date` or `select`                                                        |
+| `category` | string                | `personal_information`, `general`, `health_dietary` or `preferences`              |
+| `value`    | string, array or null | Text or option as a string, a date as `YYYY-MM-DD`, a multi-select as a list     |
 
 To list the fields with their options (for example, before writing a value), use
 [Contact Custom Fields](contact_custom_fields.md). The same `custom_fields` array appears on
@@ -147,73 +118,21 @@ The id is always returned, so a write-only client can still reference what it cr
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>contacts:read</code></td>
-      <td>List, Get</td>
-    </tr>
-    <tr>
-      <td><code>contacts:write</code></td>
-      <td>Create, Update</td>
-    </tr>
-    <tr>
-      <td><code>contacts:delete</code></td>
-      <td>Delete</td>
-    </tr>
-  </tbody>
-</table>
+| Scope             | Endpoints      |
+| ----------------- | -------------- |
+| `contacts:read`   | List, Get      |
+| `contacts:write`  | Create, Update |
+| `contacts:delete` | Delete         |
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/contacts</code></td>
-      <td><code>contacts:read</code></td>
-      <td>List / filter contacts</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/contacts/{id}</code></td>
-      <td><code>contacts:read</code></td>
-      <td>Retrieve a contact</td>
-    </tr>
-    <tr>
-      <td><code>POST</code></td>
-      <td><code>/acc/{account_id}/contacts</code></td>
-      <td><code>contacts:write</code></td>
-      <td>Create a traveler</td>
-    </tr>
-    <tr>
-      <td><code>PATCH</code></td>
-      <td><code>/acc/{account_id}/contacts/{id}</code></td>
-      <td><code>contacts:write</code></td>
-      <td>Update a traveler</td>
-    </tr>
-    <tr>
-      <td><code>DELETE</code></td>
-      <td><code>/acc/{account_id}/contacts/{id}</code></td>
-      <td><code>contacts:delete</code></td>
-      <td>Delete a contact</td>
-    </tr>
-  </tbody>
-</table>
+| Method   | Path                                 | Scope             | Description            |
+| -------- | ------------------------------------ | ----------------- | ---------------------- |
+| `GET`    | `/acc/{account_id}/contacts`         | `contacts:read`   | List / filter contacts |
+| `GET`    | `/acc/{account_id}/contacts/{id}`    | `contacts:read`   | Retrieve a contact     |
+| `POST`   | `/acc/{account_id}/contacts`         | `contacts:write`  | Create a traveler      |
+| `PATCH`  | `/acc/{account_id}/contacts/{id}`    | `contacts:write`  | Update a traveler      |
+| `DELETE` | `/acc/{account_id}/contacts/{id}`    | `contacts:delete` | Delete a contact       |
 
 A contact's form submissions are listed by the [Form Submissions](form_submissions.md)
 endpoint, which answers to `forms:read` rather than `contacts:read`.
@@ -226,60 +145,19 @@ GET /acc/{account_id}/contacts
 
 Requires `contacts:read`. Returns all contact types for the account, paginated.
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>page</code></td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-    <tr>
-      <td><code>scope</code></td>
-      <td>Filter by type: <code>travelers</code>, <code>partners</code>, or <code>suppliers</code></td>
-    </tr>
-    <tr>
-      <td><code>order</code></td>
-      <td>Sort order. One of <code>created-desc</code> (default), <code>created-asc</code>, <code>name-asc</code>, <code>name-desc</code>, <code>recent_trip-asc</code>, <code>recent_trip-desc</code>, <code>contact_person-asc</code>, <code>contact_person-desc</code> (the last two apply to <code>scope=suppliers</code> only)</td>
-    </tr>
-    <tr>
-      <td><code>q</code></td>
-      <td>Full-text search</td>
-    </tr>
-    <tr>
-      <td><code>tags[]</code></td>
-      <td>Filter by tag</td>
-    </tr>
-    <tr>
-      <td><code>owner_ids[]</code></td>
-      <td>Filter by owning member id (any of a contact's owners). <code>none</code> matches contacts with no owner; combined with ids it returns the union</td>
-    </tr>
-    <tr>
-      <td><code>country_codes[]</code></td>
-      <td>Filter by primary-address country (ISO 3166-1 alpha-2, e.g. <code>US</code>)</td>
-    </tr>
-    <tr>
-      <td><code>cities[]</code></td>
-      <td>Filter by primary-address city (case-insensitive, exact match)</td>
-    </tr>
-    <tr>
-      <td><code>birthday_window</code></td>
-      <td>Contacts whose birthday falls in <code>next_7_days</code>, <code>this_week</code>, or <code>next_week</code> (travelers only; a non-traveler <code>scope</code> is a 400)</td>
-    </tr>
-    <tr>
-      <td><code>anniversary_window</code></td>
-      <td>Contacts whose anniversary falls in the same windows (travelers only)</td>
-    </tr>
-  </tbody>
-</table>
+| Query param          | Description                                                                                                                   |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `page`               | Page number (default `1`)                                                                                                     |
+| `limit`              | Items per page (default `25`, maximum `100`)                                                                                  |
+| `scope`              | Filter by type: `travelers`, `partners`, or `suppliers`                                                                       |
+| `order`              | Sort order. One of `created-desc` (default), `created-asc`, `name-asc`, `name-desc`, `recent_trip-asc`, `recent_trip-desc`, `contact_person-asc`, `contact_person-desc` (the last two apply to `scope=suppliers` only) |
+| `q`                  | Full-text search                                                                                                              |
+| `tags[]`             | Filter by tag                                                                                                                 |
+| `owner_ids[]`        | Filter by owning member id (any of a contact's owners). `none` matches contacts with no owner; combined with ids it returns the union |
+| `country_codes[]`    | Filter by primary-address country (ISO 3166-1 alpha-2, e.g. `US`)                                                             |
+| `cities[]`           | Filter by primary-address city (case-insensitive, exact match)                                                                |
+| `birthday_window`    | Contacts whose birthday falls in `next_7_days`, `this_week`, or `next_week` (travelers only; a non-traveler `scope` is a 400) |
+| `anniversary_window` | Contacts whose anniversary falls in the same windows (travelers only)                                                         |
 
 When no filters are given, all types are returned, ordered by name. Providing
 `scope`/`q`/filters narrows the results and switches the default order to `created-desc`;
@@ -338,112 +216,32 @@ Send an `Idempotency-Key` header to make a retry safe — see [Idempotent reques
 Requires `contacts:write`. Creates a traveler. `first_name` and `last_name` are
 required. Returns `201` with the created contact, or `422` with validation details.
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th width="100%">Type</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>first_name</code> <em>(required)</em></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>last_name</code> <em>(required)</em></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>middle_name</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>preferred_name</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>title</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>email</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>alternative_email</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>phone</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>alternative_phone</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>date_of_birth</code></td>
-      <td>date</td>
-    </tr>
-    <tr>
-      <td><code>anniversary_date</code></td>
-      <td>date</td>
-    </tr>
-    <tr>
-      <td><code>known_traveler_number</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>gender</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>nationality</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>nationality_country_code</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>medical_issues</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>dietary_preferences</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>drinks_preferences</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>weight</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>height</code></td>
-      <td>string</td>
-    </tr>
-    <tr>
-      <td><code>referred_by_id</code></td>
-      <td>string (contact id)</td>
-    </tr>
-    <tr>
-      <td><code>tags</code></td>
-      <td>array of strings</td>
-    </tr>
-    <tr>
-      <td><code>emergency_contacts_attributes</code></td>
-      <td>array of <code>{ name, phone }</code></td>
-    </tr>
-    <tr>
-      <td><code>custom_fields</code></td>
-      <td>array of <code>{ handle, value }</code></td>
-    </tr>
-  </tbody>
-</table>
+| Field                          | Type   |
+| ------------------------------ | ------ |
+| `first_name` *(required)*      | string |
+| `last_name` *(required)*       | string |
+| `middle_name`                  | string |
+| `preferred_name`               | string |
+| `title`                        | string |
+| `email`                        | string |
+| `alternative_email`            | string |
+| `phone`                        | string |
+| `alternative_phone`            | string |
+| `date_of_birth`                | date   |
+| `anniversary_date`             | date   |
+| `known_traveler_number`        | string |
+| `gender`                       | string |
+| `nationality`                  | string |
+| `nationality_country_code`     | string |
+| `medical_issues`               | string |
+| `dietary_preferences`          | string |
+| `drinks_preferences`           | string |
+| `weight`                       | string |
+| `height`                       | string |
+| `referred_by_id`               | string (contact id) |
+| `tags`                         | array of strings         |
+| `emergency_contacts_attributes`| array of `{ name, phone }` |
+| `custom_fields`                | array of `{ handle, value }` |
 
 `nationality_country_code` is an ISO 3166-1 alpha-2 code (e.g. `BR`) and takes precedence
 over the free-text `nationality` when both are sent.

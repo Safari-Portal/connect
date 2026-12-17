@@ -34,146 +34,40 @@ returns `403`.
 
 ### Proposal object fields
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td>Unique identifier for the proposal</td>
-    </tr>
-    <tr>
-      <td><code>kind</code></td>
-      <td>string</td>
-      <td><code>&quot;itinerary&quot;</code> or <code>&quot;lookbook&quot;</code></td>
-    </tr>
-    <tr>
-      <td><code>file_id</code></td>
-      <td>string</td>
-      <td>ID of the file (trip / tour request) this proposal belongs to</td>
-    </tr>
-    <tr>
-      <td><code>title</code></td>
-      <td>string | null</td>
-      <td>Internal title</td>
-    </tr>
-    <tr>
-      <td><code>prepared_for</code></td>
-      <td>string | null</td>
-      <td>Who the proposal was prepared for</td>
-    </tr>
-    <tr>
-      <td><code>published</code></td>
-      <td>boolean</td>
-      <td>Whether the proposal has a published version that travellers can see</td>
-    </tr>
-    <tr>
-      <td><code>last_published_at</code></td>
-      <td>string | null</td>
-      <td>When it was last published (ISO 8601); <code>null</code> until it is first published</td>
-    </tr>
-    <tr>
-      <td><code>start_date</code></td>
-      <td>string | null</td>
-      <td>Itinerary only. First trip day (<code>YYYY-MM-DD</code>), <code>null</code> without fixed dates</td>
-    </tr>
-    <tr>
-      <td><code>end_date</code></td>
-      <td>string | null</td>
-      <td>Itinerary only. Last trip day (<code>YYYY-MM-DD</code>), <code>null</code> without fixed dates</td>
-    </tr>
-    <tr>
-      <td><code>created_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the proposal was created</td>
-    </tr>
-    <tr>
-      <td><code>updated_at</code></td>
-      <td>string (ISO 8601)</td>
-      <td>When the proposal was last updated</td>
-    </tr>
-    <tr>
-      <td><code>countries</code></td>
-      <td>array</td>
-      <td>Retrieve only. Countries of the published version, <code>{ id, code, name }</code>; <code>[]</code> before publishing</td>
-    </tr>
-  </tbody>
-</table>
+| Field               | Type              | Description                                                                                     |
+| ------------------- | ----------------- | ----------------------------------------------------------------------------------------------- |
+| `id`                | string            | Unique identifier for the proposal                                                              |
+| `kind`              | string            | `"itinerary"` or `"lookbook"`                                                                   |
+| `file_id`           | string            | ID of the file (trip / tour request) this proposal belongs to                                   |
+| `title`             | string \| null    | Internal title                                                                                  |
+| `prepared_for`      | string \| null    | Who the proposal was prepared for                                                               |
+| `published`         | boolean           | Whether the proposal has a published version that travellers can see                            |
+| `last_published_at` | string \| null    | When it was last published (ISO 8601); `null` until it is first published                       |
+| `start_date`        | string \| null    | Itinerary only. First trip day (`YYYY-MM-DD`), `null` without fixed dates                       |
+| `end_date`          | string \| null    | Itinerary only. Last trip day (`YYYY-MM-DD`), `null` without fixed dates                        |
+| `created_at`        | string (ISO 8601) | When the proposal was created                                                                   |
+| `updated_at`        | string (ISO 8601) | When the proposal was last updated                                                              |
+| `countries`         | array             | Retrieve only. Countries of the published version, `{ id, code, name }`; `[]` before publishing |
 
 ## Scopes
 
-<table>
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th width="100%">Endpoints</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>files:read</code></td>
-      <td>List, Retrieve</td>
-    </tr>
-    <tr>
-      <td><code>files:write</code></td>
-      <td>Create, Update, Publish</td>
-    </tr>
-  </tbody>
-</table>
+| Scope         | Endpoints               |
+| ------------- | ----------------------- |
+| `files:read`  | List, Retrieve          |
+| `files:write` | Create, Update, Publish |
 
 Proposals reuse the [Files](files.md) scopes. A token holding `files:write` but not
 `files:read` may create, change and publish a proposal; the response then carries only its `id`.
 
 ## Endpoints
 
-<table>
-  <thead>
-    <tr>
-      <th>Method</th>
-      <th>Path</th>
-      <th>Scope</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/proposals</code></td>
-      <td><code>files:read</code></td>
-      <td>List proposals</td>
-    </tr>
-    <tr>
-      <td><code>GET</code></td>
-      <td><code>/acc/{account_id}/proposals/{id}</code></td>
-      <td><code>files:read</code></td>
-      <td>Retrieve a single proposal</td>
-    </tr>
-    <tr>
-      <td><code>POST</code></td>
-      <td><code>/acc/{account_id}/proposals</code></td>
-      <td><code>files:write</code></td>
-      <td>Create a proposal</td>
-    </tr>
-    <tr>
-      <td><code>PATCH</code></td>
-      <td><code>/acc/{account_id}/proposals/{id}</code></td>
-      <td><code>files:write</code></td>
-      <td>Change a proposal's details</td>
-    </tr>
-    <tr>
-      <td><code>POST</code></td>
-      <td><code>/acc/{account_id}/proposals/{id}/publication</code></td>
-      <td><code>files:write</code></td>
-      <td>Publish a proposal</td>
-    </tr>
-  </tbody>
-</table>
+| Method  | Path                                           | Scope         | Description                 |
+| ------- | ---------------------------------------------- | ------------- | --------------------------- |
+| `GET`   | `/acc/{account_id}/proposals`                  | `files:read`  | List proposals              |
+| `GET`   | `/acc/{account_id}/proposals/{id}`             | `files:read`  | Retrieve a single proposal  |
+| `POST`  | `/acc/{account_id}/proposals`                  | `files:write` | Create a proposal           |
+| `PATCH` | `/acc/{account_id}/proposals/{id}`             | `files:write` | Change a proposal's details |
+| `POST`  | `/acc/{account_id}/proposals/{id}/publication` | `files:write` | Publish a proposal          |
 
 ## List proposals
 
@@ -184,40 +78,14 @@ GET /acc/{account_id}/proposals
 Requires `files:read`. Lists itineraries and lookbooks on the files you can see, drafts
 included, newest first. The list is paged: [pagination](README.md#pagination).
 
-<table>
-  <thead>
-    <tr>
-      <th>Query param</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>file_id</code></td>
-      <td>Only this file. A file you cannot see returns <code>404</code></td>
-    </tr>
-    <tr>
-      <td><code>kind</code></td>
-      <td><code>itinerary</code> or <code>lookbook</code>. Any other value returns <code>400</code></td>
-    </tr>
-    <tr>
-      <td><code>published</code></td>
-      <td><code>true</code> — only published proposals</td>
-    </tr>
-    <tr>
-      <td><code>country_codes</code></td>
-      <td>Country codes, comma-separated (e.g. <code>KE,TZ</code>). Only published proposals with one of these countries</td>
-    </tr>
-    <tr>
-      <td><code>page</code></td>
-      <td>Page number (default <code>1</code>)</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
-    </tr>
-  </tbody>
-</table>
+| Query param     | Description                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------- |
+| `file_id`       | Only this file. A file you cannot see returns `404`                                               |
+| `kind`          | `itinerary` or `lookbook`. Any other value returns `400`                                          |
+| `published`     | `true` — only published proposals                                                                 |
+| `country_codes` | Country codes, comma-separated (e.g. `KE,TZ`). Only published proposals with one of these countries |
+| `page`          | Page number (default `1`)                                                                         |
+| `limit`         | Items per page (default `25`, maximum `100`)                                                      |
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/proposals?file_id=285880" \
@@ -270,48 +138,16 @@ curl "https://connect.safariportal.dev/acc/{account_id}/proposals?file_id=285880
 
 ### Moving from the old paths
 
-<table>
-  <thead>
-    <tr>
-      <th>Instead of</th>
-      <th width="100%">Send</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>GET /itineraries</code></td>
-      <td><code>GET /proposals?kind=itinerary</code></td>
-    </tr>
-    <tr>
-      <td><code>GET /files/{file_id}/itineraries</code></td>
-      <td><code>GET /proposals?file_id=…&amp;kind=itinerary</code></td>
-    </tr>
-    <tr>
-      <td><code>GET /files/{file_id}/lookbooks</code></td>
-      <td><code>GET /proposals?file_id=…&amp;kind=lookbook</code></td>
-    </tr>
-    <tr>
-      <td><code>GET /lookbooks</code></td>
-      <td><code>GET /proposals?kind=lookbook&amp;published=true</code> (only on the files you can see)</td>
-    </tr>
-    <tr>
-      <td><code>GET /itineraries/{id}</code></td>
-      <td><code>GET /proposals/{id}</code></td>
-    </tr>
-    <tr>
-      <td><code>GET /files/{file_id}/itineraries/{id}</code></td>
-      <td><code>GET /proposals/{id}</code></td>
-    </tr>
-    <tr>
-      <td><code>GET /files/{file_id}/lookbooks/{id}</code></td>
-      <td><code>GET /proposals/{id}</code></td>
-    </tr>
-    <tr>
-      <td><code>POST /itineraries</code></td>
-      <td><a href="#create-a-proposal"><code>POST /proposals</code></a> with <code>kind: itinerary</code>, without <code>events</code></td>
-    </tr>
-  </tbody>
-</table>
+| Instead of                         | Send                                       |
+| ---------------------------------- | ------------------------------------------ |
+| `GET /itineraries`                 | `GET /proposals?kind=itinerary`            |
+| `GET /files/{file_id}/itineraries` | `GET /proposals?file_id=…&kind=itinerary`  |
+| `GET /files/{file_id}/lookbooks`   | `GET /proposals?file_id=…&kind=lookbook`   |
+| `GET /lookbooks`                   | `GET /proposals?kind=lookbook&published=true` (only on the files you can see) |
+| `GET /itineraries/{id}`            | `GET /proposals/{id}`                      |
+| `GET /files/{file_id}/itineraries/{id}` | `GET /proposals/{id}`                 |
+| `GET /files/{file_id}/lookbooks/{id}`   | `GET /proposals/{id}`                 |
+| `POST /itineraries`                | [`POST /proposals`](#create-a-proposal) with `kind: itinerary`, without `events` |
 
 A proposal row has `kind` instead of `version`, and no `confirmed`.
 
@@ -370,42 +206,13 @@ answers 400 when it has none of `kind`, `title`, `prepared_for` or `subheadline`
 level; otherwise its `file_id` is lost, so with a known `kind` it answers 422
 `file_id is required`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>kind</code></td>
-      <td>string</td>
-      <td><strong>Required.</strong> <code>itinerary</code> or <code>lookbook</code></td>
-    </tr>
-    <tr>
-      <td><code>file_id</code></td>
-      <td>string</td>
-      <td><strong>Required.</strong> The file the proposal belongs to; it must be a file you can see</td>
-    </tr>
-    <tr>
-      <td><code>title</code></td>
-      <td>string</td>
-      <td><strong>Required.</strong> Internal title</td>
-    </tr>
-    <tr>
-      <td><code>prepared_for</code></td>
-      <td>string | null</td>
-      <td>Who the proposal is for</td>
-    </tr>
-    <tr>
-      <td><code>subheadline</code></td>
-      <td>string | null</td>
-      <td>Subheadline shown under the title</td>
-    </tr>
-  </tbody>
-</table>
+| Field          | Type           | Description                                                          |
+| -------------- | -------------- | -------------------------------------------------------------------- |
+| `kind`         | string         | **Required.** `itinerary` or `lookbook`                              |
+| `file_id`      | string         | **Required.** The file the proposal belongs to; it must be a file you can see |
+| `title`        | string         | **Required.** Internal title                                         |
+| `prepared_for` | string \| null | Who the proposal is for                                              |
+| `subheadline`  | string \| null | Subheadline shown under the title                                    |
 
 Only the proposal's own fields are written. `events` is not part of this request and is
 dropped like any other field the endpoint does not know: an itinerary is created with no
@@ -422,40 +229,14 @@ curl -X POST "https://connect.safariportal.dev/acc/{account_id}/proposals" \
 
 **Response `201`** — the proposal, as [Retrieve](#retrieve-a-single-proposal) returns it.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">When</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>400</code></td>
-      <td>No <code>proposal</code> object and none of <code>kind</code>, <code>title</code>, <code>prepared_for</code>, <code>subheadline</code> at the top level; the body is not valid JSON</td>
-    </tr>
-    <tr>
-      <td><code>403</code></td>
-      <td>The token lacks <code>files:write</code>, is bound to another account, or the account cannot create this kind: its plan has no Itineraries, or a lookbook on an account without v3 lookbooks yet</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>You are not an agent member of <code>{account_id}</code></td>
-    </tr>
-    <tr>
-      <td><code>409</code></td>
-      <td>A request with the same <code>Idempotency-Key</code> is still running</td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td>Missing <code>kind</code> or a kind other than <code>itinerary</code> / <code>lookbook</code>; missing <code>file_id</code> or a file that does not exist, belongs to another account or you may not see; missing <code>title</code></td>
-    </tr>
-    <tr>
-      <td><code>429</code></td>
-      <td>More than ten create requests in a minute on one token, refused ones included, except a <code>404</code> or a <code>403</code> for the token's scope or account, or the token's shared budget in <a href="README.md#rate-limits">Rate limits</a> is spent; wait the seconds <code>Retry-After</code> gives and resend</td>
-    </tr>
-  </tbody>
-</table>
+| Status | When                                                                                          |
+| ------ | --------------------------------------------------------------------------------------------- |
+| `400`  | No `proposal` object and none of `kind`, `title`, `prepared_for`, `subheadline` at the top level; the body is not valid JSON |
+| `403`  | The token lacks `files:write`, is bound to another account, or the account cannot create this kind: its plan has no Itineraries, or a lookbook on an account without v3 lookbooks yet |
+| `404`  | You are not an agent member of `{account_id}`                                                 |
+| `409`  | A request with the same `Idempotency-Key` is still running                                    |
+| `422`  | Missing `kind` or a kind other than `itinerary` / `lookbook`; missing `file_id` or a file that does not exist, belongs to another account or you may not see; missing `title` |
+| `429`  | More than ten create requests in a minute on one token, refused ones included, except a `404` or a `403` for the token's scope or account, or the token's shared budget in [Rate limits](README.md#rate-limits) is spent; wait the seconds `Retry-After` gives and resend |
 
 ## Update a proposal
 
@@ -469,32 +250,11 @@ the rest keep their values. A body sent without the envelope is read as one when
 at the top level. The change is made to the draft: travellers see it once you
 [publish](#publish-a-proposal).
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th width="100%">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>title</code></td>
-      <td>string</td>
-      <td>Internal title; cannot be blank</td>
-    </tr>
-    <tr>
-      <td><code>prepared_for</code></td>
-      <td>string | null</td>
-      <td>Who the proposal is for</td>
-    </tr>
-    <tr>
-      <td><code>subheadline</code></td>
-      <td>string | null</td>
-      <td>Subheadline shown under the title</td>
-    </tr>
-  </tbody>
-</table>
+| Field          | Type           | Description                       |
+| -------------- | -------------- | --------------------------------- |
+| `title`        | string         | Internal title; cannot be blank   |
+| `prepared_for` | string \| null | Who the proposal is for           |
+| `subheadline`  | string \| null | Subheadline shown under the title |
 
 `kind` and `file_id` cannot be changed.
 
@@ -507,32 +267,12 @@ curl -X PATCH "https://connect.safariportal.dev/acc/{account_id}/proposals/{id}"
 
 **Response `200`**: the proposal, as [Retrieve](#retrieve-a-single-proposal) returns it.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">When</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>400</code></td>
-      <td>No <code>proposal</code> object and none of <code>title</code>, <code>prepared_for</code>, <code>subheadline</code> at the top level; a <code>proposal</code> with none of them; the body is not valid JSON</td>
-    </tr>
-    <tr>
-      <td><code>403</code></td>
-      <td>The token lacks <code>files:write</code> or is bound to another account, or the account may not edit this proposal: its plan has no Itineraries, or its kind is not on v3 yet</td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of <code>{account_id}</code></td>
-    </tr>
-    <tr>
-      <td><code>422</code></td>
-      <td><code>kind</code> or <code>file_id</code> sent (<code>source</code> names it); a blank <code>title</code></td>
-    </tr>
-  </tbody>
-</table>
+| Status | When                                                                                     |
+| ------ | ---------------------------------------------------------------------------------------- |
+| `400`  | No `proposal` object and none of `title`, `prepared_for`, `subheadline` at the top level; a `proposal` with none of them; the body is not valid JSON |
+| `403`  | The token lacks `files:write` or is bound to another account, or the account may not edit this proposal: its plan has no Itineraries, or its kind is not on v3 yet |
+| `404`  | An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of `{account_id}` |
+| `422`  | `kind` or `file_id` sent (`source` names it); a blank `title`                            |
 
 ## Publish a proposal
 
@@ -554,28 +294,11 @@ curl -X POST "https://connect.safariportal.dev/acc/{account_id}/proposals/{id}/p
 **Response `200`**: the proposal, as [Retrieve](#retrieve-a-single-proposal) returns it, with
 `published: true` and the new `last_published_at`.
 
-<table>
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th width="100%">When</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>403</code></td>
-      <td>As for <a href="#update-a-proposal">Update</a></td>
-    </tr>
-    <tr>
-      <td><code>404</code></td>
-      <td>As for <a href="#update-a-proposal">Update</a></td>
-    </tr>
-    <tr>
-      <td><code>429</code></td>
-      <td>More than ten publish requests in a minute on one token; wait the seconds <code>Retry-After</code> gives</td>
-    </tr>
-  </tbody>
-</table>
+| Status | When                                                                                     |
+| ------ | ---------------------------------------------------------------------------------------- |
+| `403`  | As for [Update](#update-a-proposal)                                                      |
+| `404`  | As for [Update](#update-a-proposal)                                                      |
+| `429`  | More than ten publish requests in a minute on one token; wait the seconds `Retry-After` gives |
 
 See [Errors](README.md#errors) and [Pagination](README.md#pagination) in the README for
 shared conventions.
