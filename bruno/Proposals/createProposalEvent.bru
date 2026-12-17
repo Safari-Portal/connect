@@ -1,0 +1,30 @@
+meta {
+  name: Add an event to an itinerary
+  type: http
+  seq: 6
+}
+post {
+  url: {{baseUrl}}/acc/:acc_id/proposals/:proposal_id/events
+  body: json
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+  proposal_id: 
+}
+body:json {
+  {
+    "event": {
+      "kind": "activity",
+      "title": "",
+      "start_date": ""
+    }
+  }
+}
+docs {
+  Add an event to an itinerary
+
+  Adds one event, as the builder's event form does. `content_id` puts a library page on it (an id from `GET /contents`); the page must fit the event's kind (an accommodation takes property or miscellaneous pages), else 422. The fields of `data` depend on `kind`. One day-by-day event may cover at most 180 days. A lookbook takes no events, and a Classic Builder itinerary answers 422.
+
+  Scopes: files:write
+}

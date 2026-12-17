@@ -7,6 +7,13 @@ The API is still in active development, so a change can ship without a deprecati
 period. Breaking changes are marked **Breaking**: an integration built on the earlier
 behavior needs to change.
 
+## 2026-12-22
+
+- An itinerary's events can be listed, read, added, changed and deleted, one event per request,
+  under `/proposals/{proposal_id}/events`. Reads need `files:read` and writes `files:write`;
+  adding takes `Idempotency-Key`. Classic Builder itineraries answer 422. See
+  [Proposal events](proposal_events.md).
+
 ## 2026-12-18
 
 - Proposals can be changed and published. `PATCH /proposals/{id}` changes `title`,
@@ -18,6 +25,11 @@ behavior needs to change.
 
 ## 2026-12-17
 
+- Updating a file accepts the sales consultants, partner agents, trip leaders and suppliers
+  already on it, so a file read with `GET` can be sent back with one more person. A sales
+  consultant deactivated in the app, or a partner agent on the file that is not one of the
+  account's partner agents, no longer makes the update fail with a 422. New people still have
+  to meet the rules for each list.
 - Webhooks announce a file's changes: `file.updated` (with `data.changed` naming the fields),
   `file.status_changed`, `file.stage_changed`, `file.consultant_changed`, `file.travelers_changed`,
   `file.deleted` and `file.restored`. `file.travelers_changed` needs `contacts:read` as well as

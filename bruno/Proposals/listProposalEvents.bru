@@ -1,0 +1,25 @@
+meta {
+  name: List an itinerary's events
+  type: http
+  seq: 5
+}
+get {
+  url: {{baseUrl}}/acc/:acc_id/proposals/:proposal_id/events
+  body: none
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+  proposal_id: 
+}
+params:query {
+  ~page: 
+  ~limit: 
+}
+docs {
+  List an itinerary's events
+
+  The itinerary's events in date order. A lookbook has none, so its list is empty. A Classic Builder itinerary answers 422: its events are not available through the API.
+
+  Scopes: files:read
+}

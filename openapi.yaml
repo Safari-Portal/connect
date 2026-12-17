@@ -259,11 +259,7 @@ paths:
         - oauth2: [files:write]
       parameters:
         - $ref: "#/components/parameters/AccId"
-        - name: proposal_id
-          in: path
-          required: true
-          schema:
-            type: string
+        - $ref: "#/components/parameters/ProposalIdPath"
       responses:
         "200":
           $ref: "#/components/responses/ProposalWriteResult"
@@ -273,6 +269,167 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /acc/{acc_id}/proposals/{proposal_id}/events:
+    get:
+      operationId: listProposalEvents
+      summary: List an itinerary's events
+      description: >-
+        The itinerary's events in date order. A lookbook has none, so its list is empty. A
+        Classic Builder itinerary answers 422: its events are not available through the API.
+      security:
+        - oauth2: [files:read]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - $ref: "#/components/parameters/ProposalIdPath"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          $ref: "#/components/responses/ProposalEventList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+    post:
+      operationId: createProposalEvent
+      summary: Add an event to an itinerary
+      description: >-
+        Adds one event, as the builder's event form does. `content_id` puts a library page on it
+        (an id from `GET /contents`); the page must fit the event's kind (an accommodation takes
+        property or miscellaneous pages), else 422. The fields of `data` depend on `kind`. One day-by-day
+        event may cover at most 180 days. A lookbook takes no events, and a Classic Builder
+        itinerary answers 422.
+      security:
+        - oauth2: [files:write]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - $ref: "#/components/parameters/ProposalIdPath"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProposalEventWrite"
+      responses:
+        "201":
+          $ref: "#/components/responses/ProposalEventWriteResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/IdempotencyKeyInUse"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /acc/{acc_id}/proposals/{proposal_id}/events/{id}:
+    get:
+      operationId: getProposalEvent
+      summary: Retrieve an event
+      security:
+        - oauth2: [files:read]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - $ref: "#/components/parameters/ProposalIdPath"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/ProposalEventShow"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+    patch:
+      operationId: updateProposalEvent
+      summary: Change an event
+      description: >-
+        Changes the fields sent and keeps the rest. Inside `data` and `display_settings`, a field
+        sent replaces the event's, a field sent as `null` clears it, and a field left out is
+        kept; `data` or `display_settings` itself sent as `null` changes nothing. To move an
+        event, send both dates. A day-by-day event may cover at most 180 days, checked when the
+        dates, mode or kind change. Changing `kind` re-checks the event's data
+        against the new kind and drops what it has no field for. `content_id` may come back
+        unchanged, as a GET shows it; a different page is a 422.
+      security:
+        - oauth2: [files:write]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - $ref: "#/components/parameters/ProposalIdPath"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProposalEventUpdate"
+      responses:
+        "200":
+          $ref: "#/components/responses/ProposalEventWriteResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+    delete:
+      operationId: deleteProposalEvent
+      summary: Delete an event
+      description: Removes the event from the itinerary's draft.
+      security:
+        - oauth2: [files:write]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - $ref: "#/components/parameters/ProposalIdPath"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
         "429":
           $ref: "#/components/responses/TooManyRequests"
   /acc/{acc_id}/contents:
@@ -1437,6 +1594,13 @@ components:
             forms:read: Read forms and their submissions
             contents:read: List and retrieve Content Library pages
   parameters:
+    ProposalIdPath:
+      name: proposal_id
+      in: path
+      required: true
+      description: The itinerary's id, as `GET /proposals` gives it.
+      schema:
+        type: string
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -1915,6 +2079,53 @@ components:
                 type: array
                 items:
                   $ref: "#/components/schemas/Proposal"
+              meta:
+                $ref: "#/components/schemas/PaginationMeta"
+            required:
+              - data
+              - meta
+    ProposalEventShow:
+      description: The event
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              data:
+                $ref: "#/components/schemas/ProposalEvent"
+            required:
+              - data
+    ProposalEventWriteResult:
+      description: >
+        The event. Full representation for a token holding `files:read`; otherwise just the id.
+      headers:
+        Idempotent-Replayed:
+          $ref: "#/components/headers/IdempotentReplayed"
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              data:
+                oneOf:
+                  - $ref: "#/components/schemas/ProposalEvent"
+                  - $ref: "#/components/schemas/ResourceIdentity"
+            required:
+              - data
+    ProposalEventList:
+      description: A page of an itinerary's events
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProposalEvent"
               meta:
                 $ref: "#/components/schemas/PaginationMeta"
             required:
@@ -3300,19 +3511,19 @@ components:
             sales_consultant_ids:
               type: array
               items: {}
-              description: User ids of active team members of the account (otherwise 422).
+              description: User ids of active team members of the account (otherwise 422). On update, the ones already on the file are accepted too.
             partner_agent_ids:
               type: array
               items: {}
-              description: Partner contacts of the account (otherwise 422).
+              description: Partner contacts of the account (otherwise 422). On update, the ones already on the file are accepted too.
             trip_leader_ids:
               type: array
               items: {}
-              description: Contacts of the account (otherwise 422).
+              description: Contacts of the account (otherwise 422). On update, the ones already on the file are accepted too.
             supplier_ids:
               type: array
               items: {}
-              description: Contacts of the account (otherwise 422).
+              description: Contacts of the account (otherwise 422). On update, the ones already on the file are accepted too.
             estimated_start_date:
               type: string
               nullable: true
@@ -3690,6 +3901,648 @@ components:
         - created_at
         - updated_at
         - countries
+    ProposalEvent:
+      type: object
+      additionalProperties: false
+      description: >-
+        One event of an itinerary. `data` holds the fields of the event's kind that a write takes,
+        so a read can be sent back as a PATCH.
+      properties:
+        id:
+          type: string
+        proposal_id:
+          type: string
+        kind:
+          type: string
+          enum: [flight, transportation, accommodation, activity, area, information]
+        title:
+          type: string
+          nullable: true
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        display_settings:
+          type: object
+          properties:
+            mode:
+              type: string
+              nullable: true
+        data:
+          description: >-
+            The fields of the event's kind: see `ProposalEventFlightData`,
+            `ProposalEventTransportationData`, `ProposalEventAccommodationData` and
+            `ProposalEventActivityData`. An area or information event has none.
+          anyOf:
+            - $ref: "#/components/schemas/ProposalEventActivityData"
+            - $ref: "#/components/schemas/ProposalEventAccommodationData"
+            - $ref: "#/components/schemas/ProposalEventTransportationData"
+            - $ref: "#/components/schemas/ProposalEventFlightData"
+        content_id:
+          type: string
+          nullable: true
+          description: The library page on the event, as `GET /contents` names it.
+        content_customized:
+          type: boolean
+          description: >-
+            Whether the event's page was edited inside the proposal. Swapping or clearing the
+            page would drop those edits.
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required: [id, proposal_id, kind, title, start_date, end_date, display_settings, data,
+                 content_id, content_customized, created_at, updated_at]
+    ProposalEventWrite:
+      type: object
+      description: Request body for adding an event to an itinerary.
+      example:
+        event:
+          kind: activity
+          title: ""
+          start_date: ""
+      properties:
+        event:
+          type: object
+          properties:
+            kind:
+              type: string
+              enum: [flight, transportation, accommodation, activity, area, information]
+            title:
+              type: string
+              nullable: true
+            start_date:
+              type: string
+              format: date
+            end_date:
+              type: string
+              format: date
+              description: Defaults to `start_date`.
+            display_settings:
+              type: object
+              properties:
+                mode:
+                  type: string
+            data:
+              description: >-
+                The fields of the event's kind: see `ProposalEventFlightData`,
+                `ProposalEventTransportationData`, `ProposalEventAccommodationData` and
+                `ProposalEventActivityData`. An area or information event has none.
+              anyOf:
+                - $ref: "#/components/schemas/ProposalEventActivityData"
+                - $ref: "#/components/schemas/ProposalEventAccommodationData"
+                - $ref: "#/components/schemas/ProposalEventTransportationData"
+                - $ref: "#/components/schemas/ProposalEventFlightData"
+            content_id:
+              type: string
+              nullable: true
+          required: [kind, start_date]
+      required: [event]
+    ProposalEventUpdate:
+      type: object
+      description: Request body for changing an event. Every field is optional.
+      example:
+        event:
+          title: ""
+      properties:
+        event:
+          type: object
+          minProperties: 1
+          properties:
+            kind:
+              type: string
+              enum: [flight, transportation, accommodation, activity, area, information]
+            title:
+              type: string
+              nullable: true
+            start_date:
+              type: string
+              format: date
+            end_date:
+              type: string
+              format: date
+            display_settings:
+              type: object
+              nullable: true
+              properties:
+                mode:
+                  type: string
+                  nullable: true
+            data:
+              description: >-
+                The fields of the event's kind: see `ProposalEventFlightData`,
+                `ProposalEventTransportationData`, `ProposalEventAccommodationData` and
+                `ProposalEventActivityData`. An area or information event has none.
+              type: object
+              nullable: true
+              anyOf:
+                - $ref: "#/components/schemas/ProposalEventActivityData"
+                - $ref: "#/components/schemas/ProposalEventAccommodationData"
+                - $ref: "#/components/schemas/ProposalEventTransportationData"
+                - $ref: "#/components/schemas/ProposalEventFlightData"
+                # 3.0's nullable adds null to the outer type only; each alternative must take it too.
+                - type: object
+                  nullable: true
+                  enum: [null]
+            content_id:
+              type: string
+              nullable: true
+              description: Accepted only unchanged.
+      required: [event]
+    ProposalEventFlightData:
+      type: object
+      properties:
+        from_fs_service:
+          type: boolean
+          nullable: true
+        flight_date:
+          type: string
+          nullable: true
+        flight_number:
+          type: string
+          nullable: true
+        departure_time:
+          type: string
+          nullable: true
+          description: YYYY-MM-DDTHH:MM
+        arrival_time:
+          type: string
+          nullable: true
+          description: YYYY-MM-DDTHH:MM
+        cancelled:
+          type: boolean
+          nullable: true
+        new_departure_time:
+          type: string
+          nullable: true
+          description: YYYY-MM-DDTHH:MM
+        new_arrival_time:
+          type: string
+          nullable: true
+          description: YYYY-MM-DDTHH:MM
+        departure_terminal:
+          type: string
+          nullable: true
+        arrival_terminal:
+          type: string
+          nullable: true
+        seat_numbers:
+          type: string
+          nullable: true
+        cabin_class:
+          type: string
+          nullable: true
+        record_locator:
+          type: string
+          nullable: true
+        manual_departure_date:
+          type: string
+          nullable: true
+        manual_arrival_date:
+          type: string
+          nullable: true
+        manual_departure_time:
+          type: string
+          nullable: true
+          description: HH:MM
+        manual_arrival_time:
+          type: string
+          nullable: true
+          description: HH:MM
+        manual_departure_from:
+          type: string
+          nullable: true
+        manual_arrival_to:
+          type: string
+          nullable: true
+        manual_airline:
+          type: string
+          nullable: true
+        manual_duration:
+          type: string
+          nullable: true
+        booked_by:
+          type: string
+          nullable: true
+        confirmation_number:
+          type: string
+          nullable: true
+        airline:
+          type: object
+          properties:
+            id:
+              type: string
+              nullable: true
+            active:
+              type: boolean
+              nullable: true
+            fs_code:
+              type: string
+              nullable: true
+            name:
+              type: string
+              nullable: true
+          nullable: true
+        departure_airport:
+          type: object
+          properties:
+            id:
+              type: string
+              nullable: true
+            active:
+              type: boolean
+              nullable: true
+            city:
+              type: string
+              nullable: true
+            city_code:
+              type: string
+              nullable: true
+            country_name:
+              type: string
+              nullable: true
+            fs_code:
+              type: string
+              nullable: true
+            name:
+              type: string
+              nullable: true
+            utc_offset_hours:
+              type: string
+              nullable: true
+          nullable: true
+        arrival_airport:
+          type: object
+          properties:
+            id:
+              type: string
+              nullable: true
+            active:
+              type: boolean
+              nullable: true
+            city:
+              type: string
+              nullable: true
+            city_code:
+              type: string
+              nullable: true
+            country_name:
+              type: string
+              nullable: true
+            fs_code:
+              type: string
+              nullable: true
+            name:
+              type: string
+              nullable: true
+            utc_offset_hours:
+              type: string
+              nullable: true
+          nullable: true
+      description: The fields of a flight event.
+    ProposalEventTransportationData:
+      type: object
+      properties:
+        transportation_type:
+          type: string
+          nullable: true
+        departure_time:
+          type: string
+          nullable: true
+          description: HH:MM
+        arrival_time:
+          type: string
+          nullable: true
+          description: HH:MM
+        departure_from:
+          type: string
+          nullable: true
+        arrival_to:
+          type: string
+          nullable: true
+        duration:
+          type: string
+          nullable: true
+        vehicle_type:
+          type: string
+          nullable: true
+        confirmation_number:
+          type: string
+          nullable: true
+        train_type:
+          type: string
+          nullable: true
+        train_number:
+          type: string
+          nullable: true
+        coach_number:
+          type: string
+          nullable: true
+        seats:
+          type: string
+          nullable: true
+        service_class:
+          type: string
+          nullable: true
+        vehicle_number:
+          type: string
+          nullable: true
+        rental_company_name:
+          type: string
+          nullable: true
+        rental_company_address:
+          type: string
+          nullable: true
+        provider:
+          type: string
+          nullable: true
+        booked_by:
+          type: string
+          nullable: true
+        contacts_mode:
+          type: string
+          nullable: true
+        contacts:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                nullable: true
+              email:
+                type: string
+                nullable: true
+              address:
+                type: string
+                nullable: true
+              website:
+                type: string
+                nullable: true
+              phone:
+                type: string
+                nullable: true
+              role:
+                type: string
+                nullable: true
+        manual_contact:
+          type: object
+          properties:
+            name:
+              type: string
+              nullable: true
+            email:
+              type: string
+              nullable: true
+            address:
+              type: string
+              nullable: true
+            website:
+              type: string
+              nullable: true
+            phone:
+              type: string
+              nullable: true
+          nullable: true
+      description: The fields of a transportation event.
+    ProposalEventAccommodationData:
+      type: object
+      properties:
+        is_alternative:
+          type: boolean
+          nullable: true
+        bed_configuration:
+          type: string
+          nullable: true
+        room_basis:
+          type: string
+          nullable: true
+        confirmation_number:
+          type: string
+          nullable: true
+        check_in:
+          type: string
+          nullable: true
+          description: HH:MM
+        check_out:
+          type: string
+          nullable: true
+          description: HH:MM
+        different_rooms_per_travelers:
+          type: boolean
+          nullable: true
+        policies_note:
+          type: string
+          nullable: true
+        amenities_note:
+          type: string
+          nullable: true
+        standard_check_in_time:
+          type: string
+          nullable: true
+          description: HH:MM
+        standard_check_out_time:
+          type: string
+          nullable: true
+          description: HH:MM
+        inclusions:
+          type: string
+          nullable: true
+        exclusions:
+          type: string
+          nullable: true
+        rooms:
+          type: array
+          items:
+            type: object
+            properties:
+              uuid:
+                type: string
+                nullable: true
+              name:
+                type: string
+                nullable: true
+              count:
+                type: integer
+                nullable: true
+        roomings:
+          type: array
+          items:
+            type: object
+            properties:
+              bed_configuration:
+                type: string
+                nullable: true
+              room_basis:
+                type: string
+                nullable: true
+              confirmation_number:
+                type: string
+                nullable: true
+              check_in:
+                type: string
+                nullable: true
+                description: HH:MM
+              check_out:
+                type: string
+                nullable: true
+                description: HH:MM
+              special_notes:
+                type: string
+                nullable: true
+              rooms:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    uuid:
+                      type: string
+                      nullable: true
+                    name:
+                      type: string
+                      nullable: true
+                    count:
+                      type: integer
+                      nullable: true
+              travelers:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      nullable: true
+                    name:
+                      type: string
+                      nullable: true
+        contacts_mode:
+          type: string
+          nullable: true
+        contacts:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                nullable: true
+              email:
+                type: string
+                nullable: true
+              address:
+                type: string
+                nullable: true
+              website:
+                type: string
+                nullable: true
+              phone:
+                type: string
+                nullable: true
+              role:
+                type: string
+                nullable: true
+        manual_contact:
+          type: object
+          properties:
+            name:
+              type: string
+              nullable: true
+            email:
+              type: string
+              nullable: true
+            address:
+              type: string
+              nullable: true
+            website:
+              type: string
+              nullable: true
+            phone:
+              type: string
+              nullable: true
+          nullable: true
+      description: The fields of a accommodation event.
+    ProposalEventActivityData:
+      type: object
+      properties:
+        start_time:
+          type: string
+          nullable: true
+          description: HH:MM
+        end_time:
+          type: string
+          nullable: true
+          description: HH:MM
+        activity_type:
+          type: string
+          nullable: true
+        confirmation_number:
+          type: string
+          nullable: true
+        supplier_name:
+          type: string
+          nullable: true
+        booked_via_name:
+          type: string
+          nullable: true
+        address:
+          type: string
+          nullable: true
+        inclusions:
+          type: string
+          nullable: true
+        exclusions:
+          type: string
+          nullable: true
+        contacts_mode:
+          type: string
+          nullable: true
+        contacts:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                nullable: true
+              email:
+                type: string
+                nullable: true
+              address:
+                type: string
+                nullable: true
+              website:
+                type: string
+                nullable: true
+              phone:
+                type: string
+                nullable: true
+              role:
+                type: string
+                nullable: true
+        manual_contact:
+          type: object
+          properties:
+            name:
+              type: string
+              nullable: true
+            email:
+              type: string
+              nullable: true
+            address:
+              type: string
+              nullable: true
+            website:
+              type: string
+              nullable: true
+            phone:
+              type: string
+              nullable: true
+          nullable: true
+      description: The fields of a activity event.
     LocationCountry:
       type: object
       additionalProperties: false

@@ -1,0 +1,29 @@
+meta {
+  name: Change an event
+  type: http
+  seq: 8
+}
+patch {
+  url: {{baseUrl}}/acc/:acc_id/proposals/:proposal_id/events/:id
+  body: json
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+  proposal_id: 
+  id: 
+}
+body:json {
+  {
+    "event": {
+      "title": ""
+    }
+  }
+}
+docs {
+  Change an event
+
+  Changes the fields sent and keeps the rest. Inside `data` and `display_settings`, a field sent replaces the event's, a field sent as `null` clears it, and a field left out is kept; `data` or `display_settings` itself sent as `null` changes nothing. To move an event, send both dates. A day-by-day event may cover at most 180 days, checked when the dates, mode or kind change. Changing `kind` re-checks the event's data against the new kind and drops what it has no field for. `content_id` may come back unchanged, as a GET shows it; a different page is a 422.
+
+  Scopes: files:write
+}

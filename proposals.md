@@ -3,7 +3,8 @@
 A proposal is an **itinerary** or a **lookbook** on a file (trip / tour request); `kind` tells
 them apart. Only the metadata is returned (title, who it was prepared for, trip dates on an
 itinerary), not the page content. Proposals can be listed, retrieved, created, changed and
-published; there is no delete yet.
+published; there is no delete yet. An itinerary's events have their own endpoints, see
+[Proposal events](proposal_events.md).
 
 You see a proposal when you can see its file (the same rules as [Files](files.md)). An
 `{account_id}` you are not an agent member of returns `404`; a token bound to another account

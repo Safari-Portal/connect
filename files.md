@@ -294,10 +294,10 @@ The request body must wrap fields in a `file` object:
 | `channel`                    | string                   | Acquisition channel — one of the values listed by [File Channels](file_channels.md) (otherwise `422`); `null` clears it |
 | `tags`                       | array of strings         | Tags to apply to the file                                |
 | `consultant_id`              | string                   | The file owner (a **user** id — look up via [Users](users.md)). Must be an active team member of the account, otherwise `422`; `null` is rejected. Defaults to the caller on create. Changing it on update hands the file over exactly like **Change File Owner** in the app: the guest portal and chat channels move to the new owner and the activity log records it. |
-| `sales_consultant_ids[]`     | array of strings         | IDs of sales consultant members. Echoed back in the `sales_consultants` response field. |
-| `partner_agent_ids[]`        | array of strings         | IDs of partner agent contacts. Echoed back in the `partner_agents` response field. |
-| `trip_leader_ids[]`          | array of strings         | IDs of trip leader contacts. Echoed back in the `trip_leaders` response field. |
-| `supplier_ids[]`             | array of strings         | IDs of supplier contacts. Echoed back in the `suppliers` response field. |
+| `sales_consultant_ids[]`     | array of strings         | User IDs of active team members of the account, otherwise `422`. On update, those already on the file are also accepted. Echoed back in the `sales_consultants` response field. |
+| `partner_agent_ids[]`        | array of strings         | Partner contacts of the account, otherwise `422`. On update, those already on the file are also accepted. Echoed back in the `partner_agents` response field. |
+| `trip_leader_ids[]`          | array of strings         | Contacts of the account, otherwise `422`. On update, those already on the file are also accepted. Echoed back in the `trip_leaders` response field. |
+| `supplier_ids[]`             | array of strings         | Contacts of the account, otherwise `422`. On update, those already on the file are also accepted. Echoed back in the `suppliers` response field. |
 | `traveler_ids[]`             | array of strings         | Traveler contacts to link. Must belong to your account (otherwise `422`). |
 | `estimated_start_date`       | string (date) \| null   | Planned trip start (`YYYY-MM-DD`, otherwise `422`). The file must end up with both estimated dates or neither (otherwise `422`). On update an omitted date keeps its stored value, so clear them by sending both as `null`. |
 | `estimated_end_date`         | string (date) \| null   | Planned trip end (`YYYY-MM-DD`, otherwise `422`), on or after `estimated_start_date` (otherwise `422`). Same both-or-neither rule. |
