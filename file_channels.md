@@ -15,18 +15,44 @@ and a token bound to a different account returns `403`.
 
 ## Scopes
 
-| Scope        | Endpoints |
-| ------------ | --------- |
-| `files:read` | List      |
+<table>
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th width="100%">Endpoints</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>files:read</code></td>
+      <td>List</td>
+    </tr>
+  </tbody>
+</table>
 
 This endpoint resolves the values behind a file's `channel` field, so it shares the
 `files:read` scope.
 
 ## Endpoints
 
-| Method | Path                              | Scope        | Description   |
-| ------ | --------------------------------- | ------------ | ------------- |
-| `GET`  | `/acc/{account_id}/file_channels` | `files:read` | List channels |
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Path</th>
+      <th>Scope</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/file_channels</code></td>
+      <td><code>files:read</code></td>
+      <td>List channels</td>
+    </tr>
+  </tbody>
+</table>
 
 ## List channels
 

@@ -67,45 +67,164 @@ nested `responses` array is included in every case.
 
 ### Submission object fields
 
-| Field          | Type              | Description                                                                                          |
-| -------------- | ----------------- | --------------------------------------------------------------------------------------------------- |
-| `id`           | string            | Unique identifier for the submission                                                                |
-| `form_id`      | string            | ID of the form that was submitted — resolve via the [Forms](forms.md) endpoint                       |
-| `contact_id`   | string            | ID of the contact this submission belongs to — resolve via the [Contacts](contacts.md) endpoint      |
-| `file_id`      | string \| null    | ID of the file (trip / tour request) this submission is tied to, or `null` when the submission is not assigned to a file — resolve via the [Files](files.md) endpoint |
-| `submitted_at` | string (ISO 8601) | When the submission was submitted                                                                   |
-| `updated_at`   | string (ISO 8601) | When the submission was last updated                                                                |
-| `attribution`  | object            | Where the submitter came from — see [Attribution object](#attribution-object) below                 |
-| `responses`    | array             | One entry per answered field — see [Response object](#response-object) below                         |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>string</td>
+      <td>Unique identifier for the submission</td>
+    </tr>
+    <tr>
+      <td><code>form_id</code></td>
+      <td>string</td>
+      <td>ID of the form that was submitted — resolve via the <a href="forms.md">Forms</a> endpoint</td>
+    </tr>
+    <tr>
+      <td><code>contact_id</code></td>
+      <td>string</td>
+      <td>ID of the contact this submission belongs to — resolve via the <a href="contacts.md">Contacts</a> endpoint</td>
+    </tr>
+    <tr>
+      <td><code>file_id</code></td>
+      <td>string | null</td>
+      <td>ID of the file (trip / tour request) this submission is tied to, or <code>null</code> when the submission is not assigned to a file — resolve via the <a href="files.md">Files</a> endpoint</td>
+    </tr>
+    <tr>
+      <td><code>submitted_at</code></td>
+      <td>string (ISO 8601)</td>
+      <td>When the submission was submitted</td>
+    </tr>
+    <tr>
+      <td><code>updated_at</code></td>
+      <td>string (ISO 8601)</td>
+      <td>When the submission was last updated</td>
+    </tr>
+    <tr>
+      <td><code>attribution</code></td>
+      <td>object</td>
+      <td>Where the submitter came from — see <a href="#attribution-object">Attribution object</a> below</td>
+    </tr>
+    <tr>
+      <td><code>responses</code></td>
+      <td>array</td>
+      <td>One entry per answered field — see <a href="#response-object">Response object</a> below</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Attribution object
 
 Captured when the form is opened from a link carrying UTM tags or an ad click ID, or reached from another site. Embedded forms capture it only through the responsive widget (`embed.js`), which also remembers a visitor's first touch for 30 days when the script is on every page of the site. Every key is always present; a value is `null` when it wasn't captured.
 
-| Field          | Type           | Description |
-| -------------- | -------------- | ----------- |
-| `utm_source`   | string \| null | `utm_source` tag |
-| `utm_medium`   | string \| null | `utm_medium` tag |
-| `utm_campaign` | string \| null | `utm_campaign` tag |
-| `utm_term`     | string \| null | `utm_term` tag |
-| `utm_content`  | string \| null | `utm_content` tag |
-| `gclid`        | string \| null | Google Ads click ID |
-| `fbclid`       | string \| null | Meta click ID |
-| `msclkid`      | string \| null | Microsoft Ads click ID |
-| `referrer`     | string \| null | The external page that sent the visitor |
-| `landing_page` | string \| null | The page where the visit was captured (the first page of a remembered first touch), with its query string |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>utm_source</code></td>
+      <td>string | null</td>
+      <td><code>utm_source</code> tag</td>
+    </tr>
+    <tr>
+      <td><code>utm_medium</code></td>
+      <td>string | null</td>
+      <td><code>utm_medium</code> tag</td>
+    </tr>
+    <tr>
+      <td><code>utm_campaign</code></td>
+      <td>string | null</td>
+      <td><code>utm_campaign</code> tag</td>
+    </tr>
+    <tr>
+      <td><code>utm_term</code></td>
+      <td>string | null</td>
+      <td><code>utm_term</code> tag</td>
+    </tr>
+    <tr>
+      <td><code>utm_content</code></td>
+      <td>string | null</td>
+      <td><code>utm_content</code> tag</td>
+    </tr>
+    <tr>
+      <td><code>gclid</code></td>
+      <td>string | null</td>
+      <td>Google Ads click ID</td>
+    </tr>
+    <tr>
+      <td><code>fbclid</code></td>
+      <td>string | null</td>
+      <td>Meta click ID</td>
+    </tr>
+    <tr>
+      <td><code>msclkid</code></td>
+      <td>string | null</td>
+      <td>Microsoft Ads click ID</td>
+    </tr>
+    <tr>
+      <td><code>referrer</code></td>
+      <td>string | null</td>
+      <td>The external page that sent the visitor</td>
+    </tr>
+    <tr>
+      <td><code>landing_page</code></td>
+      <td>string | null</td>
+      <td>The page where the visit was captured (the first page of a remembered first touch), with its query string</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Response object
 
 Each entry in `responses` is a single answer, captured as a snapshot at submit time.
 
-| Field        | Type           | Description                                                                                          |
-| ------------ | -------------- | --------------------------------------------------------------------------------------------------- |
-| `element_id` | string         | Identifier (`wfe_…`) of the form input this answer came from. The same input yields the same `element_id` across submissions, so you can align answers to the same question |
-| `label`      | string         | The field's label, as captured at submit time                                                       |
-| `type`       | string         | The answer's value type: `string`, `text`, `integer`, `boolean`, `date`, `array`, `file`            |
-| `mapped_to`  | string \| null | The Contact or file field this answer synced to (e.g. `first_name`, `passport_file`), or `null`     |
-| `value`      | varies         | The answer. A scalar for string/text/integer/boolean/date, a JSON array for array answers, a file object (below) for file answers, or `null` |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>element_id</code></td>
+      <td>string</td>
+      <td>Identifier (<code>wfe_…</code>) of the form input this answer came from. The same input yields the same <code>element_id</code> across submissions, so you can align answers to the same question</td>
+    </tr>
+    <tr>
+      <td><code>label</code></td>
+      <td>string</td>
+      <td>The field's label, as captured at submit time</td>
+    </tr>
+    <tr>
+      <td><code>type</code></td>
+      <td>string</td>
+      <td>The answer's value type: <code>string</code>, <code>text</code>, <code>integer</code>, <code>boolean</code>, <code>date</code>, <code>array</code>, <code>file</code></td>
+    </tr>
+    <tr>
+      <td><code>mapped_to</code></td>
+      <td>string | null</td>
+      <td>The Contact or file field this answer synced to (e.g. <code>first_name</code>, <code>passport_file</code>), or <code>null</code></td>
+    </tr>
+    <tr>
+      <td><code>value</code></td>
+      <td>varies</td>
+      <td>The answer. A scalar for string/text/integer/boolean/date, a JSON array for array answers, a file object (below) for file answers, or <code>null</code></td>
+    </tr>
+  </tbody>
+</table>
 
 > **File responses.** When `type` is `file`, `value` is an object `{ "filename": …, "url": … }`,
 > where `url` is a **signed, expiring** download link, or `null` when no file was attached. Fetch
@@ -127,20 +246,56 @@ Each entry in `responses` is a single answer, captured as a snapshot at submit t
 
 ## Scopes
 
-| Scope        | Endpoints |
-| ------------ | --------- |
-| `forms:read` | List, Get |
+<table>
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th width="100%">Endpoints</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>forms:read</code></td>
+      <td>List, Get</td>
+    </tr>
+  </tbody>
+</table>
 
 There are no write scopes. This API is read-only. The same `forms:read` scope also governs the
 [Forms](forms.md) endpoint.
 
 ## Endpoints
 
-| Method | Path                                                          | Scope        | Description                     |
-| ------ | ------------------------------------------------------------- | ------------ | ------------------------------- |
-| `GET`  | `/acc/{account_id}/forms/{form_id}/submissions`                | `forms:read` | List a form's submissions       |
-| `GET`  | `/acc/{account_id}/contacts/{contact_id}/form_submissions`     | `forms:read` | List a contact's submissions    |
-| `GET`  | `/acc/{account_id}/form_submissions/{id}`                      | `forms:read` | Retrieve a submission           |
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Path</th>
+      <th>Scope</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/forms/{form_id}/submissions</code></td>
+      <td><code>forms:read</code></td>
+      <td>List a form's submissions</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/contacts/{contact_id}/form_submissions</code></td>
+      <td><code>forms:read</code></td>
+      <td>List a contact's submissions</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/form_submissions/{id}</code></td>
+      <td><code>forms:read</code></td>
+      <td>Retrieve a submission</td>
+    </tr>
+  </tbody>
+</table>
 
 ## List a form's submissions
 
@@ -152,10 +307,24 @@ Requires `forms:read`. Returns the form's submissions ordered newest first, each
 `responses`. Supports [pagination](README.md#pagination) via `page` and `limit`. Returns `404` if
 the form does not exist or belongs to another account.
 
-| Query param | Description                                  |
-| ----------- | -------------------------------------------- |
-| `page`      | Page number (default `1`)                    |
-| `limit`     | Items per page (default `25`, maximum `100`) |
+<table>
+  <thead>
+    <tr>
+      <th>Query param</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>page</code></td>
+      <td>Page number (default <code>1</code>)</td>
+    </tr>
+    <tr>
+      <td><code>limit</code></td>
+      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
+    </tr>
+  </tbody>
+</table>
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/forms/42/submissions?page=1&limit=10" \

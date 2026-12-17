@@ -31,15 +31,52 @@ you are not permitted to view, returns `404` (the same visibility rules as
 
 ### Event object fields
 
-| Field              | Type              | Description                                                                                          |
-| ------------------ | ----------------- | --------------------------------------------------------------------------------------------------- |
-| `id`               | string            | Unique identifier for the event                                                                     |
-| `type`             | string            | What happened — see [Event types](#event-types) below                                               |
-| `file_id`          | string            | ID of the file (trip / tour request) this event belongs to                                          |
-| `user_id`          | string \| null    | ID of the user who triggered the event, or `null` for automated / guest-driven events — resolve via the [Users](users.md) endpoint |
-| `request_location` | string \| null    | Approximate (city-level) location the request originated from, or `null`. See the privacy note below |
-| `request_ip`       | string \| null    | IP address the request originated from, or `null`. See the privacy note below                       |
-| `created_at`       | string (ISO 8601) | When the event occurred                                                                             |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>string</td>
+      <td>Unique identifier for the event</td>
+    </tr>
+    <tr>
+      <td><code>type</code></td>
+      <td>string</td>
+      <td>What happened — see <a href="#event-types">Event types</a> below</td>
+    </tr>
+    <tr>
+      <td><code>file_id</code></td>
+      <td>string</td>
+      <td>ID of the file (trip / tour request) this event belongs to</td>
+    </tr>
+    <tr>
+      <td><code>user_id</code></td>
+      <td>string | null</td>
+      <td>ID of the user who triggered the event, or <code>null</code> for automated / guest-driven events — resolve via the <a href="users.md">Users</a> endpoint</td>
+    </tr>
+    <tr>
+      <td><code>request_location</code></td>
+      <td>string | null</td>
+      <td>Approximate (city-level) location the request originated from, or <code>null</code>. See the privacy note below</td>
+    </tr>
+    <tr>
+      <td><code>request_ip</code></td>
+      <td>string | null</td>
+      <td>IP address the request originated from, or <code>null</code>. See the privacy note below</td>
+    </tr>
+    <tr>
+      <td><code>created_at</code></td>
+      <td>string (ISO 8601)</td>
+      <td>When the event occurred</td>
+    </tr>
+  </tbody>
+</table>
 
 > **Privacy note.** For public/guest-facing events (for example, a client opening a shared
 > proposal link) `request_location` and `request_ip` capture the **end visitor's**
@@ -65,18 +102,44 @@ over time, so treat unrecognised values gracefully.
 
 ## Scopes
 
-| Scope        | Endpoints |
-| ------------ | --------- |
-| `files:read` | List      |
+<table>
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th width="100%">Endpoints</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>files:read</code></td>
+      <td>List</td>
+    </tr>
+  </tbody>
+</table>
 
 Events reuse the [Files](files.md) scope: a token that can read a file can read its events.
 There is no dedicated events scope and no write scope.
 
 ## Endpoints
 
-| Method | Path                                        | Scope        | Description             |
-| ------ | ------------------------------------------- | ------------ | ----------------------- |
-| `GET`  | `/acc/{account_id}/files/{file_id}/events`  | `files:read` | List a file's events    |
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Path</th>
+      <th>Scope</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/files/{file_id}/events</code></td>
+      <td><code>files:read</code></td>
+      <td>List a file's events</td>
+    </tr>
+  </tbody>
+</table>
 
 ## List a file's events
 
@@ -87,10 +150,24 @@ GET /acc/{account_id}/files/{file_id}/events
 Requires `files:read`. Returns the file's events ordered newest first (by `created_at`
 descending). Supports [pagination](README.md#pagination) via `page` and `limit`.
 
-| Query param | Description                                  |
-| ----------- | -------------------------------------------- |
-| `page`      | Page number (default `1`)                    |
-| `limit`     | Items per page (default `25`, maximum `100`) |
+<table>
+  <thead>
+    <tr>
+      <th>Query param</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>page</code></td>
+      <td>Page number (default <code>1</code>)</td>
+    </tr>
+    <tr>
+      <td><code>limit</code></td>
+      <td>Items per page (default <code>25</code>, maximum <code>100</code>)</td>
+    </tr>
+  </tbody>
+</table>
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/files/{file_id}/events?page=1&limit=10" \
@@ -129,8 +206,25 @@ curl "https://connect.safariportal.dev/acc/{account_id}/files/{file_id}/events?p
 See [Errors](README.md#errors) and [Pagination](README.md#pagination) in the README for
 shared conventions.
 
-| Status | Meaning                                                                       |
-| ------ | ----------------------------------------------------------------------------- |
-| `200`  | Success                                                                        |
-| `403`  | The token lacks the `files:read` scope                                        |
-| `404`  | The file does not exist, belongs to a different account, or you may not see it |
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th width="100%">Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>200</code></td>
+      <td>Success</td>
+    </tr>
+    <tr>
+      <td><code>403</code></td>
+      <td>The token lacks the <code>files:read</code> scope</td>
+    </tr>
+    <tr>
+      <td><code>404</code></td>
+      <td>The file does not exist, belongs to a different account, or you may not see it</td>
+    </tr>
+  </tbody>
+</table>

@@ -22,25 +22,72 @@ and a token bound to a different account returns `403`.
 
 ### Stage object fields
 
-| Field      | Type   | Description                                              |
-| ---------- | ------ | -------------------------------------------------------- |
-| `id`       | string | Unique identifier — matches the `stage_id` on a file     |
-| `name`     | string | Display name (e.g. "Proposal Sent")                     |
-| `pipeline` | string | The pipeline the stage belongs to — typically `leads` or `planning` |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>string</td>
+      <td>Unique identifier — matches the <code>stage_id</code> on a file</td>
+    </tr>
+    <tr>
+      <td><code>name</code></td>
+      <td>string</td>
+      <td>Display name (e.g. &quot;Proposal Sent&quot;)</td>
+    </tr>
+    <tr>
+      <td><code>pipeline</code></td>
+      <td>string</td>
+      <td>The pipeline the stage belongs to — typically <code>leads</code> or <code>planning</code></td>
+    </tr>
+  </tbody>
+</table>
 
 ## Scopes
 
-| Scope        | Endpoints |
-| ------------ | --------- |
-| `files:read` | List      |
+<table>
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th width="100%">Endpoints</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>files:read</code></td>
+      <td>List</td>
+    </tr>
+  </tbody>
+</table>
 
 This endpoint resolves ids that appear on files, so it shares the `files:read` scope.
 
 ## Endpoints
 
-| Method | Path                        | Scope        | Description   |
-| ------ | --------------------------- | ------------ | ------------- |
-| `GET`  | `/acc/{account_id}/file_stages`  | `files:read` | List stages   |
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Path</th>
+      <th>Scope</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/file_stages</code></td>
+      <td><code>files:read</code></td>
+      <td>List stages</td>
+    </tr>
+  </tbody>
+</table>
 
 ## List stages
 
@@ -51,9 +98,22 @@ GET /acc/{account_id}/file_stages
 Requires `files:read`. Returns the account's stages ordered by pipeline then position
 (so the array order reflects each stage's position within its pipeline). No pagination.
 
-| Query param | Type   | Description                                                              |
-| ----------- | ------ | ------------------------------------------------------------------------ |
-| `pipeline`  | string | Optional. Filters to a pipeline (e.g. `leads`, `planning`). An unrecognized value returns an empty list. |
+<table>
+  <thead>
+    <tr>
+      <th>Query param</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>pipeline</code></td>
+      <td>string</td>
+      <td>Optional. Filters to a pipeline (e.g. <code>leads</code>, <code>planning</code>). An unrecognized value returns an empty list.</td>
+    </tr>
+  </tbody>
+</table>
 
 ```bash
 curl "https://connect.safariportal.dev/acc/{account_id}/file_stages?pipeline=planning" \

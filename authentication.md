@@ -103,10 +103,27 @@ curl -X POST https://connect.safariportal.dev/oauth/token \
 
 ## Tokens
 
-| Token           | Lifetime    | Notes                                            |
-| --------------- | ----------- | ------------------------------------------------ |
-| Access token    | 60 minutes  | Sent as `Authorization: Bearer <token>`          |
-| Refresh token   | 90 days     | Rotated on each use — always store the latest    |
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Lifetime</th>
+      <th width="100%">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Access token</td>
+      <td>60 minutes</td>
+      <td>Sent as <code>Authorization: Bearer &lt;token&gt;</code></td>
+    </tr>
+    <tr>
+      <td>Refresh token</td>
+      <td>90 days</td>
+      <td>Rotated on each use — always store the latest</td>
+    </tr>
+  </tbody>
+</table>
 
 Refresh an expired access token:
 
@@ -125,20 +142,64 @@ included. Past that it answers `429` with `{"error": "too_many_requests"}` and a
 
 ## Scopes
 
-| Scope             | Grants                                                        |
-| ----------------- | ------------------------------------------------------------- |
-| `files:read`      | List, search, and retrieve [files](files.md), and their stages, categories, events and notes |
-| `files:write`     | Create and update files, add [notes](file_notes.md) to them, and create [itineraries and lookbooks](proposals.md) |
-| `files:delete`    | Delete files (restorable in Safari Portal during the retention period) |
-| `contacts:read`   | List, search, and retrieve [contacts](contacts.md), and their custom fields |
-| `contacts:write`  | Create and update contacts                                    |
-| `contacts:delete` | Permanently delete contacts                                   |
-| `tasks:read`      | List, filter, and retrieve [tasks](tasks.md)                  |
-| `tasks:write`     | Create tasks                                                  |
-| `users:read`      | List and retrieve account [users](users.md)                   |
-| `financials:read` | List and retrieve [invoices](invoices.md) and [expenses](expenses.md) |
-| `forms:read`      | List [forms](forms.md) and their [submissions](form_submissions.md) |
-| `contents:read`   | List and retrieve [Content Library pages](contents.md)        |
+<table>
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th width="100%">Grants</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>files:read</code></td>
+      <td>List, search, and retrieve <a href="files.md">files</a>, and their stages, categories, events and notes</td>
+    </tr>
+    <tr>
+      <td><code>files:write</code></td>
+      <td>Create and update files, add <a href="file_notes.md">notes</a> to them, and create <a href="proposals.md">itineraries and lookbooks</a></td>
+    </tr>
+    <tr>
+      <td><code>files:delete</code></td>
+      <td>Delete files (restorable in Safari Portal during the retention period)</td>
+    </tr>
+    <tr>
+      <td><code>contacts:read</code></td>
+      <td>List, search, and retrieve <a href="contacts.md">contacts</a>, and their custom fields</td>
+    </tr>
+    <tr>
+      <td><code>contacts:write</code></td>
+      <td>Create and update contacts</td>
+    </tr>
+    <tr>
+      <td><code>contacts:delete</code></td>
+      <td>Permanently delete contacts</td>
+    </tr>
+    <tr>
+      <td><code>tasks:read</code></td>
+      <td>List, filter, and retrieve <a href="tasks.md">tasks</a></td>
+    </tr>
+    <tr>
+      <td><code>tasks:write</code></td>
+      <td>Create tasks</td>
+    </tr>
+    <tr>
+      <td><code>users:read</code></td>
+      <td>List and retrieve account <a href="users.md">users</a></td>
+    </tr>
+    <tr>
+      <td><code>financials:read</code></td>
+      <td>List and retrieve <a href="invoices.md">invoices</a> and <a href="expenses.md">expenses</a></td>
+    </tr>
+    <tr>
+      <td><code>forms:read</code></td>
+      <td>List <a href="forms.md">forms</a> and their <a href="form_submissions.md">submissions</a></td>
+    </tr>
+    <tr>
+      <td><code>contents:read</code></td>
+      <td>List and retrieve <a href="contents.md">Content Library pages</a></td>
+    </tr>
+  </tbody>
+</table>
 
 One `financials:read` covers invoices and expenses because no permission state
 distinguishes them — the account permissions they derive from have no

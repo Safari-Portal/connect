@@ -35,21 +35,82 @@ Notes:
 
 `*.created` events announce a new record. File events also announce a file's later changes.
 
-| Event type | Sent when | Scopes the grant needs |
-| ---------- | --------- | ---------------------- |
-| `file.created` | A file (trip) is created | `files:read` |
-| `file.updated` | A file field the API returns changes; `data.changed` names the fields (see [below](#when-file-change-events-fire)) | `files:read` |
-| `file.status_changed` | A file's `status` changes | `files:read` |
-| `file.stage_changed` | A file's `stage_id` changes, including to or from `null` | `files:read` |
-| `file.consultant_changed` | A file's `consultant_id` changes | `files:read` |
-| `file.travelers_changed` | A contact joins or leaves a file's travelers | `files:read` and `contacts:read` |
-| `file.deleted` | A file is deleted (it can be restored in the app for 30 days) | `files:read` |
-| `file.restored` | A deleted file is restored | `files:read` |
-| `contact.created` | A contact is created | `contacts:read` |
-| `task.created` | A task is created | `tasks:read` |
-| `invoice.created` | An invoice becomes shareable (see below) | `financials:read` |
-| `expense.created` | An expense is created | `financials:read` |
-| `form_submission.created` | A form submission is confirmed (see below) | `forms:read` |
+<table>
+  <thead>
+    <tr>
+      <th>Event type</th>
+      <th>Sent when</th>
+      <th width="100%">Scopes the grant needs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>file.created</code></td>
+      <td>A file (trip) is created</td>
+      <td><code>files:read</code></td>
+    </tr>
+    <tr>
+      <td><code>file.updated</code></td>
+      <td>A file field the API returns changes; <code>data.changed</code> names the fields (see <a href="#when-file-change-events-fire">below</a>)</td>
+      <td><code>files:read</code></td>
+    </tr>
+    <tr>
+      <td><code>file.status_changed</code></td>
+      <td>A file's <code>status</code> changes</td>
+      <td><code>files:read</code></td>
+    </tr>
+    <tr>
+      <td><code>file.stage_changed</code></td>
+      <td>A file's <code>stage_id</code> changes, including to or from <code>null</code></td>
+      <td><code>files:read</code></td>
+    </tr>
+    <tr>
+      <td><code>file.consultant_changed</code></td>
+      <td>A file's <code>consultant_id</code> changes</td>
+      <td><code>files:read</code></td>
+    </tr>
+    <tr>
+      <td><code>file.travelers_changed</code></td>
+      <td>A contact joins or leaves a file's travelers</td>
+      <td><code>files:read</code> and <code>contacts:read</code></td>
+    </tr>
+    <tr>
+      <td><code>file.deleted</code></td>
+      <td>A file is deleted (it can be restored in the app for 30 days)</td>
+      <td><code>files:read</code></td>
+    </tr>
+    <tr>
+      <td><code>file.restored</code></td>
+      <td>A deleted file is restored</td>
+      <td><code>files:read</code></td>
+    </tr>
+    <tr>
+      <td><code>contact.created</code></td>
+      <td>A contact is created</td>
+      <td><code>contacts:read</code></td>
+    </tr>
+    <tr>
+      <td><code>task.created</code></td>
+      <td>A task is created</td>
+      <td><code>tasks:read</code></td>
+    </tr>
+    <tr>
+      <td><code>invoice.created</code></td>
+      <td>An invoice becomes shareable (see below)</td>
+      <td><code>financials:read</code></td>
+    </tr>
+    <tr>
+      <td><code>expense.created</code></td>
+      <td>An expense is created</td>
+      <td><code>financials:read</code></td>
+    </tr>
+    <tr>
+      <td><code>form_submission.created</code></td>
+      <td>A form submission is confirmed (see below)</td>
+      <td><code>forms:read</code></td>
+    </tr>
+  </tbody>
+</table>
 
 An endpoint receives only the event types ticked for it. A type added later reaches it once you
 tick that type in the endpoint's settings.
@@ -136,18 +197,56 @@ so access is always checked against your token when you fetch it.
 }
 ```
 
-| Field | Description |
-| ----- | ----------- |
-| `id` | The event id, for example `evt_9Xk2mQp4LrT7vB1z`. Every delivery of the same event carries the same `id`. It is opaque: store and compare it, but don't parse it or rely on its length. |
-| `object` | Always `"event"`. |
-| `type` | The [event type](#events). |
-| `created_at` | When the event was recorded, in ISO 8601 UTC. |
-| `account_id` | The account the record belongs to. Use it as `{account_id}` in the API path. |
-| `user_id` | The member whose authorization this delivery is for. Fetch the record with **that member's** access token. |
-| `request` | Set when your app made this change through the API (created the record, or for file events, changed or deleted the file), `null` otherwise; records created or changed as a side effect (e.g. tasks from a task template) carry `null` too. `request.client_id` is your app's `client_id`, so you can recognize changes you made yourself. Events are still sent to you for them. |
-| `data.object.type` | `file`, `contact`, `task`, `invoice`, `expense`, or `form_submission`. |
-| `data.object.id` | The record's id. |
-| `data.changed` | `file.updated` only: the fields that changed, as [Files](files.md) names them. No values: fetch the file. |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>The event id, for example <code>evt_9Xk2mQp4LrT7vB1z</code>. Every delivery of the same event carries the same <code>id</code>. It is opaque: store and compare it, but don't parse it or rely on its length.</td>
+    </tr>
+    <tr>
+      <td><code>object</code></td>
+      <td>Always <code>&quot;event&quot;</code>.</td>
+    </tr>
+    <tr>
+      <td><code>type</code></td>
+      <td>The <a href="#events">event type</a>.</td>
+    </tr>
+    <tr>
+      <td><code>created_at</code></td>
+      <td>When the event was recorded, in ISO 8601 UTC.</td>
+    </tr>
+    <tr>
+      <td><code>account_id</code></td>
+      <td>The account the record belongs to. Use it as <code>{account_id}</code> in the API path.</td>
+    </tr>
+    <tr>
+      <td><code>user_id</code></td>
+      <td>The member whose authorization this delivery is for. Fetch the record with <strong>that member's</strong> access token.</td>
+    </tr>
+    <tr>
+      <td><code>request</code></td>
+      <td>Set when your app made this change through the API (created the record, or for file events, changed or deleted the file), <code>null</code> otherwise; records created or changed as a side effect (e.g. tasks from a task template) carry <code>null</code> too. <code>request.client_id</code> is your app's <code>client_id</code>, so you can recognize changes you made yourself. Events are still sent to you for them.</td>
+    </tr>
+    <tr>
+      <td><code>data.object.type</code></td>
+      <td><code>file</code>, <code>contact</code>, <code>task</code>, <code>invoice</code>, <code>expense</code>, or <code>form_submission</code>.</td>
+    </tr>
+    <tr>
+      <td><code>data.object.id</code></td>
+      <td>The record's id.</td>
+    </tr>
+    <tr>
+      <td><code>data.changed</code></td>
+      <td><code>file.updated</code> only: the fields that changed, as <a href="files.md">Files</a> names them. No values: fetch the file.</td>
+    </tr>
+  </tbody>
+</table>
 
 ```json
 {
@@ -173,14 +272,40 @@ As everywhere in the Connect API, ids are strings — see
 Use the `account_id` and `data.object.id` from the payload, with the access token of the
 member named by `user_id`:
 
-| `data.object.type` | Fetch with |
-| ------------------ | ---------- |
-| `file` | `GET /acc/{account_id}/files/{id}` — see [Files](files.md) |
-| `contact` | `GET /acc/{account_id}/contacts/{id}` — see [Contacts](contacts.md) |
-| `task` | `GET /acc/{account_id}/tasks/{id}` — see [Tasks](tasks.md) |
-| `invoice` | `GET /acc/{account_id}/invoices/{id}` — see [Invoices](invoices.md) |
-| `expense` | `GET /acc/{account_id}/expenses/{id}` — see [Expenses](expenses.md) |
-| `form_submission` | `GET /acc/{account_id}/form_submissions/{id}` — see [Form Submissions](form_submissions.md) |
+<table>
+  <thead>
+    <tr>
+      <th><code>data.object.type</code></th>
+      <th width="100%">Fetch with</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>file</code></td>
+      <td><code>GET /acc/{account_id}/files/{id}</code> — see <a href="files.md">Files</a></td>
+    </tr>
+    <tr>
+      <td><code>contact</code></td>
+      <td><code>GET /acc/{account_id}/contacts/{id}</code> — see <a href="contacts.md">Contacts</a></td>
+    </tr>
+    <tr>
+      <td><code>task</code></td>
+      <td><code>GET /acc/{account_id}/tasks/{id}</code> — see <a href="tasks.md">Tasks</a></td>
+    </tr>
+    <tr>
+      <td><code>invoice</code></td>
+      <td><code>GET /acc/{account_id}/invoices/{id}</code> — see <a href="invoices.md">Invoices</a></td>
+    </tr>
+    <tr>
+      <td><code>expense</code></td>
+      <td><code>GET /acc/{account_id}/expenses/{id}</code> — see <a href="expenses.md">Expenses</a></td>
+    </tr>
+    <tr>
+      <td><code>form_submission</code></td>
+      <td><code>GET /acc/{account_id}/form_submissions/{id}</code> — see <a href="form_submissions.md">Form Submissions</a></td>
+    </tr>
+  </tbody>
+</table>
 
 The record can be changed or deleted between the event and your fetch. Treat the event as a
 prompt to look, and expect an occasional `404`. A deleted file always answers `404`, so after
@@ -242,11 +367,28 @@ export function validSignature(header, body, secret, tolerance = 300) {
 
 Each request is a `POST` with these headers:
 
-| Header | Value |
-| ------ | ----- |
-| `Content-Type` | `application/json` |
-| `User-Agent` | `SafariPortal-Webhooks/1.0` |
-| `Safari-Signature` | `t=…,v1=…`, see [Verifying signatures](#verifying-signatures) |
+<table>
+  <thead>
+    <tr>
+      <th>Header</th>
+      <th width="100%">Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Content-Type</code></td>
+      <td><code>application/json</code></td>
+    </tr>
+    <tr>
+      <td><code>User-Agent</code></td>
+      <td><code>SafariPortal-Webhooks/1.0</code></td>
+    </tr>
+    <tr>
+      <td><code>Safari-Signature</code></td>
+      <td><code>t=…,v1=…</code>, see <a href="#verifying-signatures">Verifying signatures</a></td>
+    </tr>
+  </tbody>
+</table>
 
 - **Respond with a `2xx` within 10 seconds,** and finish sending the response within 30
   seconds overall; a response that trickles in slower is abandoned. Do slow work after you

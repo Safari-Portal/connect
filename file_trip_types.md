@@ -24,25 +24,68 @@ and a token bound to a different account returns `403`.
 
 ### Trip type object fields
 
-| Field  | Type   | Description                                                                                                      |
-| ------ | ------ | ---------------------------------------------------------------------------------------------------------------- |
-| `id`   | string | Unique identifier — matches the `id` in a file's `trip_type` object, and the `trip_type_category_id` write param |
-| `name` | string | Display name (e.g. "Honeymooner")                                                                                |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>string</td>
+      <td>Unique identifier — matches the <code>id</code> in a file's <code>trip_type</code> object, and the <code>trip_type_category_id</code> write param</td>
+    </tr>
+    <tr>
+      <td><code>name</code></td>
+      <td>string</td>
+      <td>Display name (e.g. &quot;Honeymooner&quot;)</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Scopes
 
-| Scope        | Endpoints |
-| ------------ | --------- |
-| `files:read` | List      |
+<table>
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th width="100%">Endpoints</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>files:read</code></td>
+      <td>List</td>
+    </tr>
+  </tbody>
+</table>
 
 This endpoint resolves the values behind a file's `trip_type` field, so it shares the
 `files:read` scope.
 
 ## Endpoints
 
-| Method | Path                                | Scope        | Description     |
-| ------ | ----------------------------------- | ------------ | --------------- |
-| `GET`  | `/acc/{account_id}/file_trip_types` | `files:read` | List trip types |
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Path</th>
+      <th>Scope</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/file_trip_types</code></td>
+      <td><code>files:read</code></td>
+      <td>List trip types</td>
+    </tr>
+  </tbody>
+</table>
 
 ## List trip types
 

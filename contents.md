@@ -37,18 +37,54 @@ only).
 
 ### Content object fields
 
-| Field    | Type   | Description                                                              |
-| -------- | ------ | ------------------------------------------------------------------------ |
-| `id`     | string | The page's SQID (`cp_…`) — what an itinerary event takes as `content_id` |
-| `kind`   | string | `property`, `area`, `activity`, `miscellaneous`, `about_us`, `about_safari` or `pre_travel_info` |
-| `name`   | string | Page name as shown in the Content Library                                |
-| `handle` | string | The page's handle                                                        |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>string</td>
+      <td>The page's SQID (<code>cp_…</code>) — what an itinerary event takes as <code>content_id</code></td>
+    </tr>
+    <tr>
+      <td><code>kind</code></td>
+      <td>string</td>
+      <td><code>property</code>, <code>area</code>, <code>activity</code>, <code>miscellaneous</code>, <code>about_us</code>, <code>about_safari</code> or <code>pre_travel_info</code></td>
+    </tr>
+    <tr>
+      <td><code>name</code></td>
+      <td>string</td>
+      <td>Page name as shown in the Content Library</td>
+    </tr>
+    <tr>
+      <td><code>handle</code></td>
+      <td>string</td>
+      <td>The page's handle</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Scopes
 
-| Scope           | Endpoints |
-| --------------- | --------- |
-| `contents:read` | List, Retrieve |
+<table>
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th width="100%">Endpoints</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>contents:read</code></td>
+      <td>List, Retrieve</td>
+    </tr>
+  </tbody>
+</table>
 
 The Content Library is not part of a file, so `files:read` does not open it: an integration
 that reads it asks for `contents:read` too. An app registered before this scope
@@ -56,10 +92,30 @@ shipped has to add it first — see [Scopes](authentication.md#scopes).
 
 ## Endpoints
 
-| Method | Path                         | Scope           | Description        |
-| ------ | ---------------------------- | --------------- | ------------------ |
-| `GET`  | `/acc/{account_id}/contents` | `contents:read` | List content pages |
-| `GET`  | `/acc/{account_id}/contents/{id}` | `contents:read` | Retrieve a content page |
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Path</th>
+      <th>Scope</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/contents</code></td>
+      <td><code>contents:read</code></td>
+      <td>List content pages</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/acc/{account_id}/contents/{id}</code></td>
+      <td><code>contents:read</code></td>
+      <td>Retrieve a content page</td>
+    </tr>
+  </tbody>
+</table>
 
 ## List content pages
 
@@ -69,13 +125,42 @@ GET /acc/{account_id}/contents
 
 Requires `contents:read`. Paginated (see [Pagination](README.md#pagination)).
 
-| Query param | Type    | Description |
-| ----------- | ------- | ----------- |
-| `q`         | string  | Optional. Every word must start a word of the page's name, handle, tags, area or country: `masai mar` finds "Masai Mara", `asai` does not. |
-| `kind`      | string  | Optional. One page kind from the list above. Any other value returns `400`; an empty value is the same as leaving it out. |
-| `source`    | string  | Optional. `own`, `safari_portal` or `shared` — where the pages come from (the legacy `only_my` / `only_sp`). Any other value returns `400`; an empty value is the same as leaving it out. |
-| `page`      | integer | Optional. 1-based page number. |
-| `limit`     | integer | Optional. Page size, up to 100. |
+<table>
+  <thead>
+    <tr>
+      <th>Query param</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>q</code></td>
+      <td>string</td>
+      <td>Optional. Every word must start a word of the page's name, handle, tags, area or country: <code>masai mar</code> finds &quot;Masai Mara&quot;, <code>asai</code> does not.</td>
+    </tr>
+    <tr>
+      <td><code>kind</code></td>
+      <td>string</td>
+      <td>Optional. One page kind from the list above. Any other value returns <code>400</code>; an empty value is the same as leaving it out.</td>
+    </tr>
+    <tr>
+      <td><code>source</code></td>
+      <td>string</td>
+      <td>Optional. <code>own</code>, <code>safari_portal</code> or <code>shared</code> — where the pages come from (the legacy <code>only_my</code> / <code>only_sp</code>). Any other value returns <code>400</code>; an empty value is the same as leaving it out.</td>
+    </tr>
+    <tr>
+      <td><code>page</code></td>
+      <td>integer</td>
+      <td>Optional. 1-based page number.</td>
+    </tr>
+    <tr>
+      <td><code>limit</code></td>
+      <td>integer</td>
+      <td>Optional. Page size, up to 100.</td>
+    </tr>
+  </tbody>
+</table>
 
 Results are ordered by match: an exact name first, then names starting with `q`, then names
 containing it, then by name. Without `q` they are ordered by name.
@@ -108,12 +193,32 @@ curl "https://connect.safariportal.dev/acc/{account_id}/contents?q=angama&kind=p
 
 See [Errors](README.md#errors) in the README for the shared error envelope.
 
-| Status | Meaning                                         |
-| ------ | ----------------------------------------------- |
-| `200`  | Success                                         |
-| `400`  | `kind` or `source` is not one of its values     |
-| `403`  | The token lacks the `contents:read` scope, or the account has no Content Library |
-| `404`  | The account does not exist or you are not an agent member of it |
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th width="100%">Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>200</code></td>
+      <td>Success</td>
+    </tr>
+    <tr>
+      <td><code>400</code></td>
+      <td><code>kind</code> or <code>source</code> is not one of its values</td>
+    </tr>
+    <tr>
+      <td><code>403</code></td>
+      <td>The token lacks the <code>contents:read</code> scope, or the account has no Content Library</td>
+    </tr>
+    <tr>
+      <td><code>404</code></td>
+      <td>The account does not exist or you are not an agent member of it</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Retrieve a content page
 
@@ -162,24 +267,102 @@ curl "https://connect.safariportal.dev/acc/{account_id}/contents/cp_JyBWvJHP2tfL
 
 The list's four fields (`id`, `kind`, `name`, `handle`), and:
 
-| Field               | Type             | Description |
-| ------------------- | ---------------- | ----------- |
-| `source`            | string           | `own`, `safari_portal` or `shared`: the values of the list's `source` filter |
-| `tags`              | array of strings | The page's tags |
-| `language`          | string \| null   | The language an AI translation wrote the page in; `null` for a page written directly |
-| `active`            | boolean          | Whether the page is active |
-| `published`         | boolean          | Whether the page has been published |
-| `last_published_at` | string \| null   | When it was last published |
-| `public_url`        | string \| null   | The public page, branded for your account: the link to hand a client. `null` until the page is published |
-| `location`          | object \| null   | `latitude`, `longitude` and `address` of the page's map pin as published (as saved, for one of your own pages that was never published). `null` when it has none, and on another account's page that was never published |
-| `area`              | object \| null   | `id` and `name` of the area a property or activity sits in. `null` for an area page and for kinds without one |
-| `country`           | object \| null   | `id`, `code` and `name` of the page's country |
-| `portfolios`        | array of strings | The portfolios a property belongs to; empty for every other kind |
-| `created_at`        | string           | When the page was created |
-| `updated_at`        | string           | When the page last changed, published or not |
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th width="100%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>source</code></td>
+      <td>string</td>
+      <td><code>own</code>, <code>safari_portal</code> or <code>shared</code>: the values of the list's <code>source</code> filter</td>
+    </tr>
+    <tr>
+      <td><code>tags</code></td>
+      <td>array of strings</td>
+      <td>The page's tags</td>
+    </tr>
+    <tr>
+      <td><code>language</code></td>
+      <td>string | null</td>
+      <td>The language an AI translation wrote the page in; <code>null</code> for a page written directly</td>
+    </tr>
+    <tr>
+      <td><code>active</code></td>
+      <td>boolean</td>
+      <td>Whether the page is active</td>
+    </tr>
+    <tr>
+      <td><code>published</code></td>
+      <td>boolean</td>
+      <td>Whether the page has been published</td>
+    </tr>
+    <tr>
+      <td><code>last_published_at</code></td>
+      <td>string | null</td>
+      <td>When it was last published</td>
+    </tr>
+    <tr>
+      <td><code>public_url</code></td>
+      <td>string | null</td>
+      <td>The public page, branded for your account: the link to hand a client. <code>null</code> until the page is published</td>
+    </tr>
+    <tr>
+      <td><code>location</code></td>
+      <td>object | null</td>
+      <td><code>latitude</code>, <code>longitude</code> and <code>address</code> of the page's map pin as published (as saved, for one of your own pages that was never published). <code>null</code> when it has none, and on another account's page that was never published</td>
+    </tr>
+    <tr>
+      <td><code>area</code></td>
+      <td>object | null</td>
+      <td><code>id</code> and <code>name</code> of the area a property or activity sits in. <code>null</code> for an area page and for kinds without one</td>
+    </tr>
+    <tr>
+      <td><code>country</code></td>
+      <td>object | null</td>
+      <td><code>id</code>, <code>code</code> and <code>name</code> of the page's country</td>
+    </tr>
+    <tr>
+      <td><code>portfolios</code></td>
+      <td>array of strings</td>
+      <td>The portfolios a property belongs to; empty for every other kind</td>
+    </tr>
+    <tr>
+      <td><code>created_at</code></td>
+      <td>string</td>
+      <td>When the page was created</td>
+    </tr>
+    <tr>
+      <td><code>updated_at</code></td>
+      <td>string</td>
+      <td>When the page last changed, published or not</td>
+    </tr>
+  </tbody>
+</table>
 
-| Status | Meaning                                         |
-| ------ | ----------------------------------------------- |
-| `200`  | Success                                         |
-| `403`  | The token lacks the `contents:read` scope, or the account has no Content Library |
-| `404`  | The account's Content Library does not list the page, the account does not exist, or you are not an agent member of it |
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th width="100%">Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>200</code></td>
+      <td>Success</td>
+    </tr>
+    <tr>
+      <td><code>403</code></td>
+      <td>The token lacks the <code>contents:read</code> scope, or the account has no Content Library</td>
+    </tr>
+    <tr>
+      <td><code>404</code></td>
+      <td>The account's Content Library does not list the page, the account does not exist, or you are not an agent member of it</td>
+    </tr>
+  </tbody>
+</table>
