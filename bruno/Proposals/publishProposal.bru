@@ -1,0 +1,23 @@
+meta {
+  name: Publish an itinerary or lookbook
+  type: http
+  seq: 5
+}
+post {
+  url: {{baseUrl}}/acc/:acc_id/proposals/:proposal_id/publication
+  body: none
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+  proposal_id: 
+}
+docs {
+  Publish an itinerary or lookbook
+
+  Publishes the proposal's draft, as the builder's Publish button does: anyone holding the proposal's link sees this version from now on, and the companies it is shared with are told it was published. No request body. Publishing again with nothing changed makes another published version with the same content.
+
+  A proposal on an account that may not edit it (no Itineraries plan, or its kind not on v3 yet) answers 403. Ten publish requests a minute per token.
+
+  Scopes: files:write
+}

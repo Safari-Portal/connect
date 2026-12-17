@@ -1,0 +1,32 @@
+meta {
+  name: Change an itinerary's or lookbook's details
+  type: http
+  seq: 4
+}
+patch {
+  url: {{baseUrl}}/acc/:acc_id/proposals/:id
+  body: json
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+  id: 
+}
+body:json {
+  {
+    "proposal": {
+      "title": "",
+      "prepared_for": "",
+      "subheadline": ""
+    }
+  }
+}
+docs {
+  Change an itinerary's or lookbook's details
+
+  Changes the proposal's `title`, `prepared_for` and `subheadline` as the builder's details form does, so the Cover Page shows the new text. Fields left out keep their values. The change is made to the draft: travellers see it once the proposal is published (`POST /proposals/{id}/publication`).
+
+  `kind` and `file_id` cannot be changed: sending either is a 422 naming the field. A blank `title` is a 422. A proposal on an account that may not edit it (no Itineraries plan, or its kind not on v3 yet) answers 403.
+
+  Scopes: files:write
+}

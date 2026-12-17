@@ -2,8 +2,8 @@
 
 A proposal is an **itinerary** or a **lookbook** on a file (trip / tour request); `kind` tells
 them apart. Only the metadata is returned (title, who it was prepared for, trip dates on an
-itinerary), not the page content. Proposals can be listed, retrieved and created; there is no
-update or delete yet.
+itinerary), not the page content. Proposals can be listed, retrieved, created, changed and
+published; there is no delete yet.
 
 You see a proposal when you can see its file (the same rules as [Files](files.md)). An
 `{account_id}` you are not an agent member of returns `404`; a token bound to another account
@@ -22,6 +22,8 @@ returns `403`.
   "file_id": "285865",
   "title": "Kenya Honeymoon",
   "prepared_for": "The Smith Family",
+  "published": true,
+  "last_published_at": "2026-11-11T03:59:11.903-05:00",
   "start_date": "2026-11-22",
   "end_date": "2026-12-05",
   "created_at": "2026-11-10T11:32:52.085-05:00",
@@ -31,36 +33,40 @@ returns `403`.
 
 ### Proposal object fields
 
-| Field          | Type              | Description                                                                                 |
-| -------------- | ----------------- | ------------------------------------------------------------------------------------------- |
-| `id`           | string            | Unique identifier for the proposal                                                          |
-| `kind`         | string            | `"itinerary"` or `"lookbook"`                                                               |
-| `file_id`      | string            | ID of the file (trip / tour request) this proposal belongs to                               |
-| `title`        | string \| null    | Internal title                                                                              |
-| `prepared_for` | string \| null    | Who the proposal was prepared for                                                           |
-| `start_date`   | string \| null    | Itinerary only. First trip day (`YYYY-MM-DD`), `null` without fixed dates                   |
-| `end_date`     | string \| null    | Itinerary only. Last trip day (`YYYY-MM-DD`), `null` without fixed dates                    |
-| `created_at`   | string (ISO 8601) | When the proposal was created                                                               |
-| `updated_at`   | string (ISO 8601) | When the proposal was last updated                                                          |
-| `countries`    | array             | Retrieve only. Countries of the published version, `{ id, code, name }`; `[]` before publishing |
+| Field               | Type              | Description                                                                                     |
+| ------------------- | ----------------- | ----------------------------------------------------------------------------------------------- |
+| `id`                | string            | Unique identifier for the proposal                                                              |
+| `kind`              | string            | `"itinerary"` or `"lookbook"`                                                                   |
+| `file_id`           | string            | ID of the file (trip / tour request) this proposal belongs to                                   |
+| `title`             | string \| null    | Internal title                                                                                  |
+| `prepared_for`      | string \| null    | Who the proposal was prepared for                                                               |
+| `published`         | boolean           | Whether the proposal has a published version that travellers can see                            |
+| `last_published_at` | string \| null    | When it was last published (ISO 8601); `null` until it is first published                       |
+| `start_date`        | string \| null    | Itinerary only. First trip day (`YYYY-MM-DD`), `null` without fixed dates                       |
+| `end_date`          | string \| null    | Itinerary only. Last trip day (`YYYY-MM-DD`), `null` without fixed dates                        |
+| `created_at`        | string (ISO 8601) | When the proposal was created                                                                   |
+| `updated_at`        | string (ISO 8601) | When the proposal was last updated                                                              |
+| `countries`         | array             | Retrieve only. Countries of the published version, `{ id, code, name }`; `[]` before publishing |
 
 ## Scopes
 
-| Scope         | Endpoints      |
-| ------------- | -------------- |
-| `files:read`  | List, Retrieve |
-| `files:write` | Create         |
+| Scope         | Endpoints               |
+| ------------- | ----------------------- |
+| `files:read`  | List, Retrieve          |
+| `files:write` | Create, Update, Publish |
 
 Proposals reuse the [Files](files.md) scopes. A token holding `files:write` but not
-`files:read` may create a proposal; the `201` then carries only the new `id`.
+`files:read` may create, change and publish a proposal; the response then carries only its `id`.
 
 ## Endpoints
 
-| Method | Path                                | Scope         | Description                |
-| ------ | ----------------------------------- | ------------- | -------------------------- |
-| `GET`  | `/acc/{account_id}/proposals`       | `files:read`  | List proposals             |
-| `GET`  | `/acc/{account_id}/proposals/{id}`  | `files:read`  | Retrieve a single proposal |
-| `POST` | `/acc/{account_id}/proposals`       | `files:write` | Create a proposal          |
+| Method  | Path                                           | Scope         | Description                 |
+| ------- | ---------------------------------------------- | ------------- | --------------------------- |
+| `GET`   | `/acc/{account_id}/proposals`                  | `files:read`  | List proposals              |
+| `GET`   | `/acc/{account_id}/proposals/{id}`             | `files:read`  | Retrieve a single proposal  |
+| `POST`  | `/acc/{account_id}/proposals`                  | `files:write` | Create a proposal           |
+| `PATCH` | `/acc/{account_id}/proposals/{id}`             | `files:write` | Change a proposal's details |
+| `POST`  | `/acc/{account_id}/proposals/{id}/publication` | `files:write` | Publish a proposal          |
 
 ## List proposals
 
@@ -96,6 +102,8 @@ curl "https://connect.safariportal.dev/acc/{account_id}/proposals?file_id=285880
       "file_id": "285880",
       "title": "Okavango Honeymoon",
       "prepared_for": null,
+      "published": true,
+      "last_published_at": "2026-11-26T07:50:12.114-05:00",
       "start_date": null,
       "end_date": null,
       "created_at": "2026-11-26T07:43:09.563-05:00",
@@ -107,6 +115,8 @@ curl "https://connect.safariportal.dev/acc/{account_id}/proposals?file_id=285880
       "file_id": "285880",
       "title": "Okavango Honeymoon Ideas",
       "prepared_for": "The Smith Family",
+      "published": false,
+      "last_published_at": null,
       "created_at": "2026-11-26T07:43:08.899-05:00",
       "updated_at": "2026-11-26T07:43:09.459-05:00"
     }
@@ -164,6 +174,8 @@ curl "https://connect.safariportal.dev/acc/{account_id}/proposals/{id}" \
     "file_id": "285865",
     "title": "Kenya Honeymoon",
     "prepared_for": "",
+    "published": true,
+    "last_published_at": "2026-11-11T03:59:11.903-05:00",
     "start_date": "2026-11-22",
     "end_date": "2026-12-05",
     "created_at": "2026-11-10T11:32:52.085-05:00",
@@ -223,6 +235,68 @@ curl -X POST "https://connect.safariportal.dev/acc/{account_id}/proposals" \
 | `409`  | A request with the same `Idempotency-Key` is still running                                    |
 | `422`  | Missing `kind` or a kind other than `itinerary` / `lookbook`; missing `file_id` or a file that does not exist, belongs to another account or you may not see; missing `title` |
 | `429`  | More than ten create requests in a minute on one token, refused ones included, except a `404` or a `403` for the token's scope or account, or the token's shared budget in [Rate limits](README.md#rate-limits) is spent; wait the seconds `Retry-After` gives and resend |
+
+## Update a proposal
+
+```
+PATCH /acc/{account_id}/proposals/{id}
+```
+
+Requires `files:write`. Changes the proposal's details as the builder's details form does, so
+the Cover Page shows the new text. Send only the fields to change, in a `proposal` envelope;
+the rest keep their values. A body sent without the envelope is read as one when its fields are
+at the top level. The change is made to the draft: travellers see it once you
+[publish](#publish-a-proposal).
+
+| Field          | Type           | Description                       |
+| -------------- | -------------- | --------------------------------- |
+| `title`        | string         | Internal title; cannot be blank   |
+| `prepared_for` | string \| null | Who the proposal is for           |
+| `subheadline`  | string \| null | Subheadline shown under the title |
+
+`kind` and `file_id` cannot be changed.
+
+```bash
+curl -X PATCH "https://connect.safariportal.dev/acc/{account_id}/proposals/{id}" \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "proposal": { "title": "Kenya Honeymoon" } }'
+```
+
+**Response `200`**: the proposal, as [Retrieve](#retrieve-a-single-proposal) returns it.
+
+| Status | When                                                                                     |
+| ------ | ---------------------------------------------------------------------------------------- |
+| `400`  | No `proposal` object and none of `title`, `prepared_for`, `subheadline` at the top level; a `proposal` with none of them; the body is not valid JSON |
+| `403`  | The token lacks `files:write` or is bound to another account, or the account may not edit this proposal: its plan has no Itineraries, or its kind is not on v3 yet |
+| `404`  | An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of `{account_id}` |
+| `422`  | `kind` or `file_id` sent (`source` names it); a blank `title`                            |
+
+## Publish a proposal
+
+```
+POST /acc/{account_id}/proposals/{id}/publication
+```
+
+Requires `files:write`. Publishes the proposal's draft, as the builder's Publish button does:
+anyone holding the proposal's link sees this version from now on, and the companies it is
+shared with are told it was published. No request body. Make your changes first, then publish
+once. Publishing again with nothing changed makes another published version with the same
+content.
+
+```bash
+curl -X POST "https://connect.safariportal.dev/acc/{account_id}/proposals/{id}/publication" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response `200`**: the proposal, as [Retrieve](#retrieve-a-single-proposal) returns it, with
+`published: true` and the new `last_published_at`.
+
+| Status | When                                                                                     |
+| ------ | ---------------------------------------------------------------------------------------- |
+| `403`  | As for [Update](#update-a-proposal)                                                      |
+| `404`  | As for [Update](#update-a-proposal)                                                      |
+| `429`  | More than ten publish requests in a minute on one token; wait the seconds `Retry-After` gives |
 
 See [Errors](README.md#errors) and [Pagination](README.md#pagination) in the README for
 shared conventions.

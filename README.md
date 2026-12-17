@@ -86,6 +86,8 @@ description links to the full reference for that endpoint.
 | ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals` | `files:read` | [List itineraries and lookbooks, by file, kind, published state or country](proposals.md#list-proposals) |
 | ![GET](https://img.shields.io/badge/GET-0969da) | `/proposals/{id}` | `files:read` | [Retrieve an itinerary or a lookbook](proposals.md#retrieve-a-single-proposal) |
 | ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals` | `files:write` | [Create a v3 itinerary or lookbook](proposals.md#create-a-proposal) |
+| ![PATCH](https://img.shields.io/badge/PATCH-9a6700) | `/proposals/{id}` | `files:write` | [Change an itinerary's or lookbook's details](proposals.md#update-a-proposal) |
+| ![POST](https://img.shields.io/badge/POST-1a7f37) | `/proposals/{id}/publication` | `files:write` | [Publish an itinerary or lookbook](proposals.md#publish-a-proposal) |
 
 ### Contents
 
@@ -221,11 +223,12 @@ Each access token gets its own budget for each resource (contacts, files, tasks 
 | Any request | `20` per 10 seconds |
 | List requests (`GET` on a collection) | `10` per 10 seconds |
 | [Proposal create](proposals.md#create-a-proposal) | `10` per minute |
+| [Proposal publish](proposals.md#publish-a-proposal) | `10` per minute |
 
 A request that goes over a budget gets `429` with the error envelope and a `Retry-After`
 header giving the seconds to wait: the length of that budget's window (`10`, or `60` for
-proposal create). Refused requests count toward the budget, so back off rather than
-retrying at once.
+proposal create and publish). Refused requests count toward the budget, so back off rather
+than retrying at once.
 
 The OAuth endpoints are limited per IP address instead, since they run before a token
 exists: `/oauth/token` takes `120` requests a minute and `/oauth/register` (dynamic client

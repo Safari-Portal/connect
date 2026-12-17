@@ -7,6 +7,15 @@ The API is still in active development, so a change can ship without a deprecati
 period. Breaking changes are marked **Breaking**: an integration built on the earlier
 behavior needs to change.
 
+## 2026-12-18
+
+- Proposals can be changed and published. `PATCH /proposals/{id}` changes `title`,
+  `prepared_for` and `subheadline`; `POST /proposals/{id}/publication` publishes the draft,
+  as the builder's Publish button does, at most ten times a minute per token. Both need
+  `files:write`. See [Update a proposal](proposals.md#update-a-proposal) and
+  [Publish a proposal](proposals.md#publish-a-proposal).
+- Proposal objects carry `published` and `last_published_at`.
+
 ## 2026-12-17
 
 - Webhooks announce a file's changes: `file.updated` (with `data.changed` naming the fields),

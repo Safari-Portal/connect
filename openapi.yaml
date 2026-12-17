@@ -199,6 +199,82 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+    patch:
+      operationId: updateProposal
+      summary: Change an itinerary's or lookbook's details
+      description: >-
+        Changes the proposal's `title`, `prepared_for` and `subheadline` as the builder's details
+        form does, so the Cover Page shows the new text. Fields left out keep their values.
+        The change is made to the draft: travellers see it once the proposal is published
+        (`POST /proposals/{id}/publication`).
+
+
+        `kind` and `file_id` cannot be changed: sending either is a 422 naming the field. A blank
+        `title` is a 422. A proposal on an account that may not edit it (no Itineraries plan, or
+        its kind not on v3 yet) answers 403.
+      security:
+        - oauth2: [files:write]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProposalUpdate"
+      responses:
+        "200":
+          $ref: "#/components/responses/ProposalWriteResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /acc/{acc_id}/proposals/{proposal_id}/publication:
+    post:
+      operationId: publishProposal
+      summary: Publish an itinerary or lookbook
+      description: >-
+        Publishes the proposal's draft, as the builder's Publish button does: anyone holding the
+        proposal's link sees this version from now on, and the companies it is shared with are
+        told it was published. No request body. Publishing again with nothing changed makes
+        another published version with the same content.
+
+
+        A proposal on an account that may not edit it (no Itineraries plan, or its kind not on
+        v3 yet) answers 403. Ten publish requests a minute per token.
+      security:
+        - oauth2: [files:write]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - name: proposal_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/ProposalWriteResult"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
   /acc/{acc_id}/contents:
     get:
       operationId: listContents
@@ -2521,6 +2597,32 @@ components:
               type: string
               nullable: true
       required: [proposal]
+    ProposalUpdate:
+      type: object
+      description: Request body for changing a v3 itinerary's or lookbook's details.
+      example:
+        proposal:
+          title: ""
+          prepared_for: ""
+          subheadline: ""
+      properties:
+        proposal:
+          type: object
+          description: At least one of `title`, `prepared_for` or `subheadline`.
+          anyOf:
+            - required: [title]
+            - required: [prepared_for]
+            - required: [subheadline]
+          properties:
+            title:
+              type: string
+            prepared_for:
+              type: string
+              nullable: true
+            subheadline:
+              type: string
+              nullable: true
+      required: [proposal]
     TaskWrite:
       type: object
       description: Request body for creating a task.
@@ -3507,6 +3609,13 @@ components:
         prepared_for:
           type: string
           nullable: true
+        published:
+          type: boolean
+          description: Whether the proposal has a published version that travellers can see.
+        last_published_at:
+          type: string
+          nullable: true
+          description: When the proposal was last published; null until it is first published.
         start_date:
           type: string
           nullable: true
@@ -3525,6 +3634,8 @@ components:
         - file_id
         - title
         - prepared_for
+        - published
+        - last_published_at
         - created_at
         - updated_at
     ProposalDetail:
@@ -3544,6 +3655,13 @@ components:
         prepared_for:
           type: string
           nullable: true
+        published:
+          type: boolean
+          description: Whether the proposal has a published version that travellers can see.
+        last_published_at:
+          type: string
+          nullable: true
+          description: When the proposal was last published; null until it is first published.
         start_date:
           type: string
           nullable: true
@@ -3567,6 +3685,8 @@ components:
         - file_id
         - title
         - prepared_for
+        - published
+        - last_published_at
         - created_at
         - updated_at
         - countries
