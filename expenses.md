@@ -147,6 +147,11 @@ Note that the financials **capabilities** — CSV export, statistics, Flowbrite 
 financial access. A member holding only those sees an empty list like any other member
 without access.
 
+## Webhooks
+
+A new expense sends an `expense.created` [webhook](webhooks.md) event. It needs
+`financials:read`. Later edits send nothing.
+
 ## Endpoints
 
 | Method | Path                               | Scope             | Description          |

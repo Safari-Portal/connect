@@ -153,6 +153,15 @@ Note that the financials **capabilities** — CSV export, statistics, Flowbrite 
 financial access. A member holding only those sees an empty list like any other member
 without access.
 
+## Webhooks
+
+An invoice sends an `invoice.created` [webhook](webhooks.md) event once it can be shared,
+which means its payment methods are set, or the account is exempt from that requirement. A
+Safari Portal Payments invoice is announced only once the account activates Safari Portal
+Payments. Authorization invoices are not in this API, so they send no event. It needs
+`financials:read`. Later edits send nothing. See
+[When "created" fires](webhooks.md#when-created-fires).
+
 ## Endpoints
 
 | Method | Path                               | Scope              | Description          |

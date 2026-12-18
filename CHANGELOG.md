@@ -7,24 +7,24 @@ The API is still in active development, so a change can ship without a deprecati
 period. Breaking changes are marked **Breaking**: an integration built on the earlier
 behavior needs to change.
 
-## 2026-12-22
+## 2026-12-18
+
+- The [Webhooks](webhooks.md) guide lists which API requests send which events, and what
+  `data` each event type carries. Files, Contacts, Tasks, Invoices, Expenses and Form
+  Submissions link to their events. What is sent has not changed.
+
+## 2026-12-17
 
 - An itinerary's events can be listed, read, added, changed and deleted, one event per request,
   under `/proposals/{proposal_id}/events`. Reads need `files:read` and writes `files:write`;
   adding takes `Idempotency-Key`. Classic Builder itineraries answer 422. See
   [Proposal events](proposal_events.md).
-
-## 2026-12-18
-
 - Proposals can be changed and published. `PATCH /proposals/{id}` changes `title`,
   `prepared_for` and `subheadline`; `POST /proposals/{id}/publication` publishes the draft,
   as the builder's Publish button does, at most ten times a minute per token. Both need
   `files:write`. See [Update a proposal](proposals.md#update-a-proposal) and
   [Publish a proposal](proposals.md#publish-a-proposal).
 - Proposal objects carry `published` and `last_published_at`.
-
-## 2026-12-17
-
 - Updating a file accepts the sales consultants, partner agents, trip leaders and suppliers
   already on it, so a file read with `GET` can be sent back with one more person. A sales
   consultant deactivated in the app, or a partner agent on the file that is not one of the

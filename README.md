@@ -167,6 +167,9 @@ scopes are declinable at consent, so a grant may come back read-only.
 Get notified when records are created, or files change, instead of polling — see [Webhooks](webhooks.md). To
 catch up after downtime, see [Webhook Events](webhook_events.md).
 
+[Events](webhooks.md#events) lists every event type and the scopes it needs.
+[What sends each event](webhooks.md#what-sends-each-event) maps API requests to the events they send.
+
 ## Conventions
 
 ### Account in the URL

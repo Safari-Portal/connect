@@ -134,6 +134,11 @@ Each entry in `responses` is a single answer, captured as a snapshot at submit t
 There are no write scopes. This API is read-only. The same `forms:read` scope also governs the
 [Forms](forms.md) endpoint.
 
+## Webhooks
+
+A form submission sends a `form_submission.created` [webhook](webhooks.md) event once it is
+confirmed. It needs `forms:read`. See [When "created" fires](webhooks.md#when-created-fires).
+
 ## Endpoints
 
 | Method | Path                                                          | Scope        | Description                     |

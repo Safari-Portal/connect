@@ -64,6 +64,11 @@ the user takes it — see [Authentication](authentication.md#authorization-code-
 It does not imply `tasks:read`; the two are independent, and a token can hold either
 alone.
 
+## Webhooks
+
+A new task sends a `task.created` [webhook](webhooks.md) event. It needs `tasks:read`. See
+[What sends each event](webhooks.md#what-sends-each-event).
+
 ## Endpoints
 
 | Method | Path                             | Scope         | Description         |

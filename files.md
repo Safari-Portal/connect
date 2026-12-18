@@ -109,6 +109,15 @@ see only their own files; owners and managers see all files in the account.
 | `files:write`  | Create, Update                |
 | `files:delete` | Delete                        |
 
+## Webhooks
+
+Files send these [webhook](webhooks.md) events: `file.created`, `file.updated`,
+`file.status_changed`, `file.stage_changed`, `file.consultant_changed`,
+`file.travelers_changed`, `file.deleted` and `file.restored`. They need `files:read`.
+`file.travelers_changed` also needs `contacts:read`. See
+[What sends each event](webhooks.md#what-sends-each-event) and
+[When file change events fire](webhooks.md#when-file-change-events-fire).
+
 ## Endpoints
 
 | Method   | Path                              | Scope          | Description         |

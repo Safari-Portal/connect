@@ -51,8 +51,34 @@ Notes:
 | `expense.created` | An expense is created | `financials:read` |
 | `form_submission.created` | A form submission is confirmed (see below) | `forms:read` |
 
-An endpoint receives only the event types ticked for it. A type added later reaches it once you
-tick that type in the endpoint's settings.
+An endpoint receives only the event types ticked for it. When a new event type is added, existing
+endpoints don't receive it. It reaches an endpoint once you tick that type in the endpoint's
+settings.
+
+### What sends each event
+
+These API requests send events. `request.client_id` names your app on the event of the record
+the request acts on:
+
+| Request | Events it sends |
+| ------- | --------------- |
+| [`POST /files`](files.md#create-a-file) | `file.created`. Nothing else, even when the request sets travelers or a stage. |
+| [`PATCH /files/{id}`](files.md#update-a-file) | `file.updated` for the fields that changed. Also `file.status_changed`, `file.stage_changed` or `file.consultant_changed` when that field changed, and `file.travelers_changed` when `traveler_ids` added or removed a traveler. |
+| [`DELETE /files/{id}`](files.md#delete-a-file) | `file.deleted`. A confirmed file first moves back to the pipeline, so `file.updated` and `file.status_changed`, with `request: null`, come before it. |
+| [`POST /contacts`](contacts.md#create-a-contact-traveler) | `contact.created` |
+| [`DELETE /contacts/{id}`](contacts.md#delete-a-contact) | On each file the contact was on: `file.travelers_changed` if they were a traveler, and `file.updated` naming `partner_agents`, `trip_leaders` or `suppliers` if they were on that list. A file where they were both gets both events. `request` is `null`. If the contact was a traveler on a file only through a guest portal, that file gets no `file.travelers_changed`, even when it gets `file.updated`. |
+| [`POST /tasks`](tasks.md#create-a-task) | `task.created` |
+
+Other requests send no events. Updating a contact, adding a file note, and writing proposals
+send nothing. A request that creates other records on the side, such as tasks from a task
+template when a file is created, sends their `*.created` events with `request: null`.
+
+Everything else comes from the app or another integration:
+
+- `invoice.created`, `expense.created` and `form_submission.created`. The API cannot write
+  these records.
+- `file.restored`. Only the app can restore a deleted file.
+- Every event in the table, when a member makes the same change in the app. Then `request` is `null`.
 
 ### When "created" fires
 
@@ -61,8 +87,13 @@ so that fetching it never answers `404`. For most records that is the moment the
 Two are different:
 
 - **Invoices** are announced once they can be shared, which means their payment methods are
-  set. An invoice created without payment methods is announced later, when payment methods
-  are added. Further edits to an invoice never send another event.
+  set, or the account is exempt from that requirement. An invoice that cannot be shared yet
+  is announced later, when payment methods are added. Further edits to an invoice never send
+  another event. Safari Portal Payments invoices are hidden until the account activates Safari
+  Portal Payments. When it does, its invoices that can already be shared are announced then,
+  with no edit needed. As with any event, this happens only if the account has a webhook
+  endpoint at that moment (see [Retries and endpoint health](#retries-and-endpoint-health)).
+  Authorization invoices are not in the API, so they are never announced.
 - **Form submissions** are announced once they are confirmed. When the form requires the
   traveler to verify their email, that is when the email is verified, not when the form is
   submitted.
@@ -164,6 +195,24 @@ so access is always checked against your token when you fetch it.
   }
 }
 ```
+
+### `data` by event type
+
+| Event type | `data.object` | `data.changed` |
+| ---------- | ------------- | -------------- |
+| `file.created` | `{ "type": "file", "id": … }` | absent |
+| `file.updated` | `{ "type": "file", "id": … }` | The fields that changed, from this list, in this order: `name`, `status`, `priority`, `stage_id`, `source`, `trip_type`, `travel_region`, `license_type`, `channel`, `consultant_id`, `tags`, `estimated_start_date`, `estimated_end_date`, `estimated_value`, `estimated_profit`, `confirmed_at`, `sales_consultants`, `partner_agents`, `trip_leaders`, `suppliers` |
+| `file.status_changed`, `file.stage_changed`, `file.consultant_changed` | `{ "type": "file", "id": … }` | absent. Fetch the file for the new value. |
+| `file.travelers_changed` | `{ "type": "file", "id": … }` | absent. Fetch the file for its `travelers`. |
+| `file.deleted`, `file.restored` | `{ "type": "file", "id": … }` | absent |
+| `contact.created` | `{ "type": "contact", "id": … }` | absent |
+| `task.created` | `{ "type": "task", "id": … }` | absent |
+| `invoice.created` | `{ "type": "invoice", "id": … }` | absent |
+| `expense.created` | `{ "type": "expense", "id": … }` | absent |
+| `form_submission.created` | `{ "type": "form_submission", "id": … }` | absent |
+| `webhook_endpoint.test` | `{ "type": "webhook_endpoint", "id": … }` | absent. See [test events](#deliveries-log-and-test-events). |
+
+No event carries the old value of a field.
 
 As everywhere in the Connect API, ids are strings — see
 [Identifiers](README.md#identifiers).

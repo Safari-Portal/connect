@@ -124,6 +124,13 @@ The id is always returned, so a write-only client can still reference what it cr
 | `contacts:write`  | Create, Update |
 | `contacts:delete` | Delete         |
 
+## Webhooks
+
+A new contact sends a `contact.created` [webhook](webhooks.md) event. It needs
+`contacts:read`. Updating a contact sends nothing. Deleting one changes the files it was on,
+and they send `file.travelers_changed` or `file.updated`. See
+[What sends each event](webhooks.md#what-sends-each-event).
+
 ## Endpoints
 
 | Method   | Path                                 | Scope             | Description            |
