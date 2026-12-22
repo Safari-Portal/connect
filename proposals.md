@@ -59,6 +59,9 @@ returns `403`.
 Proposals reuse the [Files](files.md) scopes. A token holding `files:write` but not
 `files:read` may create, change and publish a proposal; the response then carries only its `id`.
 
+Creating, changing and publishing proposals is enabled per account. On an account without it,
+these requests answer `403`; ask Safari Portal support to enable it.
+
 ## Endpoints
 
 | Method  | Path                                           | Scope         | Description                 |
@@ -232,7 +235,7 @@ curl -X POST "https://connect.safariportal.dev/acc/{account_id}/proposals" \
 | Status | When                                                                                          |
 | ------ | --------------------------------------------------------------------------------------------- |
 | `400`  | No `proposal` object and none of `kind`, `title`, `prepared_for`, `subheadline` at the top level; the body is not valid JSON |
-| `403`  | The token lacks `files:write`, is bound to another account, or the account cannot create this kind: its plan has no Itineraries, or a lookbook on an account without v3 lookbooks yet |
+| `403`  | The token lacks `files:write`, is bound to another account, the account has no proposal writes through the API, or it cannot create this kind: its plan has no Itineraries, or a lookbook on an account without v3 lookbooks yet |
 | `404`  | You are not an agent member of `{account_id}`                                                 |
 | `409`  | A request with the same `Idempotency-Key` is still running                                    |
 | `422`  | Missing `kind` or a kind other than `itinerary` / `lookbook`; missing `file_id` or a file that does not exist, belongs to another account or you may not see; missing `title` |
@@ -270,7 +273,7 @@ curl -X PATCH "https://connect.safariportal.dev/acc/{account_id}/proposals/{id}"
 | Status | When                                                                                     |
 | ------ | ---------------------------------------------------------------------------------------- |
 | `400`  | No `proposal` object and none of `title`, `prepared_for`, `subheadline` at the top level; a `proposal` with none of them; the body is not valid JSON |
-| `403`  | The token lacks `files:write` or is bound to another account, or the account may not edit this proposal: its plan has no Itineraries, or its kind is not on v3 yet |
+| `403`  | The token lacks `files:write`, is bound to another account, the account has no proposal writes through the API, or it may not edit this proposal: its plan has no Itineraries, or its kind is not on v3 yet |
 | `404`  | An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of `{account_id}` |
 | `422`  | `kind` or `file_id` sent (`source` names it); a blank `title`                            |
 

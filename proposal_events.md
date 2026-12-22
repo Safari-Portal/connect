@@ -113,7 +113,6 @@ are `YYYY-MM-DDTHH:MM`. A value of the wrong type is a `422` naming the field.
 | Field                           | Type            | Description                                              |
 | ------------------------------- | --------------- | -------------------------------------------------------- |
 | `is_alternative`                | boolean \| null | Whether this is an alternative to another stay           |
-| `bed_configuration`             | string \| null  |                                                          |
 | `room_basis`                    | string \| null  |                                                          |
 | `confirmation_number`           | string \| null  |                                                          |
 | `check_in`                      | string \| null  | `HH:MM`                                                  |
@@ -133,23 +132,27 @@ are `YYYY-MM-DDTHH:MM`. A value of the wrong type is a `422` naming the field.
 
 #### Rooms
 
-| Field   | Type            | Description         |
-| ------- | --------------- | ------------------- |
-| `uuid`  | string \| null  | Identifies the room |
-| `name`  | string \| null  |                     |
-| `count` | integer \| null | Number of rooms     |
+A row per room type and bedding.
+
+| Field               | Type            | Description         |
+| ------------------- | --------------- | ------------------- |
+| `uuid`              | string \| null  | Identifies the room |
+| `name`              | string \| null  |                     |
+| `count`             | integer \| null | Number of rooms     |
+| `bed_configuration` | string \| null  |                     |
 
 #### Roomings
 
 | Field                 | Type           | Description                                   |
 | --------------------- | -------------- | --------------------------------------------- |
 | `bed_configuration`   | string \| null |                                               |
+| `overridden`          | boolean \| null | Whether the room keeps its own `room_basis`, `confirmation_number`, `check_in` and `check_out`; otherwise it takes the stay's |
 | `room_basis`          | string \| null |                                               |
 | `confirmation_number` | string \| null |                                               |
 | `check_in`            | string \| null | `HH:MM`                                       |
 | `check_out`           | string \| null | `HH:MM`                                       |
 | `special_notes`       | string \| null |                                               |
-| `rooms`               | array          | As [Rooms](#rooms)                            |
+| `room`                | object \| null | `{ uuid, name }` of the room                  |
 | `travelers`           | array          | `{ id, name }` of each traveller              |
 
 ### Transportation
@@ -228,23 +231,28 @@ open tab: the other one filled is a `422`.
 
 ## Scopes
 
-| Scope         | Endpoints                            |
-| ------------- | ------------------------------------ |
-| `files:read`  | List, Retrieve                       |
-| `files:write` | Add, Change, Delete                  |
+| Scope         | Endpoints                                 |
+| ------------- | ----------------------------------------- |
+| `files:read`  | List, Retrieve                            |
+| `files:write` | Add, Change, Delete, Set page, Clear page |
 
 Events reuse the [Files](files.md) scopes. A token holding `files:write` but not `files:read`
 may add and change an event; the response then carries only its `id`.
 
+Writing events is enabled per account, as for [proposals](proposals.md#scopes). On an account
+without it, these requests answer `403`.
+
 ## Endpoints
 
-| Method   | Path                                                  | Scope         | Description                   |
-| -------- | ----------------------------------------------------- | ------------- | ----------------------------- |
-| `GET`    | `/acc/{account_id}/proposals/{proposal_id}/events`     | `files:read`  | List an itinerary's events    |
-| `GET`    | `/acc/{account_id}/proposals/{proposal_id}/events/{id}` | `files:read`  | Retrieve a single event       |
-| `POST`   | `/acc/{account_id}/proposals/{proposal_id}/events`     | `files:write` | Add an event                  |
-| `PATCH`  | `/acc/{account_id}/proposals/{proposal_id}/events/{id}` | `files:write` | Change an event               |
-| `DELETE` | `/acc/{account_id}/proposals/{proposal_id}/events/{id}` | `files:write` | Delete an event               |
+| Method   | Path                                                            | Scope         | Description                 |
+| -------- | --------------------------------------------------------------- | ------------- | --------------------------- |
+| `GET`    | `/acc/{account_id}/proposals/{proposal_id}/events`              | `files:read`  | List an itinerary's events  |
+| `GET`    | `/acc/{account_id}/proposals/{proposal_id}/events/{id}`         | `files:read`  | Retrieve a single event     |
+| `POST`   | `/acc/{account_id}/proposals/{proposal_id}/events`              | `files:write` | Add an event                |
+| `PATCH`  | `/acc/{account_id}/proposals/{proposal_id}/events/{id}`         | `files:write` | Change an event             |
+| `DELETE` | `/acc/{account_id}/proposals/{proposal_id}/events/{id}`         | `files:write` | Delete an event             |
+| `PUT`    | `/acc/{account_id}/proposals/{proposal_id}/events/{id}/content` | `files:write` | Set or swap an event's page |
+| `DELETE` | `/acc/{account_id}/proposals/{proposal_id}/events/{id}/content` | `files:write` | Clear an event's page       |
 
 ## List an itinerary's events
 
@@ -333,7 +341,7 @@ curl -X POST "https://connect.safariportal.dev/acc/{account_id}/proposals/{propo
 | Status | When                                                                                                   |
 | ------ | ------------------------------------------------------------------------------------------------------ |
 | `400`  | `event` is missing, empty or not an object; the body is not valid JSON                                 |
-| `403`  | The token lacks `files:write` or is bound to another account, or you may not edit this proposal       |
+| `403`  | The token lacks `files:write`, is bound to another account, the account has no proposal writes through the API, or you may not edit this proposal       |
 | `404`  | An unknown or deleted proposal, one on a file you cannot see, or you are not an agent member of `{account_id}` |
 | `409`  | A request with the same `Idempotency-Key` is still running                                             |
 | `422`  | A lookbook (`a lookbook takes no events`) or a Classic Builder itinerary; an unknown `kind`; a missing or malformed date, or `end_date` before `start_date`; a day-by-day event over 180 days; a `data` field of the wrong type or a bad time; a `content_id` that is not text, not a page in this account's Content Library, or does not fit the kind |
@@ -358,8 +366,9 @@ Requires `files:write` and permission to edit the proposal. Send only what chang
   the new kind has no field for is dropped. The display mode falls back to the new kind's
   default unless you send one.
 - **Switching `contacts_mode`**: the contacts of the tab you close are dropped.
-- **`content_id`**: it cannot be changed here. Send back the one a `GET` shows (or blank when
-  the event has none) and it is ignored; any other is a `422` with `source: content_id`.
+- **`content_id`**: it cannot be changed here; use [Set an event's page](#set-an-events-page).
+  Send back the one a `GET` shows (or blank when the event has none) and it is ignored; any
+  other is a `422` with `source: content_id`.
 - **The 180-day limit** on a day-by-day event is checked only when the dates, `display_settings`
   or `kind` change, so an event the builder made longer can still be renamed.
 
@@ -401,6 +410,66 @@ curl -X DELETE "https://connect.safariportal.dev/acc/{account_id}/proposals/{pro
 | `403`  | As for [Add](#add-an-event)                                               |
 | `404`  | As for [Change](#change-an-event)                                         |
 | `422`  | A lookbook or a Classic Builder itinerary                                 |
+
+## Set an event's page
+
+```
+PUT /acc/{account_id}/proposals/{proposal_id}/events/{id}/content
+```
+
+Requires `files:write` and permission to edit the proposal. Puts a Content Library page on the
+event, or swaps the one it has, as picking a page in the builder does. The event's other fields
+are kept, and the page's event preset is not applied: send them with
+[Change an event](#change-an-event) if you want them.
+
+- **The same page** as the event has changes nothing.
+- **A page edited inside the proposal** (`content_customized: true`) loses those edits when it is
+  swapped. The request is then a `409` unless `content` carries
+  `"discard_customized_content": true`.
+- **An event with no page** takes the new one with no question, as in the builder. Text typed
+  into its body inside the proposal is replaced by the page.
+
+```bash
+curl -X PUT "https://connect.safariportal.dev/acc/{account_id}/proposals/{proposal_id}/events/{id}/content" \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "content": { "content_id": "cp_8xK2mQ" } }'
+```
+
+**Response `200`**: `{ "data": <event object> }`, or just `{ "data": { "id": "…" } }` for a
+token without `files:read`.
+
+| Status | When                                                                                                                                                       |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `content` or `content.content_id` is missing or blank, or `content` is not an object                                                                       |
+| `403`  | As for [Add](#add-an-event); checked before the `422`s                                                                                                     |
+| `404`  | As for [Add](#add-an-event), or an event that is not on this proposal                                                                                      |
+| `409`  | The event is `content_customized`, the page changes, and `discard_customized_content` is not `true`                                                        |
+| `422`  | A lookbook or a Classic Builder itinerary; a `content_id` that is not text, not a page in this account's Content Library, or does not fit the event's kind |
+
+## Clear an event's page
+
+```
+DELETE /acc/{account_id}/proposals/{proposal_id}/events/{id}/content
+```
+
+Requires `files:write` and permission to edit the proposal. Takes the page off the event; an
+event with no page is left as it is. A page edited inside the proposal is a `409` unless the
+request adds `?discard_customized_content=true`.
+
+```bash
+curl -X DELETE "https://connect.safariportal.dev/acc/{account_id}/proposals/{proposal_id}/events/{id}/content?discard_customized_content=true" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response `204`** with no body.
+
+| Status | When                                                                             |
+| ------ | -------------------------------------------------------------------------------- |
+| `403`  | As for [Add](#add-an-event)                                                      |
+| `404`  | As for [Add](#add-an-event), or an event that is not on this proposal            |
+| `409`  | The event is `content_customized` and `discard_customized_content` is not `true` |
+| `422`  | A lookbook or a Classic Builder itinerary                                        |
 
 See [Errors](README.md#errors) and [Pagination](README.md#pagination) in the README for
 shared conventions.

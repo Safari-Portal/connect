@@ -1,0 +1,29 @@
+meta {
+  name: Set an event's page
+  type: http
+  seq: 10
+}
+put {
+  url: {{baseUrl}}/acc/:acc_id/proposals/:proposal_id/events/:id/content
+  body: json
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+  proposal_id: 
+  id: 
+}
+body:json {
+  {
+    "content": {
+      "content_id": "cp_8xK2mQ"
+    }
+  }
+}
+docs {
+  Set an event's page
+
+  Puts a Content Library page on the event, or swaps the one it has. The event's other fields are kept. The page the event already has changes nothing. Swapping a page that was edited inside the proposal (`content_customized`) drops those edits, so it needs `discard_customized_content: true`; without it the answer is a 409.
+
+  Scopes: files:write
+}

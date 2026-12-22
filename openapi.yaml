@@ -432,6 +432,86 @@ paths:
           $ref: "#/components/responses/UnprocessableEntity"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+  /acc/{acc_id}/proposals/{proposal_id}/events/{id}/content:
+    put:
+      operationId: putProposalEventContent
+      summary: Set an event's page
+      description: >-
+        Puts a Content Library page on the event, or swaps the one it has. The event's other fields
+        are kept. The page the event already has changes nothing. Swapping a page that was edited
+        inside the proposal (`content_customized`) drops those edits, so it needs
+        `discard_customized_content: true`; without it the answer is a 409.
+      security:
+        - oauth2: [files:write]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - $ref: "#/components/parameters/ProposalIdPath"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProposalEventContentWrite"
+      responses:
+        "200":
+          $ref: "#/components/responses/ProposalEventWriteResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+    delete:
+      operationId: deleteProposalEventContent
+      summary: Clear an event's page
+      description: >-
+        Takes the Content Library page off the event. An event with no page is left as it is.
+        Clearing a page that was edited inside the proposal (`content_customized`) drops those
+        edits, so it needs `?discard_customized_content=true`; without it the answer is a 409.
+      security:
+        - oauth2: [files:write]
+      parameters:
+        - $ref: "#/components/parameters/AccId"
+        - $ref: "#/components/parameters/ProposalIdPath"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: discard_customized_content
+          in: query
+          required: false
+          description: Confirms that clearing may drop edits made to the event's page inside the proposal.
+          schema:
+            type: boolean
+      responses:
+        "204":
+          description: Cleared
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
   /acc/{acc_id}/contents:
     get:
       operationId: listContents
@@ -4002,6 +4082,26 @@ components:
               nullable: true
           required: [kind, start_date]
       required: [event]
+    ProposalEventContentWrite:
+      type: object
+      description: Request body for setting an event's page.
+      example:
+        content:
+          content_id: cp_8xK2mQ
+      required: [content]
+      properties:
+        content:
+          type: object
+          required: [content_id]
+          properties:
+            content_id:
+              type: string
+              description: A Content Library page, as `GET /contents` names it (`cp_…`).
+            discard_customized_content:
+              type: boolean
+              description: >-
+                Confirms that a swap may drop edits made to the event's page inside the proposal.
+                Needed only when the event is `content_customized` and the page changes.
     ProposalEventUpdate:
       type: object
       description: Request body for changing an event. Every field is optional.
@@ -4315,9 +4415,6 @@ components:
         is_alternative:
           type: boolean
           nullable: true
-        bed_configuration:
-          type: string
-          nullable: true
         room_basis:
           type: string
           nullable: true
@@ -4369,6 +4466,9 @@ components:
               count:
                 type: integer
                 nullable: true
+              bed_configuration:
+                type: string
+                nullable: true
         roomings:
           type: array
           items:
@@ -4377,6 +4477,10 @@ components:
               bed_configuration:
                 type: string
                 nullable: true
+              overridden:
+                type: boolean
+                nullable: true
+                description: Whether the room keeps its own room_basis, confirmation_number, check_in and check_out instead of the stay's
               room_basis:
                 type: string
                 nullable: true
@@ -4394,20 +4498,16 @@ components:
               special_notes:
                 type: string
                 nullable: true
-              rooms:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    uuid:
-                      type: string
-                      nullable: true
-                    name:
-                      type: string
-                      nullable: true
-                    count:
-                      type: integer
-                      nullable: true
+              room:
+                type: object
+                nullable: true
+                properties:
+                  uuid:
+                    type: string
+                    nullable: true
+                  name:
+                    type: string
+                    nullable: true
               travelers:
                 type: array
                 items:

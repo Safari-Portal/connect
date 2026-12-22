@@ -7,11 +7,36 @@ The API is still in active development, so a change can ship without a deprecati
 period. Breaking changes are marked **Breaking**: an integration built on the earlier
 behavior needs to change.
 
+## 2026-12-21
+
+- **Breaking:** Creating, changing and publishing proposals, and adding, changing and deleting
+  an itinerary's events and their pages, are enabled per account. On an account without them
+  these requests answer `403`. Accounts using the API today keep them. Reading is unchanged.
+  See [Proposals](proposals.md#scopes).
+- Listing contents with a `q` that holds characters such as « », ‹ ›, ’, © or ® no longer fails
+  with a 500.
+
 ## 2026-12-18
 
 - The [Webhooks](webhooks.md) guide lists which API requests send which events, and what
   `data` each event type carries. Files, Contacts, Tasks, Invoices, Expenses and Form
   Submissions link to their events. What is sent has not changed.
+- **Breaking:** An accommodation event's `data` holds its bedding and rooms per room:
+  - `bed_configuration` moves from the top level of `data` to each row of `rooms`, which is
+    now a row per room type and bedding. A top-level `bed_configuration` is ignored.
+  - Each of `roomings` names one `room` (`{ uuid, name }`) in place of its `rooms` array,
+    which is ignored when sent.
+  - Each of `roomings` has `overridden`: `false`, the default, takes the stay's `room_basis`,
+    `confirmation_number`, `check_in` and `check_out`; `true` keeps the room's own.
+  See [Accommodation](proposal_events.md#accommodation).
+- An event's Content Library page can be set, swapped and cleared with
+  `PUT` and `DELETE /proposals/{proposal_id}/events/{id}/content` (`files:write`). Swapping or
+  clearing a page edited inside the proposal answers 409 unless the request sends
+  `discard_customized_content: true`. See [Set an event's page](proposal_events.md#set-an-events-page).
+- `GET /files` sorts by when a File's proposals, V2 itineraries and lookbooks, the Travel
+  Dashboards that show them, or those dashboards' content pages last changed, with
+  `order=last_modified-desc` or `order=last_modified-asc`. Files with none come last both
+  ways.
 
 ## 2026-12-17
 

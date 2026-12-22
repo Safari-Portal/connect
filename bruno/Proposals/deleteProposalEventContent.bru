@@ -1,0 +1,25 @@
+meta {
+  name: Clear an event's page
+  type: http
+  seq: 11
+}
+delete {
+  url: {{baseUrl}}/acc/:acc_id/proposals/:proposal_id/events/:id/content
+  body: none
+  auth: inherit
+}
+params:path {
+  acc_id: {{accId}}
+  proposal_id: 
+  id: 
+}
+params:query {
+  ~discard_customized_content: 
+}
+docs {
+  Clear an event's page
+
+  Takes the Content Library page off the event. An event with no page is left as it is. Clearing a page that was edited inside the proposal (`content_customized`) drops those edits, so it needs `?discard_customized_content=true`; without it the answer is a 409.
+
+  Scopes: files:write
+}
