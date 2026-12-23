@@ -3068,6 +3068,9 @@ components:
           type: number
           nullable: true
           description: Invoice total as billed, before refunds.
+        public_url:
+          type: string
+          description: The page where the client views and pays the invoice. The link does not expire.
         created_at:
           type: string
         updated_at:
@@ -3079,6 +3082,7 @@ components:
         - file_id
         - currency
         - total_amount
+        - public_url
         - created_at
         - updated_at
     InvoiceDetail:
@@ -3103,6 +3107,9 @@ components:
           type: number
           nullable: true
           description: Invoice total as billed, before refunds.
+        public_url:
+          type: string
+          description: The page where the client views and pays the invoice. The link does not expire.
         created_at:
           type: string
         updated_at:
@@ -3129,6 +3136,7 @@ components:
         - file_id
         - currency
         - total_amount
+        - public_url
         - created_at
         - updated_at
         - primary_contact_id

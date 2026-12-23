@@ -32,6 +32,7 @@ left out of the list and returns `404` until payments are set up.
   "file_id": "42",
   "currency": "USD",
   "total_amount": 525000,
+  "public_url": "https://travel.safariportal.app/invoices/eyJfcmFpbHMiOnsiZGF0YSI6WzksIiJdfX0--3f1c…",
   "created_at": "2026-03-10T09:00:00.000Z",
   "updated_at": "2026-06-15T14:22:00.000Z"
 }
@@ -49,6 +50,7 @@ The retrieve endpoint returns everything above plus four additional fields:
   "file_id": "42",
   "currency": "USD",
   "total_amount": 525000,
+  "public_url": "https://travel.safariportal.app/invoices/eyJfcmFpbHMiOnsiZGF0YSI6WzksIiJdfX0--3f1c…",
   "created_at": "2026-03-10T09:00:00.000Z",
   "updated_at": "2026-06-15T14:22:00.000Z",
   "primary_contact_id": "101",
@@ -95,6 +97,7 @@ The retrieve endpoint returns everything above plus four additional fields:
 | `file_id`           | string            | ID of the file (trip / tour request) this invoice belongs to — resolve via the [Files](files.md) endpoint |
 | `currency`          | string            | ISO 4217 currency code (e.g. `"USD"`)                                                       |
 | `total_amount`      | integer \| null   | Invoice total as billed, before refunds, in minor units (cents). May be `null` on a draft with no payments yet. |
+| `public_url`        | string            | The page where the client views and pays the invoice. The link does not expire, so it can be stored and sent later. |
 | `created_at`        | string (ISO 8601) | When the invoice was created                                                                 |
 | `updated_at`        | string (ISO 8601) | When the invoice was last updated                                                            |
 

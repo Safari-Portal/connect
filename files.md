@@ -135,7 +135,7 @@ GET /acc/{account_id}/files
 ```
 
 Requires `files:read`. With no filter parameters, returns all files visible to the
-member, ordered by name. The list response carries no traveler information at all —
+member, ordered by name, then by id. The list response carries no traveler information at all —
 `travelers` is returned only by [Retrieve a file](#retrieve-a-file), create and update. Supplying any of the filters below narrows the results;
 `scope` alone is enough to filter by lifecycle stage. Supports
 [pagination](README.md#pagination) via `page` and `limit`.

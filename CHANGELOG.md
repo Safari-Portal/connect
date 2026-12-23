@@ -7,6 +7,14 @@ The API is still in active development, so a change can ship without a deprecati
 period. Breaking changes are marked **Breaking**: an integration built on the earlier
 behavior needs to change.
 
+## 2026-12-23
+
+- Invoices carry `public_url`, the page where the client views and pays the invoice, in both
+  [List invoices](invoices.md#list-invoices) and [Retrieve an invoice](invoices.md#retrieve-an-invoice).
+  The link does not expire.
+- [List files](files.md#list-files) with no filter orders files of the same name by id, so they no
+  longer repeat or go missing between pages.
+
 ## 2026-12-21
 
 - **Breaking:** Creating, changing and publishing proposals, and adding, changing and deleting
